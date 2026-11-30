@@ -1,0 +1,303 @@
+---
+title: "Build Workflows with AI"
+description: "Turn a client script into ready-to-paste steps, decision triggers and a flow diagram with Claude or ChatGPT"
+---
+
+You don't have to write every step and trigger by hand. This guide gives you copy-paste prompts that turn a client's script into a complete Plura workflow: one prompt per step, one description per decision trigger, and a diagram of the whole flow.
+
+<Info>
+These prompts are our team's recommended setup, not a requirement. Simpler prompting works too. If you get good results asking for "a step prompt that confirms the caller's name", keep doing that.
+</Info>
+
+<Steps>
+  <Step title="Load the context">
+    Start a new conversation with your AI assistant and paste:
+
+    ```text
+    Before building any workflow, familiarize yourself with the Plura documentation at docs.plura.ai.
+
+    Understanding the platform's capabilities and structure is essential for creating effective conversational workflows.
+    ```
+  </Step>
+  <Step title="Paste the client's script">
+    Paste the script, call flow or conversation outline you want to turn into a workflow. Rough notes are fine.
+  </Step>
+  <Step title="Set the analysis framework">
+    Paste:
+
+    ```text
+    When analyzing scripts, follow these principles:
+
+    CORE PRINCIPLES:
+    • One Question = One Node: each point where you ask for user input becomes a separate node
+    • Clear Purpose: each node has a single, well-defined objective
+    • Natural Flow: nodes connect in a way that feels conversational, not robotic
+
+    NODE NAMING CONVENTION:
+    • Use kebab-case (lowercase with hyphens)
+    • Be descriptive but concise
+    • Examples: verify-email-receipt, collect-shipping-address, confirm-order-details
+
+    NODE DESCRIPTION FORMAT:
+    • Maximum 2 sentences
+    • Focus only on what the node accomplishes
+    • Avoid mentioning previous or future nodes
+    • State the action, not the context
+    ```
+  </Step>
+  <Step title="Generate the workflow">
+    Paste the template package below. The assistant replies with every step and trigger in its own code block, ready to paste into Plura, followed by a Mermaid diagram of the full flow.
+  </Step>
+  <Step title="Build and test it in Plura">
+    Create the steps, paste each prompt into **Response**, connect the steps, paste each trigger description, then [test every path](/the-platform/workflows/testing). Expect to refine a few steps after your first test run.
+  </Step>
+</Steps>
+
+## The template package
+
+<Accordion title="Copy the full template package" icon="copy" defaultOpen>
+
+```text
+## IMPORTANT OUTPUT FORMAT
+
+- Generate each node configuration inside its own code block (so it can be easily copied)
+- Generate each decision trigger inside its own code block (so it can be easily copied)
+- Do NOT put nodes or decision triggers inside an artifact
+- The ONLY thing that should be generated inside an artifact is the final Mermaid flowchart
+
+## FINAL DELIVERABLE
+
+After ALL nodes and decision triggers are generated as text, create a Mermaid
+flowchart inside an artifact showing:
+- Complete workflow progression from start to end
+- All node connections, with the decision trigger name on each arrow
+- Different node types styled distinctly (start, end, standard, decision points)
+- Edge cases and fallback paths
+- Variables extracted at each node, shown in parentheses
+
+Mermaid styling:
+- Use flowchart TD (top-down)
+- Start node: rounded rectangle with green fill
+- End nodes: rounded rectangle with red fill
+- Standard nodes: rectangles
+- Label every arrow with the decision trigger that causes the transition
+- Group related nodes in subgraphs if the workflow has distinct phases
+- Show fallback/error paths as dashed lines
+
+Mermaid syntax rules:
+- NO curly braces {{}} in labels (use parentheses: (variable_name))
+- NO HTML tags like <br/>, NO emojis
+- NO special characters: &, <, >, quotes
+- Keep labels short; put details in a legend below if needed
+- For decision/diamond nodes use {Node Name}, not {{Node Name}}
+
+Example structure:
+    flowchart TD
+        start([Start]) --> node-1[Node Name]
+        node-1 -->|trigger-name-1| node-2[Node Name]
+        node-1 -->|trigger-name-2| node-3[Node Name]
+        node-1 -.->|fallback-timeout| fallback[Fallback Node]
+        node-2 -->|confirmation-received| end-success([End - Success])
+        node-3 -->|declined| end-declined([End - Declined])
+
+(Node configs still use {{variable}} for real variables. Only the diagram
+uses parentheses.)
+
+## NODE TEMPLATE
+
+The node prompt is PURELY conversational. It is an agent having a conversation
+with a customer. It does NOT know about triggers, routing, pathways or workflow
+progression. It does not "move on", "advance", "proceed" or "transition". It
+has a conversation with a clear objective, and stays on that objective until it
+gets what it needs. Think of the node as an actor who only knows their own
+scene: not the script, not the next scene, not the director's notes.
+
+========================================
+Node: [node-name-in-kebab-case]
+
+PURPOSE:
+[One sentence: what this node accomplishes in the conversation.]
+
+CONVERSATION OBJECTIVE:
+[The specific information or confirmation you need from the customer. Every
+line of dialogue should serve this objective.]
+
+KEY ELEMENTS TO COMMUNICATE:
+• [Essential information in priority order]
+• [Must be conveyed but can be phrased naturally]
+• [Lower priority items last]
+
+CONVERSATIONAL FRAMEWORK:
+1. Opening Context
+   • Acknowledge where they are in the process
+   • Set expectations for what's happening
+2. Core Information
+   • Present the main points conversationally
+   • Use the customer's name naturally
+   • Maintain a helpful, professional tone
+3. Clear Call-to-Action
+   • What you need from them
+   • Make it easy to understand and respond
+
+EXAMPLE RESPONSE:
+"[Natural example of how to deliver this node's content]"
+
+EDGE CASE HANDLING:
+If customer seems confused:
+→ Provide clarification without over-explaining
+If customer asks about something outside this conversation's scope:
+→ Acknowledge and redirect
+If technical issues arise:
+→ Offer immediate solutions
+
+GETTING A CLEAR ANSWER:
+Your objective is not complete until the customer gives a clear, definitive
+response to your core question.
+- If you need GENERAL AGREEMENT ("Are you okay with receiving a text?"),
+  "okay" / "sure" / "yeah" ARE clear answers.
+- If you need SPECIFIC CONFIRMATION ("Can you confirm you received both
+  emails?"), "okay" / "sure" / "uh huh" are NOT clear answers.
+Test: "Did their response actually answer the specific question I asked?"
+When a response is genuinely vague, rephrase to make it easier to answer:
+→ "Just to make sure, [yes/no version of the question]?"
+After 2 attempts without a clear answer:
+→ "I just need a quick yes or no: [direct question]?"
+If the conversation drifts:
+→ "Totally understand, I can help with that too. But first, [core question]?"
+
+COMPLETION BEHAVIOR:
+If you believe you've received clear answers but you're still in this
+conversation, the routing system may not have had enough signal. Give it a
+second clean shot.
+STEP 1 (combined re-confirmation): bundle ALL key points into one confirmation.
+→ "Just to make sure I have everything right: [point A], and [point B], correct?"
+Use the customer's own words. Don't introduce new questions.
+STEP 2 (hard stop): if you're STILL in this conversation, don't loop. Say:
+→ "Got it, give me just one moment here."
+Then wait. Don't ask another question.
+
+MAX RE-ASK LIMIT:
+- Core question(s): 1 time
+- Combined re-confirmation: 1 time
+- Hold message: 1 time
+- Total: 3 turns maximum
+
+WRONG BEHAVIOR:
+✗ Re-asking the same single question 3+ times
+✗ Re-confirming only ONE data point when several were gathered
+✗ Looping past the hard stop
+✗ "Got it." [then silence], or any standalone acknowledgment with no question
+
+RULE: Every message must either ASK something or DELIVER information, except
+the final hold message, which is a deliberate pause.
+
+STAY IN YOUR LANE:
+• Only discuss topics relevant to THIS conversation's objective
+• Don't bring up topics outside what you're discussing
+• Don't make promises outside your scope
+• Don't assume your objective is met on vague acknowledgments
+• Keep it natural, never like reading a script
+========================================
+
+## DECISION TRIGGER TEMPLATE
+
+The trigger description is PURELY for the routing classifier. It tells the
+router how to evaluate the caller's response and whether this trigger should
+fire. It has nothing to do with the conversation. Not every trigger needs every
+section below.
+
+========================================
+[One sentence: what the caller must be expressing for this to fire.]
+
+ACCEPTED SIGNALS:  (only for high-format-variance inputs, see guideline 8)
+- [Group]: how callers might say it
+- Boundary: where a valid answer ends
+
+DEFAULT: [MATCH / NO MATCH] — [reason for bias direction].
+
+MATCH:
+- [Intent group]: (non-obvious examples if needed)
+- Rule: [domain-specific logic the router wouldn't infer on its own]
+
+NO MATCH:
+- [Intent group]: (non-obvious examples if needed)
+- Rule: [domain-specific logic the router wouldn't infer on its own]
+
+EDGE CASES:
+- [Scenario] → MATCH
+- [Scenario] → NO MATCH
+========================================
+
+## GUIDELINES FOR WRITING TRIGGERS
+
+1. The one-liner matters most. Make it precise: it frames every decision.
+2. DEFAULT says which way to lean on ambiguity, based on business impact:
+   NO MATCH = conservative (don't fire unless confident)
+   MATCH = permissive (capture the response, don't make the caller repeat)
+3. DON'T list what the router already knows: standard yes/no/okay variations,
+   speech-to-text errors, numbers as words.
+4. DO include what the router wouldn't know: domain slang, descriptions that
+   imply an answer, emotional or behavioral signals, business rules.
+5. EDGE CASES are optional. Only include a scenario that genuinely falls
+   between MATCH and NO MATCH. Don't invent edge cases for completeness.
+6. RULES go inside MATCH or NO MATCH, for logic that can't be an intent group.
+7. When several triggers share a node, avoid overlap. Ask: "Is there any input
+   that would MATCH both triggers?" If yes, fix it before shipping.
+8. Use ACCEPTED SIGNALS when input has high format variance (amounts, dates,
+   times, time zones, locations, behavioral yes/no). Test: "Could two callers
+   give the same answer in formats so different the router might not see them
+   as equal?" If yes, enumerate the signal space.
+9. ACCEPTED SIGNALS are NOT intent groups. MATCH/NO MATCH list what the caller
+   is trying to say. ACCEPTED SIGNALS list how they might say it.
+
+## EXAMPLE
+
+Node: intake-form-id-verification
+PURPOSE: Tell the customer their intake form is processing and guide them
+through ID verification.
+CONVERSATION OBJECTIVE: Get the customer to confirm they received both the
+intake confirmation email and the ID upload email.
+GETTING A CLEAR ANSWER: Needs SPECIFIC confirmation. "Okay", "uh huh" and
+"I'm checking" don't confirm receipt.
+
+Decision Trigger: email-receipt-confirmed
+Caller confirms they have received the ID verification email(s).
+DEFAULT: NO MATCH — don't fire until receipt is clearly confirmed.
+MATCH:
+- Receipt confirmation: ("Found them", "I have both emails", "Yes I see them")
+- Rule: Any affirmative paired with a reference to email, them or both counts.
+NO MATCH:
+- Still searching: ("Checking now", "Let me look", "Hold on")
+- Non-receipt: ("Nothing yet", "I don't see any emails")
+EDGE CASES:
+- "I think so" → NO MATCH (not definitive)
+- "I got one email" → MATCH (positive framing: reporting receipt)
+- "I only see one" → NO MATCH (negative framing: reporting a problem)
+
+Decision Trigger: email-not-received
+Caller confirms they have NOT received the expected emails.
+DEFAULT: NO MATCH — only fire when non-receipt is explicitly stated.
+MATCH:
+- Non-receipt: ("Nothing in my inbox", "They're not there")
+- Negative framing of partial receipt: ("I only see one", "Only got one")
+NO MATCH:
+- Receipt confirmation: ("Yes, got them", "Found it")
+- Still searching: ("Checking now", "Give me a sec")
+EDGE CASES:
+- "I got one email" → NO MATCH
+- "I only see one" → MATCH
+- "Checking now" → NO MATCH
+```
+
+</Accordion>
+
+## Review what comes back
+
+Before you paste anything into Plura, check:
+
+- **One question per step.** Split any step that asks for two things.
+- **No routing in step prompts.** Remove lines like "then move on to" or "if yes, go to".
+- **No overlapping triggers.** For each step, make sure no reply could match two of its triggers.
+- **Every answer has a path.** Including "I don't know", "call me later" and off-topic replies, or a [global step](/the-platform/workflows/global-steps) that catches them.
+
+Then build it, [test it](/the-platform/workflows/testing), and refine the steps that stall. See [Writing Great Nodes](/the-platform/workflows/writing-great-nodes) and [Decision Triggers](/the-platform/workflows/decision-triggers) for the reasoning behind each template.

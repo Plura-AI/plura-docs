@@ -15,7 +15,11 @@ This guide builds a simple voice agent that greets a caller, asks one question a
     A new workflow has no versions yet. Select **New version** and give it a name such as `v1`. A version is a saved snapshot of the flow, and creating one opens the canvas.
   </Step>
   <Step title="Set the trigger">
-    Double-click the **Start** step. Under **Select channel**, choose **Voice**, then under **Call direction** choose **Inbound Calls**, **Outbound Calls** or both. Select **Save**.
+    Double-click the **Start** step. Under **Select channel**, choose **Voice**, then under **Call direction** choose **Inbound Calls**, **Outbound Calls**, **Webcall** or any combination. Select **Save**.
+
+    <Frame>
+      <img src="/images/guide/start-trigger.jpg" alt="The Start trigger panel with Voice selected and Inbound Calls, Outbound Calls and Webcall chosen" style={{ maxWidth: "420px", margin: "0 auto" }} />
+    </Frame>
   </Step>
 </Steps>
 
@@ -34,6 +38,10 @@ If someone asks you to stop contacting them, apologize and confirm right away.
 See [Universal Prompts](/the-platform/workflows/universal-prompts) for a full template.
 
 ## 3. Add the steps
+
+<Frame caption="Adding a step, naming it and writing its prompt">
+  <video autoPlay muted loop playsInline className="w-full" style={{ aspectRatio: "8 / 5" }} src="/images/guide/add-step.mp4" poster="/images/guide/add-step.jpg"></video>
+</Frame>
 
 <Steps>
   <Step title="Add a conversation step">
@@ -54,7 +62,7 @@ Keep each step to one question. A step that asks one thing is easy to test and e
 ## 4. Fix issues and test
 
 - The **issues** badge at the top of the editor lists anything that stops the workflow from running, such as a Start step with no connection or a missing Universal Prompt. Select an issue and **Go to node** to fix it.
-- Select **Test** and choose a channel: **Webchat** to chat with the flow, **Voice** to place a test call, or **SMS** or **RCS** to send a test message. Watch which step is active and why the AI moved on.
+- Select the arrow next to **Test** and choose a channel: **Webchat** to chat with the flow, **Voice** to place a test call, or **SMS** or **RCS** to send a test message. Watch which step is active, and use the **Step inspector** to see why the AI moved on.
 
 ## 5. Publish
 

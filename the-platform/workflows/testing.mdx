@@ -31,14 +31,34 @@ You'll also find **Errors** under **More actions**.
   allowFullScreen
 ></iframe>
 
-Select **Test** and choose how to test:
+Select the arrow next to **Test** and choose how to test:
+
+<Frame>
+  <img src="/images/guide/test-menu.jpg" alt="The Test menu with Webchat, Voice, SMS and RCS options" style={{ maxWidth: "520px", margin: "0 auto" }} />
+</Frame>
 
 - **Webchat**: chat with the flow in the editor. Fastest for checking logic.
 - **Voice**: place a test call. Use it to check timing, interruptions and how replies sound.
 - **SMS**: send a test text message.
 - **RCS**: send a rich test message.
 
-While you test, watch which step is active and why the AI chose each path.
+Under **Test data**, set values for the `{{variables}}` your flow uses, such as `first_name`, so the test sounds like a real lead.
+
+## Read the Step inspector
+
+While you test, the active step lights up on the canvas and the **Step inspector** shows every turn:
+
+- **Route**: the step the lead came from, the decision trigger that fired with a **Met** badge, and the step it landed on. **Path** shows the trigger it selected and the router's confidence.
+- **Exchange**: what the lead said and what the AI replied.
+- **Timing**: how long the response took.
+- **Extracted variables**: what was saved to the lead on this turn.
+- **Node prompt**: the exact prompt the step ran.
+
+Use the arrows to move between steps, and **Fine-tune** to refine a step's behavior from what you see.
+
+<Frame caption="A Webchat test with the Step inspector following each route">
+  <video autoPlay muted loop playsInline className="w-full" style={{ aspectRatio: "8 / 5" }} src="/images/guide/worked-example.mp4" poster="/images/guide/worked-example.jpg"></video>
+</Frame>
 
 ## Test like a difficult lead
 

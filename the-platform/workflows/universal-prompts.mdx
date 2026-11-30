@@ -19,7 +19,15 @@ description: "The workflow-wide instructions every step follows"
 
 The **Universal Prompt** is a set of instructions that applies on every step of a workflow. Step prompts say *what to do right now*. The Universal Prompt says *who the AI is and how it behaves everywhere*: identity, tone, limits and rules.
 
-Open it with the **Universal Prompt** button in the editor. Conversational workflows can't run without one: the editor flags an empty Universal Prompt as an issue. Cadences don't need one.
+Open it with the **Universal Prompt** button in the editor toolbar. Conversational workflows can't run without one: the editor flags an empty Universal Prompt as an issue. Cadences don't need one.
+
+<Frame caption="Universal setup: the Universal prompt and the Workflow goal">
+  <img src="/images/guide/universal-setup.jpg" alt="The Universal setup panel with a Universal prompt and a Workflow goal" style={{ maxWidth: "460px", margin: "0 auto" }} />
+</Frame>
+
+## The workflow goal
+
+The same panel holds the **Workflow goal**: the outcome this workflow should achieve, such as *"Qualify interested homeowners for a free solar estimate and transfer them to a specialist."* After each call ends, the AI reads the full transcript and decides whether the goal was met. Write it as a clear, measurable result, not as general agent behavior.
 
 ## What to put in it
 

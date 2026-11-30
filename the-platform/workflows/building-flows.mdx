@@ -43,7 +43,11 @@ Open **Universal Prompt** and set who the AI is and the rules it follows everywh
 
 ## 4. Add steps
 
-Open **Add step** (or use the quick-add buttons) and pick a step. Search by name, or browse the **Interactions**, **Functions**, **Logic**, **Timing** and **Other** tabs. Double-click any step to open its settings.
+Open **Add step** (or press <kbd>/</kbd>, or use the quick-add buttons) and pick a step. Search by name, or browse the **Interactions**, **Functions**, **Logic**, **Timing** and **Other** tabs. Double-click any step to open its settings.
+
+<Frame caption="Add a step, name it, describe it, then write its prompt under Response.">
+  <video autoPlay muted loop playsInline className="w-full" style={{ aspectRatio: "8 / 5" }} src="/images/guide/add-step.mp4" poster="/images/guide/add-step.jpg"></video>
+</Frame>
 
 For each conversation step:
 
@@ -55,7 +59,11 @@ For each conversation step:
 
 ## 5. Connect steps with decision triggers
 
-Drag from the dot at the bottom of one step to the top of another. Each connection is a decision trigger with a **label** and a description of when to take it.
+Drag from the dot at the bottom of one step to the top of another. Each connection is a decision trigger with a **label** and a description of when to take it. Select the pencil on the connection to write them.
+
+<Frame caption="Connect two steps, then name the decision trigger and describe exactly when it should fire.">
+  <video autoPlay muted loop playsInline className="w-full" style={{ aspectRatio: "8 / 5" }} src="/images/guide/connect-trigger.mp4" poster="/images/guide/connect-trigger.jpg"></video>
+</Frame>
 
 - Give every connection leaving a step a **unique label**.
 - Cover every realistic answer, including unclear ones like "I don't know", so nobody gets stuck.
@@ -85,19 +93,22 @@ Clear the **issues** list, then select **Test** and run through every path by We
 
 ## A worked example
 
-A simple inbound lead qualification flow:
+Here's a real solar qualification workflow, built and tested in Plura. It confirms the person, checks they're still interested, checks they own the home, then tags and transfers qualified leads. Every other answer is tagged and ends the call politely.
 
-```text
-Start (Voice: inbound and outbound)
-  -> confirm-identity        "Is this Jordan?"
-       [right-person] -> ask-interest
-       [wrong-person] -> Apply Tag: wrong_number -> End Call
-  -> ask-interest            "Are you still looking for a solar estimate?"
-       [interested]     -> ask-homeowner
-       [not-interested] -> Apply Tag: not_interested -> End Call
-  -> ask-homeowner           "Do you own the home?"
-       [owns-home]  -> Apply Tag: qualified -> Transfer Call
-       [rents-home] -> Apply Tag: disqualified -> End Call
+<Frame caption="A real Webchat test run. Each reply matches a decision trigger, and the Step inspector shows the route it took and why.">
+  <video autoPlay muted loop playsInline className="w-full" style={{ aspectRatio: "8 / 5" }} src="/images/guide/worked-example.mp4" poster="/images/guide/worked-example.jpg"></video>
+</Frame>
 
-Global steps: stop-contacting-me, price-question, are-you-a-robot, call-me-later
-```
+| Step | What it asks | Where it goes |
+|---|---|---|
+| `confirm-identity` | "Am I speaking with Jordan?" | `right-person` → `ask-interest`<br />`wrong-person` → tag `wrong-number` → End Call |
+| `ask-interest` | "Still interested in a free solar estimate?" | `interested` → `ask-homeowner`<br />`not-interested` → tag `not-interested` → End Call |
+| `ask-homeowner` | "Do you own the home you live in?" | `owns-home` → tag `qualified` → Transfer Call<br />`rents-home` → tag `disqualified` → End Call |
+
+<Accordion title="See the whole workflow on the canvas" icon="diagram-project">
+  <Frame>
+    <img src="/images/guide/solar-workflow.jpg" alt="The full Solar estimate qualification workflow on the Plura canvas" />
+  </Frame>
+</Accordion>
+
+To make it production-ready, add [global steps](/the-platform/workflows/global-steps) for the moments that can happen anywhere: `stop-contacting-me`, `price-question`, `are-you-a-robot` and `call-me-later`.

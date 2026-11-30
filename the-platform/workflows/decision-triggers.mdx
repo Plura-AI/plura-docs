@@ -24,8 +24,13 @@ Triggers are read by Plura's router, not by the lead. They describe **classifica
 ## Creating a trigger
 
 1. Hover over a step and drag from the dot at its bottom to the dot at the top of another step.
-2. Give the trigger a short **label**, for example `interested`.
-3. Describe when it should fire.
+2. Select the pencil on the new connection.
+3. Give the trigger a short **label** in kebab-case, for example `interested`.
+4. Describe when it should fire, and select **Save**.
+
+<Frame caption="Connect two steps, then define the decision trigger and its conditions">
+  <video autoPlay muted loop playsInline className="w-full" style={{ aspectRatio: "8 / 5" }} src="/images/guide/connect-trigger.mp4" poster="/images/guide/connect-trigger.jpg"></video>
+</Frame>
 
 Triggers always run one way, from the bottom of one step to the top of the next. A step can have many triggers leaving it, and many arriving.
 
@@ -37,27 +42,51 @@ Triggers always run one way, from the bottom of one step to the top of the next.
 
 ## The trigger template
 
-Write each trigger description in this shape. Leave out any section you don't need.
+The description is written purely for Plura's router. It explains how to classify the lead's reply, and has nothing to do with what the AI says. This is the shape we recommend. Not every trigger needs every section, and a clear one-liner on its own works for simple cases.
 
 ```text
-One sentence: what the lead must be expressing for this to fire.
+[One sentence: what the lead must be expressing for this to fire.]
 
-ACCEPTED SIGNALS: (only for answers that come in many formats)
-- Group: examples of how leads say it
+ACCEPTED SIGNALS:  (only for answers that come in many formats)
+- [Group]: examples of how leads say it
 - Boundary: where a valid answer ends
 
-DEFAULT: MATCH or NO MATCH - why to lean this way when unsure.
+DEFAULT: [MATCH / NO MATCH] — [why to lean this way when unsure].
 
 MATCH:
-- Intent group: (non-obvious examples)
-- Rule: business logic the router wouldn't know
+- [Intent group]: (non-obvious examples, if needed)
+- Rule: [business logic the router wouldn't infer on its own]
 
 NO MATCH:
-- Intent group: (non-obvious examples)
+- [Intent group]: (non-obvious examples, if needed)
+- Rule: [business logic the router wouldn't infer on its own]
+
+EDGE CASES:  (optional)
+- [Scenario] → MATCH
+- [Scenario] → NO MATCH
+```
+
+Here's a real trigger from a solar qualification workflow, as it looks in the editor:
+
+<Frame caption="The right-person trigger between confirm-identity and ask-interest">
+  <img src="/images/guide/trigger-panel.jpg" alt="The decision trigger panel showing the right-person label and its MATCH, NO MATCH and EDGE CASES conditions" style={{ maxWidth: "460px", margin: "0 auto" }} />
+</Frame>
+
+```text
+Caller confirms they are the person we're trying to reach.
+
+DEFAULT: NO MATCH — only route on a clear confirmation of identity.
+
+MATCH:
+- Identity confirmed: ("Speaking", "This is she", "That's me")
+- Rule: The caller saying their own first name counts as confirmation.
+
+NO MATCH:
+- Questions back: ("Who's calling?", "What's this about?")
+- Someone else: ("She's not here", "Wrong number")
 
 EDGE CASES:
-- "Specific reply" -> MATCH
-- "Specific reply" -> NO MATCH
+- "Yeah, who's this?" → NO MATCH (let the step answer, then re-confirm)
 ```
 
 ## How to write each part
@@ -75,15 +104,54 @@ Plura already understands ordinary yes/no wording, numbers said as words, and co
 ### Do include what only you know
 Industry slang, answers that imply something without saying it, emotional signals, and business rules such as "a single word is a complete answer here".
 
-### Use ACCEPTED SIGNALS for messy formats
-Dates, amounts and names come in many shapes ("last Tuesday", "about two weeks ago", "the 3rd"). List the groups you accept and where the boundary is.
+### Rules go inside MATCH or NO MATCH
+Use a **Rule** line for logic that can't be expressed as an intent group, such as "both yes and no are valid answers on this step".
 
 ### Edge cases force a ruling
-Only add them when a real reply genuinely sits between MATCH and NO MATCH.
+They're optional. Only add them when a real reply genuinely sits between MATCH and NO MATCH and you need to force a decision. Don't invent edge cases for completeness.
+
+## Accepted signals vs. intent
+
+Use **ACCEPTED SIGNALS** when the same answer can arrive in wildly different formats: dates, times, dollar amounts, locations, time zones, or yes/no expressed through behavior. The test: *could two leads give the same answer in formats so different that the router might not see them as equal?* If yes, list the signal space.
+
+They're a different layer from intent groups:
+
+- **Intent** (MATCH): "Lead provides a date"
+- **Signals**: "3/5/24", "last March", "right before Christmas"
+
+```text
+Caller states when their motor vehicle accident occurred.
+
+ACCEPTED SIGNALS:
+- Exact dates: "March 5th 2024", "3/5/24", "the fifth of March"
+- Relative time: "last month", "about six months ago", "end of last year"
+- Seasonal or event-anchored: "last summer", "right before Thanksgiving",
+  "the week my son started school"
+- Boundary: anything that places the accident in a specific month or
+  narrower window. Year-only counts. "A while ago" does NOT.
+
+DEFAULT: MATCH — if the caller volunteers any time anchor, capture it.
+
+MATCH:
+- Any date or relative timeframe that resolves to a real time window
+- Rule: Approximate is fine. Intake confirms the exact date later.
+
+NO MATCH:
+- No time information: ("I don't remember", "I'm not sure")
+- Deflection: ("Does it matter?", "Why do you need that?")
+- Rule: "Recently" alone is NOT a match. "Recently, like a few weeks
+  ago" IS, because "a few weeks" is the anchor.
+
+EDGE CASES:
+- "It was a while back, maybe 2024?" → MATCH ("2024" is the anchor)
+- "I've been in a couple of accidents" → NO MATCH (ask which one first)
+```
+
+A trigger like `email-received` doesn't need accepted signals: "yes, I got them" has no format problem, it's pure intent.
 
 ## Triggers that share a step must not overlap
 
-Ask: *is there any reply that would match both triggers?* If yes, fix it before you ship. Framing is often the answer:
+Ask: *is there any reply that would match both triggers?* If yes, fix it before you ship. Framing is often the answer. "I got one email" and "I only see one" describe the same situation, but one reports what arrived and the other reports what's missing:
 
 ```text
 Trigger: email-received

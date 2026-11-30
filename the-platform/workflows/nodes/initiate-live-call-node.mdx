@@ -1,0 +1,20 @@
+---
+title: "Initiate Live Call Node"
+description: "Place an outbound call from inside a workflow or cadence"
+---
+
+## Overview
+
+The **Initiate Live Call** node places an outbound call with one of your AI agents. In a cadence, each call attempt is an Initiate Live Call node. In a text conversation, it can call the lead the moment they ask to talk.
+
+## Settings
+
+- **AI agent**: the agent that makes the call. Its workflow and voice handle the conversation.
+- **Outbound number**: the number the call comes from, which is what the lead sees on caller ID.
+- **Customer phone number**: the number to dial. By default this is `{{phone}}`. Turn on **Use a custom field** to read the recipient's number from another field.
+- **Customer data**: optional key and value pairs passed to the call, so the agent's workflow can use them.
+
+## Tips
+
+- Record each attempt with [Apply Tag](/the-platform/workflows/nodes/apply-tag-node) and [Update Field](/the-platform/workflows/nodes/update-field-node) just before this node.
+- Put a [Wait until..](/the-platform/workflows/nodes/wait-until-node) node with calling hours in front of every call in a cadence.

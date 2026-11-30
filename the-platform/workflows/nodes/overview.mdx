@@ -19,6 +19,20 @@ Nodes are connected through **Decision Triggers**, which dictate the conversatio
   src="/images/decision-triggers.png"
 />
 
+## **Node Categories**
+
+The add-step menu in the workflow editor groups nodes into five categories. The same nodes are available in conversational workflows and in [cadences](/the-platform/cadences/overview).
+
+| Category | Nodes | What they do |
+|---|---|---|
+| **Interactions** | [AI Conversation](/the-platform/workflows/nodes/ai-conversation-node), [Knowledge Base](/the-platform/workflows/nodes/knowledge-base-node), [Transfer Call](/the-platform/workflows/nodes/transfer-call-node), [End Call](/the-platform/workflows/nodes/end-call-node), [API Call Setup](/the-platform/workflows/nodes/api-call-node) | Talk with the lead, answer questions, hand off and end the conversation |
+| **Functions** | [Apply Tag](/the-platform/workflows/nodes/apply-tag-node), [Update Field](/the-platform/workflows/nodes/update-field-node), [Automation](/the-platform/workflows/nodes/automation-node), [Initiate Live Call](/the-platform/workflows/nodes/initiate-live-call-node), [Send To Workflow](/the-platform/workflows/nodes/send-to-workflow-node), [Launch Workflow](/the-platform/workflows/nodes/launch-workflow-node), Abandonment | Record data, run integrations, place calls and move leads between workflows |
+| **Logic** | [Condition](/the-platform/workflows/nodes/condition-node), [A/B Testing](/the-platform/workflows/nodes/ab-testing-node), [Watcher](/the-platform/workflows/nodes/watcher-node) | Branch on lead data, split traffic and react to changes from anywhere |
+| **Timing** | [Wait until..](/the-platform/workflows/nodes/wait-until-node) | Pause for a time, for conditions or for the right calling hours |
+| **Other** | [Group](/the-platform/workflows/nodes/group-node), [Note](/the-platform/workflows/nodes/note-node) | Organize and annotate the canvas |
+
+Every workflow begins at the **start node**, which Plura places for you. The [Universal Prompt](/the-platform/workflows/universal-prompts) applies to every node in the workflow.
+
 ### **Building Nodes**
 
 Nodes can be created and configured either **manually** or using the **Node Wizard**. The **Node Wizard** simplifies node creation by automatically generating prompts, conditions, and other necessary configurations based on minimal input. More details on using the **Node Wizard** can be found in the **Building Workflows** section.

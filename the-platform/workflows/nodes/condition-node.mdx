@@ -1,0 +1,20 @@
+---
+title: "Condition Node"
+description: "Branch on what you already know about a lead"
+---
+
+## Overview
+
+The **Condition** node sends each lead down a different path based on its fields and tags. If the lead is qualified, go one way. If it came from a certain source, go another.
+
+## Settings
+
+- **Branches**: add a branch for each path and give it a **Branch Name**.
+- **Rules**: inside each branch, add rules that compare a field to a value, for example `lead_type` *equals* `tier_1`, or `tags` *contains* `booked`.
+- **Groups**: rules sit in groups. Choose whether **all** or **any** rules in a group must be true, and whether **all** or **any** groups must be true.
+- **All Others**: this branch matches every lead that none of the other branches matched, so nobody gets stuck.
+
+## Tips
+
+- Always connect the **All Others** branch.
+- Save results from earlier steps with [Update Field](/the-platform/workflows/nodes/update-field-node), then branch on them here.

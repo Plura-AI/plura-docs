@@ -1,0 +1,26 @@
+---
+title: "Update Field Node"
+description: "Write values into fields on the lead record"
+---
+
+## Overview
+
+The **Update Field** node writes values into fields on the lead's record: a status, an appointment time, a budget, a result from an earlier step. Because it updates the lead itself, the value is available to every later step, to reports and to your team.
+
+## Settings
+
+- **Field**: select a custom field. Create custom fields in **Settings**, under **Custom fields**.
+- **Value**: the value to store. Type a fixed value, such as `qualified`, or insert a variable in double curly braces, such as `{{appointment_time}}`, to save something collected earlier.
+
+You can set several fields in one node.
+
+## Common uses
+
+- Track where a lead is in a cadence, for example `call_status` = `attempt_2`.
+- Save the result of an [Automation](/the-platform/workflows/nodes/automation-node) or [API Call](/the-platform/workflows/nodes/api-call-node) step so later steps can branch on it.
+- Mark the outcome of a conversation, such as `lead_status` = `booked`.
+
+## Tips
+
+- Pair Update Field with [Apply Tag](/the-platform/workflows/nodes/apply-tag-node): tags are best for yes/no facts, fields for values that change.
+- Use the same field names across workflows and cadences, so reports line up.

@@ -1,0 +1,20 @@
+---
+title: "Launch Workflow Node"
+description: "Start another workflow alongside the current one"
+---
+
+## Overview
+
+The **Launch Workflow** node starts another workflow for the same lead, while the current workflow keeps going. It's how a cadence texts and calls at the same time: launch the SMS workflow, then carry on to the next wait or call.
+
+## Settings
+
+- **Workflow**: select the workflow to start.
+- **Description**: an optional note on why this workflow is launched.
+
+## Common uses
+
+- Start an SMS conversation alongside a call attempt.
+- Kick off a reminder or notification flow without pausing the main one.
+
+To hand the lead on instead of running in parallel, use [Send To Workflow](/the-platform/workflows/nodes/send-to-workflow-node).

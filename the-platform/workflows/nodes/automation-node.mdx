@@ -1,0 +1,24 @@
+---
+title: "Automation Node"
+description: "Run an integration or check from inside a workflow"
+---
+
+## Overview
+
+The **Automation** node runs a ready-made action from Plura's integrations library without leaving the workflow. Use it to check a phone number, look up data, call another service or push data to your other tools.
+
+## Examples
+
+- **Do-not-call checks**: look a number up with [Blacklist Alliance](/the-platform/integrations/validation/blacklist-alliance) before the first call in a cadence.
+- **Custom requests**: call your own endpoint with [Proxy API Request](/the-platform/integrations/data/proxy-api-request), for example to check calling hours or lead eligibility.
+- **Your automation platforms**: trigger scenarios in [Make](/the-platform/integrations/automations/make) or [Zapier](/the-platform/integrations/automations/zapier).
+
+See the [Integrations Overview](/the-platform/integrations/overview) for everything available.
+
+## Success and failure paths
+
+An Automation node has two outputs: one path for when the action succeeds and one for when it fails. Connect both, so a failed lookup never leaves a lead stuck.
+
+## Using the results
+
+Values returned by the action can be saved with an [Update Field](/the-platform/workflows/nodes/update-field-node) node, using variables such as `{{blacklist_message}}`. A [Condition](/the-platform/workflows/nodes/condition-node) can then branch on the saved value, for example to exit a lead whose number is listed.

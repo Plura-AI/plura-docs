@@ -1,0 +1,29 @@
+---
+title: "Wait until.. Node"
+description: "Pause for a set time, until conditions are met, or until the right hours"
+---
+
+## Overview
+
+The **Wait until..** node pauses the flow. It can wait for a set amount of time, wait until something happens, and keep the next step inside allowed days and hours, including the lead's own time zone. In cadences it spaces out attempts and keeps calls and texts at sensible times.
+
+## Settings
+
+- **Wait**: a fixed amount of time, such as 2 hours, or a value read from a custom field.
+- **Wait Conditions**: wait until conditions are met, using the same rules as a [Condition](/the-platform/workflows/nodes/condition-node). Turn on **Bypass Reminder on Condition Wait** to wait without sending the SMS reminder message.
+- **Specific days**: the days and hours when the flow may continue, with one or more time ranges per day, in the time zone you choose.
+- **Lead time zone**: apply the hours in each lead's own time zone. Set the **Timezone Field** to the custom field that holds it.
+
+## Presets
+
+The node includes presets for common waits:
+
+- Simple 30 minute delay
+- Wait until 9 AM next business day
+- Wait until call answered or timeout
+- 2 hours, but only during appropriate times
+
+## Tips
+
+- Put a Wait until.. with calling hours in front of every call attempt in a cadence.
+- Keep calls within legal hours in the lead's local time. See [Cadences Overview](/the-platform/cadences/overview#compliance).

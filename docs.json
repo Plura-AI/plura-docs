@@ -83,22 +83,66 @@
                     "group": "Nodes",
                     "pages": [
                       "the-platform/workflows/nodes/overview",
-                      "the-platform/workflows/nodes/ai-conversation-node",
-                      "the-platform/workflows/nodes/knowledge-base-node",
-                      "the-platform/workflows/nodes/end-call-node",
-                      "the-platform/workflows/nodes/transfer-call-node",
-                      "the-platform/workflows/nodes/api-call-node",
                       {
-                        "group": "Media Processing Node",
+                        "group": "Interactions",
                         "pages": [
-                          "the-platform/workflows/nodes/media-processing-node",
-                          "the-platform/workflows/nodes/taxonomy-manager"
+                          "the-platform/workflows/nodes/ai-conversation-node",
+                          "the-platform/workflows/nodes/knowledge-base-node",
+                          "the-platform/workflows/nodes/transfer-call-node",
+                          "the-platform/workflows/nodes/end-call-node",
+                          "the-platform/workflows/nodes/api-call-node",
+                          {
+                            "group": "Media Processing Node",
+                            "pages": [
+                              "the-platform/workflows/nodes/media-processing-node",
+                              "the-platform/workflows/nodes/taxonomy-manager"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "group": "Functions",
+                        "pages": [
+                          "the-platform/workflows/nodes/apply-tag-node",
+                          "the-platform/workflows/nodes/update-field-node",
+                          "the-platform/workflows/nodes/automation-node",
+                          "the-platform/workflows/nodes/initiate-live-call-node",
+                          "the-platform/workflows/nodes/send-to-workflow-node",
+                          "the-platform/workflows/nodes/launch-workflow-node"
+                        ]
+                      },
+                      {
+                        "group": "Logic",
+                        "pages": [
+                          "the-platform/workflows/nodes/condition-node",
+                          "the-platform/workflows/nodes/ab-testing-node",
+                          "the-platform/workflows/nodes/watcher-node"
+                        ]
+                      },
+                      {
+                        "group": "Timing",
+                        "pages": [
+                          "the-platform/workflows/nodes/wait-until-node"
+                        ]
+                      },
+                      {
+                        "group": "Other",
+                        "pages": [
+                          "the-platform/workflows/nodes/group-node",
+                          "the-platform/workflows/nodes/note-node"
                         ]
                       }
                     ]
                   },
                   "the-platform/workflows/decision-triggers",
                   "the-platform/workflows/universal-prompts"
+                ]
+              },
+              {
+                "group": "Cadences",
+                "pages": [
+                  "the-platform/cadences/overview",
+                  "the-platform/cadences/building-a-cadence"
                 ]
               },
               {
@@ -287,9 +331,21 @@
     ]
   },
   "redirects": [
-    { "source": "/api-reference/leads/get-lead", "destination": "/api-reference/leads/get-lead-by-phone" },
-    { "source": "/api-reference/tags/add-tag-to-lead", "destination": "/api-reference/tags/add-tag" },
-    { "source": "/api-reference/tags/remove-tag-from-lead", "destination": "/api-reference/tags/remove-tag" },
-    { "source": "/api-reference/workflows/update-&-send-to-workflow", "destination": "/api-reference/workflows/update-and-send-to-workflow" }
+    {
+      "source": "/api-reference/leads/get-lead",
+      "destination": "/api-reference/leads/get-lead-by-phone"
+    },
+    {
+      "source": "/api-reference/tags/add-tag-to-lead",
+      "destination": "/api-reference/tags/add-tag"
+    },
+    {
+      "source": "/api-reference/tags/remove-tag-from-lead",
+      "destination": "/api-reference/tags/remove-tag"
+    },
+    {
+      "source": "/api-reference/workflows/update-&-send-to-workflow",
+      "destination": "/api-reference/workflows/update-and-send-to-workflow"
+    }
   ]
 }

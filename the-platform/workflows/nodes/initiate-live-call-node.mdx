@@ -7,12 +7,18 @@ description: "Place an outbound call from inside a workflow or cadence"
 
 The **Initiate Live Call** node places an outbound call with one of your AI agents. In a cadence, each call attempt is an Initiate Live Call node. In a text conversation, it can call the lead the moment they ask to talk.
 
+<Frame caption="Name the step, pick the agent and the numbers, then branch on the call results">
+  <video autoPlay muted loop playsInline controls className="w-full" style={{ aspectRatio: "8 / 5" }} src="/images/guide/cadence-call.mp4" poster="/images/guide/cadence-call.jpg"></video>
+</Frame>
+
 ## Settings
 
 - **AI agent**: the agent that makes the call. Its workflow and voice handle the conversation.
-- **Outbound number**: the number the call comes from, which is what the lead sees on caller ID.
-- **Customer phone number**: the number to dial. By default this is `{{phone}}`. Turn on **Use a custom field** to read the recipient's number from another field.
-- **Customer data**: optional key and value pairs passed to the call, so the agent's workflow can use them.
+- **Phone numbers**:
+  - **Calls from**: a number or a number group to call out from. It's what the lead sees on caller ID. A group rotates caller IDs.
+  - **Calls to**: the number to dial. By default this is `{{phone}}`. Turn on **Use a custom field** to read the recipient's number from another field.
+- **Call results**: after the call ends, the flow continues with the call's data available as variables, such as `call_result`, `call_length`, `answered_by`, `to`, `from` and `call_id`. Use them in conditions or decision triggers to branch on the outcome, for example `call_result == "Answered"` or `answered_by == "human"`.
+- **Customer data**: optional key and value pairs passed to the call, so the agent's workflow can use them. They come back as `request_data` variables, such as `request_data.first_name`.
 
 ## Tips
 

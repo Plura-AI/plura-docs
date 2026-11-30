@@ -7,6 +7,10 @@ description: "Pause for a set time, until conditions are met, or until the right
 
 The **Wait until..** node pauses the flow. It can wait for a set amount of time, wait until something happens, and keep the next step inside allowed days and hours, including the lead's own time zone. In cadences it spaces out attempts and keeps calls and texts at sensible times.
 
+<Frame caption="Start from the Respectful Hours preset, then set the duration, business hours and lead hours">
+  <video autoPlay muted loop playsInline controls className="w-full" style={{ aspectRatio: "8 / 5" }} src="/images/guide/cadence-wait-watch.mp4" poster="/images/guide/cadence-wait-watch.jpg"></video>
+</Frame>
+
 ## Settings
 
 - **Wait**: a fixed amount of time, such as 2 hours, or a value read from a custom field.
@@ -16,12 +20,16 @@ The **Wait until..** node pauses the flow. It can wait for a set amount of time,
 
 ## Presets
 
-The node includes presets for common waits:
+**Quick setup** includes presets for common waits:
 
-- Simple 30 minute delay
-- Wait until 9 AM next business day
-- Wait until call answered or timeout
-- 2 hours, but only during appropriate times
+| Preset | What it does |
+|---|---|
+| **30 Min Wait** | A simple 30 minute delay |
+| **Next Business Day** | Waits until 9 AM the next business day |
+| **Call Success** | Waits until the call is answered or times out |
+| **Respectful Hours** | 2 hours, but only during appropriate times |
+
+After a preset, everything stays editable. The **Summary** at the bottom of the panel spells out exactly when the flow will move on, for example *Wait 2 hours • Only Weekdays, 9 AM–5 PM • Lead timezone hours in workspace*.
 
 ## Tips
 

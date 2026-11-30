@@ -5,7 +5,11 @@ description: "What happens on voicemail, where call data goes, and how to start 
 
 ## Voicemail message
 
-What the agent leaves when an outbound call reaches voicemail. Keep it under 20 seconds: who's calling, why, and how to call back.
+What the agent leaves when an outbound call reaches voicemail. Keep it under 20 seconds: who's calling, why, and how to call back. The section counts the characters and estimates how long the message takes to say.
+
+<Frame caption="The Voicemail message section, with a variable for the lead's first name">
+  <img src="/images/guide/agent-voicemail.jpg" alt="The Voicemail message section with a short message filled in" />
+</Frame>
 
 ```text
 Hi, this is Ava from Summit Home Energy, calling about the free solar
@@ -19,7 +23,13 @@ Once a call finishes, Plura sends a POST request with the call details to the UR
 
 ## Deploy phone calls
 
-Start calls with this agent from your own code. The section gives you a ready-made request to copy. It needs:
+Start calls with this agent from your own code. The section gives you a ready-made request to copy.
+
+<Frame caption="Deploy phone calls: a ready-made cURL request to copy">
+  <img src="/images/guide/agent-deploy.jpg" alt="The Deploy phone calls section with a cURL example" />
+</Frame>
+
+It needs:
 
 - **agent**: this agent's ID
 - **phone**: the number to call

@@ -3,25 +3,23 @@ title: "End Call Node"
 description: "Ends the call or conversation politely"
 ---
 
-<iframe
-  width="720"
-  height="405"
-  src="https://www.youtube.com/embed/AXZmOTkJokw?list=PL4Esdvw6Uoe2hhGH996R9_fkN32XqM0C-"
-  title="End Call Node"
-  frameBorder="0"
-  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-  referrerPolicy="strict-origin-when-cross-origin"
-  allowFullScreen
-></iframe>
-
-
 ## Overview
 
 The **End Call** node ends the conversation. When it's reached, the AI delivers its closing message, if there is one, and then hangs up or closes the conversation. Nothing runs after it.
 
 ## Settings
 
+- **Name** and **Description**: what this ending is for, such as `end-confirmed`.
 - **Response**: the closing message. Use **Exact text** for a fixed goodbye, or **AI prompt** to fit the goodbye to what happened.
+- **More settings**: make it a **Global step**, or adjust its **Voice settings**.
+
+<Frame caption="An End Call step: name, description, Response and more settings">
+  <img src="/images/guide/node-end-call.jpg" alt="The End Call step settings panel" style={{ maxWidth: "400px", margin: "0 auto" }} />
+</Frame>
+
+<Frame caption="Its Response: a short AI prompt for a warm goodbye">
+  <img src="/images/guide/node-end-call-response.jpg" alt="The End Call Response with an AI prompt that confirms the appointment time" style={{ maxWidth: "400px", margin: "0 auto" }} />
+</Frame>
 
 ## Tips
 

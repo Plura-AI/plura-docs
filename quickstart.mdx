@@ -25,7 +25,7 @@ This guide builds a simple voice agent that greets a caller, asks one question a
 
 ## 2. Write the Universal Prompt
 
-Select **Universal Prompt** in the editor and describe who the AI is, who it works for, its tone, and what it must never do. Every step follows it. Conversational workflows can't run without one.
+Open the **Universal Prompt** with the globe button in the editor's bottom toolbar and describe who the AI is, who it works for, its tone, and what it must never do. Every step follows it. Conversational workflows can't run without one.
 
 ```text
 You are Ava, a friendly assistant for Summit Home Energy.
@@ -39,13 +39,13 @@ See [Universal Prompts](/the-platform/workflows/universal-prompts) for a full te
 
 ## 3. Add the steps
 
-<Frame caption="Adding a step, naming it and writing its prompt">
-  <video autoPlay muted loop playsInline className="w-full" style={{ aspectRatio: "8 / 5" }} src="/images/guide/add-step.mp4" poster="/images/guide/add-step.jpg"></video>
+<Frame caption="Adding a step, connecting it, naming it and writing its prompt">
+  <video autoPlay muted loop playsInline controls className="w-full" style={{ aspectRatio: "8 / 5" }} src="/images/guide/bw-add-step.mp4" poster="/images/guide/bw-add-step.jpg"></video>
 </Frame>
 
 <Steps>
   <Step title="Add a conversation step">
-    Select **Add AI Conversation** in the toolbar, then double-click the new step. Name it `confirm-interest`, keep **Reply with** set to **AI prompt**, and write one clear objective: greet the caller by name and ask if they're still interested in a free estimate.
+    Select **Add step** (or press <kbd>/</kbd>) and pick **AI Conversation**, then double-click the new step. Name it `confirm-interest`, keep **Reply with** set to **AI prompt**, and write one clear objective: greet the caller by name and ask if they're still interested in a free estimate.
   </Step>
   <Step title="Add an ending">
     Add an **End Call** step for a polite goodbye.

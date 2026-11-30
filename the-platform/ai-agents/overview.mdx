@@ -15,15 +15,34 @@ If a workflow decides **what** is said, an AI agent decides **how** it's said an
 - Filter by **All**, **Active** or **Inactive**, and sort by **Created**
 - **Export** the list
 
+## Creating an agent
+
+1. Open **AI Agents** and select **Create Agent**.
+2. Under **Start from**, choose **Start from scratch**. Under **Channel**, choose **Outbound/Inbound Calls**.
+3. Give the agent a name your team will recognize, such as "Solar estimate agent".
+4. Pick a **Voice**. Scroll the list or type to search by name.
+5. Under **Phone numbers and workflows**, set the **Inbound** and **Outbound** workflow and number. Set up at least one direction; you can change these later. No number yet? Select **Get a phone number** right in the dropdown.
+6. Select **Create agent**. Its card appears in the list with its voice and numbers.
+
+<Frame caption="Create an agent: a name, a voice, and a workflow and number for each direction">
+  <video autoPlay muted loop playsInline controls className="w-full" style={{ aspectRatio: "8 / 5" }} src="/images/guide/agent-create.mp4" poster="/images/guide/agent-create.jpg"></video>
+</Frame>
+
 ## Inside an agent
 
-Open an agent to edit it. The header shows its status, a **Go live** switch, **Test agent** and **Save**. Three tabs sit underneath:
+Open an agent to edit it. The header shows its status, a **Live** switch, **Test agent** and **Save**. Three tabs sit underneath:
 
 - **Settings**: everything about how the agent works
 - **Calls**: the agent's call history
 - **Transfers**: calls the agent handed to a person
 
 ### Settings sections
+
+Every setting lives on one page, grouped into sections. The list on the right jumps straight to each one.
+
+<Frame caption="A slow scroll through an agent's settings, from Identity to Deploy phone calls">
+  <video autoPlay muted loop playsInline controls className="w-full" style={{ aspectRatio: "8 / 5" }} src="/images/guide/agent-editor.mp4" poster="/images/guide/agent-editor.jpg"></video>
+</Frame>
 
 | Section | What it controls | Page |
 |---|---|---|
@@ -42,8 +61,8 @@ Open an agent to edit it. The header shows its status, a **Go live** switch, **T
 1. Fill in **Identity** and **Phone numbers and workflows**.
 2. Choose a **Voice**.
 3. Review **Calling and compliance** for your industry.
-4. Use **Test agent** to try it.
-5. Switch on **Go live** and select **Save**.
+4. Use **Test agent** to place a real call to your phone. See [Calls & Transfers](/the-platform/ai-agents/calls#testing-an-agent).
+5. Switch on **Live** and select **Save**.
 
 <Tip>
 A workflow only runs when at least one agent uses it. If your workflow editor shows "no agent uses this workflow", attach it here under **Phone numbers and workflows**.

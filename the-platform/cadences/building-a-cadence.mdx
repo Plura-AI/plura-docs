@@ -11,6 +11,14 @@ This guide builds a simple first-day cadence: check the number, call right away,
 - An **SMS workflow** if you want to text, plus a texting-approved number.
 - The **custom fields** you want to track, such as a call status and the lead's time zone. Create them in **Settings**, under **Custom fields**.
 
+## Watch one get built
+
+Here's a small cadence from start to finish: create it, set the Start channel, add an **Initiate Live Call**, a **Wait until..** and a **Watcher**, and connect them.
+
+<Frame caption="Create a cadence, set Start, add the steps and connect them">
+  <video autoPlay muted loop playsInline controls className="w-full" style={{ aspectRatio: "8 / 5" }} src="/images/guide/cadence-build.mp4" poster="/images/guide/cadence-build.jpg"></video>
+</Frame>
+
 ## Build it
 
 <Steps>
@@ -25,6 +33,10 @@ This guide builds a simple first-day cadence: check the number, call right away,
   </Step>
   <Step title="Make the first attempt">
     Record the attempt first, so you always know where a lead is: add an [Apply Tag](/the-platform/workflows/nodes/apply-tag-node) step such as `attempt_1` and an [Update Field](/the-platform/workflows/nodes/update-field-node) step that sets your call status field. Then add [Initiate Live Call](/the-platform/workflows/nodes/initiate-live-call-node), choose the AI agent, the number to call from, and the lead's phone number.
+
+    <Frame caption="Set up Initiate Live Call: the agent, the numbers, and the call results you can branch on">
+      <video autoPlay muted loop playsInline controls className="w-full" style={{ aspectRatio: "8 / 5" }} src="/images/guide/cadence-call.mp4" poster="/images/guide/cadence-call.jpg"></video>
+    </Frame>
   </Step>
   <Step title="Text at the same time">
     Add a [Launch Workflow](/the-platform/workflows/nodes/launch-workflow-node) step and pick your SMS workflow. It starts the text conversation while the cadence carries on to the next step.
@@ -56,6 +68,10 @@ Every cadence needs a way out. Build it before you turn the cadence on.
     Finish the exit path with an **End Call** step.
   </Step>
 </Steps>
+
+<Frame caption="Set the Wait until.. step inside calling hours, then a Watcher that pulls leads out">
+  <video autoPlay muted loop playsInline controls className="w-full" style={{ aspectRatio: "8 / 5" }} src="/images/guide/cadence-wait-watch.mp4" poster="/images/guide/cadence-wait-watch.jpg"></video>
+</Frame>
 
 Now anything can stop the cadence by adding the exit tag: an opt-out in your SMS workflow, a booked appointment in your voice workflow, or your own system through the [Add Tag](/api-reference/tags/add-tag) API.
 

@@ -3,26 +3,24 @@ title: "Transfer Call Node"
 description: "Hands the call over to a person or another number"
 ---
 
-<iframe
-  width="720"
-  height="405"
-  src="https://www.youtube.com/embed/qtUaut8Om18?list=PL4Esdvw6Uoe2hhGH996R9_fkN32XqM0C-"
-  title="Transfer Call Node"
-  frameBorder="0"
-  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-  referrerPolicy="strict-origin-when-cross-origin"
-  allowFullScreen
-></iframe>
-
-
 ## Overview
 
 The **Transfer Call** node hands a live call to another phone number: your sales team, a support line, a partner. Once the call is handed off, the AI's part is done.
 
 ## Settings
 
-- **Transfer setup**: the number to transfer the call to.
+- **Transfer setup**: where the call goes, warm or cold, and what the AI says on the way.
+  - **Transfer number**: the number to transfer the call to.
+  - **Warm transfer**: off by default (a cold transfer). Turn it on and the AI stays on the line as a bridge: it says a **Warm transfer message** to the caller while the line connects, gives the person who answers an **Agent context message**, and waits up to the **Transfer timeout** for them to pick up.
+  - **Transfer goal**: what success and failure look like, plus notes for the call summary.
+  - **Billing duration**: set a custom billing duration for this transfer.
 - **Response**: an optional message before the transfer, such as "Let me connect you with a specialist now."
+
+The step has two exits on the canvas, **Connected** and **Failed**, so you can plan what happens when nobody picks up.
+
+<Frame caption="A warm transfer: the AI briefs the specialist before it drops off">
+  <img src="/images/guide/node-transfer-setup.jpg" alt="The Transfer setup panel with a transfer number and warm transfer messages" style={{ maxWidth: "420px", margin: "0 auto" }} />
+</Frame>
 
 ## Tips
 

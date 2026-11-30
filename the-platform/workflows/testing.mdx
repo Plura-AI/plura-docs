@@ -20,22 +20,15 @@ You'll also find **Errors** under **More actions**.
 
 ## Test on every channel
 
-<iframe
-  width="720"
-  height="405"
-  src="https://www.youtube.com/embed/6RmbqCJkq2Q?list=PL4Esdvw6Uoe2hhGH996R9_fkN32XqM0C-"
-  title="Testing Your Nodes"
-  frameBorder="0"
-  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-  referrerPolicy="strict-origin-when-cross-origin"
-  allowFullScreen
-></iframe>
-
 Select the arrow next to **Test** and choose how to test:
 
-<Frame>
-  <img src="/images/guide/test-menu.jpg" alt="The Test menu with Webchat, Voice, SMS and RCS options" style={{ maxWidth: "520px", margin: "0 auto" }} />
+<Frame caption="The full loop: pick Webchat, fill in test data, publish, chat, and read the Step inspector.">
+  <video autoPlay muted loop playsInline controls className="w-full" style={{ aspectRatio: "8 / 5" }} src="/images/guide/bw-test.mp4" poster="/images/guide/bw-test.jpg"></video>
 </Frame>
+
+<Note>
+Tests run the **published** version of the workflow. If you test before publishing, the AI replies that the flow doesn't exist or hasn't been published. Publish first, then test.
+</Note>
 
 - **Webchat**: chat with the flow in the editor. Fastest for checking logic.
 - **Voice**: place a test call. Use it to check timing, interruptions and how replies sound.
@@ -56,7 +49,7 @@ While you test, the active step lights up on the canvas and the **Step inspector
 
 Use the arrows to move between steps, and **Fine-tune** to refine a step's behavior from what you see.
 
-<Frame caption="A Webchat test with the Step inspector following each route">
+<Frame caption="A real Webchat test of the solar workflow, with the Step inspector following each route">
   <video autoPlay muted loop playsInline className="w-full" style={{ aspectRatio: "8 / 5" }} src="/images/guide/worked-example.mp4" poster="/images/guide/worked-example.jpg"></video>
 </Frame>
 
@@ -77,17 +70,6 @@ Run the happy path first, then try to break it:
 If the AI handles a moment wrong, you can show it the right way. Open the step's **Behavior refinement** section and add examples, under **Responses**, **Conditions** or **Decision Triggers**: a piece of conversation history and what the AI should have done. Plura uses these examples on that step from then on.
 
 ## Watch real traffic with Analytics
-
-<iframe
-  width="720"
-  height="405"
-  src="https://www.youtube.com/embed/CCJyG2oETcY?list=PL4Esdvw6Uoe2hhGH996R9_fkN32XqM0C-"
-  title="Node Analytics Overview"
-  frameBorder="0"
-  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-  referrerPolicy="strict-origin-when-cross-origin"
-  allowFullScreen
-></iframe>
 
 Switch the editor from **Build** to **Analytics** to see how leads actually move through the workflow. Look for steps where many leads stall, loop or drop off. They usually need a clearer question, a missing trigger or a better global step.
 

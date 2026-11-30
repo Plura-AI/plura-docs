@@ -3,18 +3,6 @@ title: "Decision Triggers"
 description: "How Plura decides where a conversation goes next, and how to write triggers that route correctly every time"
 ---
 
-<iframe
-  width="720"
-  height="405"
-  src="https://www.youtube.com/embed/4hNpflx36BM"
-  title="Decision Triggers"
-  frameBorder="0"
-  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-  referrerPolicy="strict-origin-when-cross-origin"
-  allowFullScreen
-></iframe>
-
-
 ## What a decision trigger is
 
 A **decision trigger** is the connection between two steps. It tells Plura what the lead has to say or do for the conversation to take that path. After every reply, Plura reads the triggers leaving the current step, plus any [global steps](/the-platform/workflows/global-steps), and takes the one that matches. If none match, the conversation stays where it is.
@@ -28,8 +16,8 @@ Triggers are read by Plura's router, not by the lead. They describe **classifica
 3. Give the trigger a short **label** in kebab-case, for example `interested`.
 4. Describe when it should fire, and select **Save**.
 
-<Frame caption="Connect two steps, then define the decision trigger and its conditions">
-  <video autoPlay muted loop playsInline className="w-full" style={{ aspectRatio: "8 / 5" }} src="/images/guide/connect-trigger.mp4" poster="/images/guide/connect-trigger.jpg"></video>
+<Frame caption="Connect two steps, select the connection and the pencil, then write the label and the conditions.">
+  <video autoPlay muted loop playsInline controls className="w-full" style={{ aspectRatio: "8 / 5" }} src="/images/guide/bw-connect.mp4" poster="/images/guide/bw-connect.jpg"></video>
 </Frame>
 
 Triggers always run one way, from the bottom of one step to the top of the next. A step can have many triggers leaving it, and many arriving.

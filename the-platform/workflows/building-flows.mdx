@@ -3,18 +3,6 @@ title: "Building Workflows"
 description: "Plan, build, connect, test and publish a workflow that holds up in real conversations"
 ---
 
-<iframe
-  width="720"
-  height="405"
-  src="https://www.youtube.com/embed/VXcc-rE_3sw?list=PL4Esdvw6Uoe2hhGH996R9_fkN32XqM0C-"
-  title="Workflow builder"
-  frameBorder="0"
-  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-  referrerPolicy="strict-origin-when-cross-origin"
-  allowFullScreen
-></iframe>
-
-
 Great workflows are planned before they're built. This page walks through the whole process, from mapping the conversation to publishing it.
 
 ## 1. Plan the conversation
@@ -33,21 +21,42 @@ Before opening the editor, write down:
 
 ## 2. Create the workflow and set the trigger
 
-1. Go to **Workflows** > **Create Workflow**, fill in the name, description and channel, and select **Create**.
-2. Select **New version** to create the first version and open the canvas.
-3. Double-click **Start**, choose the channel, and for Voice choose the **Call direction**: Inbound Calls, Outbound Calls or Webcall. Select **Save**.
+1. Go to **Workflows** > **Create Workflow**. Give it a **Name** and a one-line **Description**, choose the **Channel** (Web, SMS, Voice, RCS or Omnichannel), optionally file it in a **Collection**, and select **Create**.
+2. Open the workflow. It has no versions yet, so select **New version**, name it (for example `v1`) and select **Create**. The canvas opens with a single **Start** step.
+3. Get to know the toolbar: **Issues**, **Test** and **Publish** sit at the top, and **Add step** sits at the bottom.
+
+<Frame caption="Create the workflow, then its first version. Every click, slowed down.">
+  <video autoPlay muted loop playsInline controls className="w-full" style={{ aspectRatio: "8 / 5" }} src="/images/guide/bw-create.mp4" poster="/images/guide/bw-create.jpg"></video>
+</Frame>
+
+Next, tell the workflow how leads get in:
+
+1. Double-click **Start**.
+2. Under **Select channel**, pick SMS, Webchat, Voice or RCS.
+3. For Voice, open **Call direction** and choose **Inbound Calls** (it answers), **Outbound Calls** (it dials) or **Webcall** (it runs in a browser).
+4. Select **Save**. The Start step now shows what triggers the workflow.
+
+<Frame caption="Set the trigger on Start: the channel first, then the call direction.">
+  <video autoPlay muted loop playsInline controls className="w-full" style={{ aspectRatio: "8 / 5" }} src="/images/guide/bw-trigger.mp4" poster="/images/guide/bw-trigger.jpg"></video>
+</Frame>
 
 ## 3. Write the Universal Prompt
 
-Open **Universal Prompt** and set who the AI is and the rules it follows everywhere. Conversational workflows need one before they can run. See [Universal Prompts](/the-platform/workflows/universal-prompts).
+Open the **Universal Prompt** with the globe button at the end of the bottom toolbar. Write who the AI is and the rules it follows everywhere, then set the **Workflow goal**: the result that counts as success. Select **Save**, and the "Global prompt is empty" issue disappears. Conversational workflows need a Universal Prompt before they can run. See [Universal Prompts](/the-platform/workflows/universal-prompts).
+
+<Frame caption="Write the Universal Prompt and the Workflow goal, then save.">
+  <video autoPlay muted loop playsInline controls className="w-full" style={{ aspectRatio: "8 / 5" }} src="/images/guide/bw-universal.mp4" poster="/images/guide/bw-universal.jpg"></video>
+</Frame>
 
 ## 4. Add steps
 
-Open **Add step** (or press <kbd>/</kbd>, or use the quick-add buttons) and pick a step. Search by name, or browse the **Interactions**, **Functions**, **Logic**, **Timing** and **Other** tabs. Double-click any step to open its settings.
+Open **Add step** (or press <kbd>/</kbd>, or use the quick-add buttons) and pick a step. Search by name, or browse the **Interactions**, **Functions**, **Logic**, **Timing** and **Other** tabs. The step lands on the canvas: move it into place, drag from the dot under the previous step to its top to connect them, then double-click it to open its settings.
 
-<Frame caption="Add a step, name it, describe it, then write its prompt under Response.">
-  <video autoPlay muted loop playsInline className="w-full" style={{ aspectRatio: "8 / 5" }} src="/images/guide/add-step.mp4" poster="/images/guide/add-step.jpg"></video>
+<Frame caption="Add a step, connect it, name it, describe it, then write its prompt under Response.">
+  <video autoPlay muted loop playsInline controls className="w-full" style={{ aspectRatio: "8 / 5" }} src="/images/guide/bw-add-step.mp4" poster="/images/guide/bw-add-step.jpg"></video>
 </Frame>
+
+Want the full tour of what's in each tab? See [Nodes](/the-platform/workflows/nodes/overview).
 
 For each conversation step:
 
@@ -59,10 +68,10 @@ For each conversation step:
 
 ## 5. Connect steps with decision triggers
 
-Drag from the dot at the bottom of one step to the top of another. Each connection is a decision trigger with a **label** and a description of when to take it. Select the pencil on the connection to write them.
+Drag from the dot at the bottom of one step to the top of another. Each connection is a decision trigger with a **label** and a description of when to take it. Select the connection, then the pencil, to open the **Decision trigger** panel. It shows the two steps it connects. Give it a unique kebab-case label, describe exactly when it should fire, and select **Save**.
 
-<Frame caption="Connect two steps, then name the decision trigger and describe exactly when it should fire.">
-  <video autoPlay muted loop playsInline className="w-full" style={{ aspectRatio: "8 / 5" }} src="/images/guide/connect-trigger.mp4" poster="/images/guide/connect-trigger.jpg"></video>
+<Frame caption="Connect two steps, then label the decision trigger and describe exactly when it fires.">
+  <video autoPlay muted loop playsInline controls className="w-full" style={{ aspectRatio: "8 / 5" }} src="/images/guide/bw-connect.mp4" poster="/images/guide/bw-connect.jpg"></video>
 </Frame>
 
 - Give every connection leaving a step a **unique label**.
@@ -85,11 +94,19 @@ Every path must end in a **Transfer Call**, an **End Call**, a **Send To Workflo
 
 ## 9. Test
 
-Clear the **issues** list, then select **Test** and run through every path by Webchat, Voice, SMS or RCS. See [Testing & Debugging](/the-platform/workflows/testing).
+Clear what you can from the **Issues** list, then open **Test** and run through every path by Webchat, Voice, SMS or RCS. Fill in **Test data** for any variables your prompts use, such as `{{first_name}}`.
+
+Tests run the **published** version, so publish before you test. If issues are still open, Plura lists them first: fix them, or select **Ignore & Publish**. Then start the chat and reply the way a real lead would. The **Step inspector** shows which trigger matched and where the conversation went.
+
+<Frame caption="Open Test, fill in test data, publish, then chat. The Step inspector follows every route.">
+  <video autoPlay muted loop playsInline controls className="w-full" style={{ aspectRatio: "8 / 5" }} src="/images/guide/bw-test.mp4" poster="/images/guide/bw-test.jpg"></video>
+</Frame>
+
+See [Testing & Debugging](/the-platform/workflows/testing).
 
 ## 10. Publish and go live
 
-**Publish** the version, then attach the workflow to an [AI agent](/the-platform/ai-agents/overview). A workflow only runs when at least one agent uses it.
+Once every path behaves, make sure the version you want is **Published**, then attach the workflow to an [AI agent](/the-platform/ai-agents/overview). A workflow only takes real calls when at least one agent uses it.
 
 ## A worked example
 

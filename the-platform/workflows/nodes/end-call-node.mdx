@@ -1,6 +1,6 @@
 ---
 title: "End Call Node"
-description: "Terminates the conversation when necessary"
+description: "Ends the call or conversation politely"
 ---
 
 <iframe
@@ -14,21 +14,18 @@ description: "Terminates the conversation when necessary"
   allowFullScreen
 ></iframe>
 
+
 ## Overview
 
-Aside from the usual node configurations, the **End Call Node** does not include any additional settings. Its sole function is to **end the call and terminate the workflow** once reached. This node is typically used to ensure structured call conclusions, provide a defined exit point in a conversation, or gracefully wrap up interactions with a closing message.
+The **End Call** node ends the conversation. When it's reached, the AI delivers its closing message, if there is one, and then hangs up or closes the conversation. Nothing runs after it.
 
-<img
-  width="400"
-  src="/images/end-call-node.png"
-/>
+## Settings
 
-## Functionality
+- **Response**: the closing message. Use **Exact text** for a fixed goodbye, or **AI prompt** to fit the goodbye to what happened.
 
-When the **End Call Node** is triggered, the AI agent will:
+## Tips
 
-- Deliver the **predefined response** from **Response Setup** (if configured).
-- **End the call** immediately after speaking the response.
-- **Terminate the workflow**, preventing any further progression.
-
-This node is essential for structuring **clear, well-managed call flows**, ensuring conversations end naturally and effectively.
+- Put an End Call at the end of every path, so no conversation is left hanging.
+- Always write a closing message. A call that ends in silence feels broken, and on an opt-out it looks like you ignored the request.
+- Tag the outcome with [Apply Tag](/the-platform/workflows/nodes/apply-tag-node) just before the End Call.
+- In [cadences](/the-platform/cadences/overview), End Call is how a lead leaves the cadence.

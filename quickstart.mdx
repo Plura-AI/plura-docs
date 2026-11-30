@@ -1,0 +1,102 @@
+---
+title: "Quickstart"
+description: "Go from a new account to a live AI agent taking real calls"
+---
+
+This guide builds a simple voice agent that greets a caller, asks one question and ends the call politely. It takes about 20 minutes. Once it works, everything else in Plura is more of the same building blocks.
+
+## 1. Create a workflow
+
+<Steps>
+  <Step title="Start the workflow">
+    Go to **Workflows** and select **Create Workflow**. Give it a **Name** and a **Description**, pick the **Channel** (choose **Voice** for this guide), optionally put it in a **Collection**, and select **Create**.
+  </Step>
+  <Step title="Create the first version">
+    A new workflow has no versions yet. Select **New version** and give it a name such as `v1`. A version is a saved snapshot of the flow, and creating one opens the canvas.
+  </Step>
+  <Step title="Set the trigger">
+    Double-click the **Start** step. Under **Select channel**, choose **Voice**, then under **Call direction** choose **Inbound Calls**, **Outbound Calls** or both. Select **Save**.
+  </Step>
+</Steps>
+
+## 2. Write the Universal Prompt
+
+Select **Universal Prompt** in the editor and describe who the AI is, who it works for, its tone, and what it must never do. Every step follows it. Conversational workflows can't run without one.
+
+```text
+You are Ava, a friendly assistant for Summit Home Energy.
+You're calling people who asked for a free solar savings estimate.
+Be warm, brief and clear. One question at a time.
+Never make promises about pricing. If asked, say a specialist will cover it.
+If someone asks you to stop contacting them, apologize and confirm right away.
+```
+
+See [Universal Prompts](/the-platform/workflows/universal-prompts) for a full template.
+
+## 3. Add the steps
+
+<Steps>
+  <Step title="Add a conversation step">
+    Select **Add AI Conversation** in the toolbar, then double-click the new step. Name it `confirm-interest`, keep **Reply with** set to **AI prompt**, and write one clear objective: greet the caller by name and ask if they're still interested in a free estimate.
+  </Step>
+  <Step title="Add an ending">
+    Add an **End Call** step for a polite goodbye.
+  </Step>
+  <Step title="Connect them">
+    Drag from the dot at the bottom of **Start** to the top of `confirm-interest`. Then drag from `confirm-interest` to **End Call** and describe the decision trigger, for example: *"Caller has answered whether they're still interested."*
+  </Step>
+</Steps>
+
+<Tip>
+Keep each step to one question. A step that asks one thing is easy to test and easy to fix. See [Writing Great Nodes](/the-platform/workflows/writing-great-nodes).
+</Tip>
+
+## 4. Fix issues and test
+
+- The **issues** badge at the top of the editor lists anything that stops the workflow from running, such as a Start step with no connection or a missing Universal Prompt. Select an issue and **Go to node** to fix it.
+- Select **Test** and choose a channel: **Webchat** to chat with the flow, **Voice** to place a test call, or **SMS** or **RCS** to send a test message. Watch which step is active and why the AI moved on.
+
+## 5. Publish
+
+Select **Publish** to publish this version. Your agent runs the published version, so you can keep editing a new version safely.
+
+## 6. Get ready to call
+
+Open **Get started** in the sidebar and finish the remaining steps:
+
+- **Set up billing**: add a card so Plura can place calls and send texts.
+- **Buy a phone number**: the number your agent calls and texts from.
+
+## 7. Put an AI agent live
+
+<Steps>
+  <Step title="Create the agent">
+    Go to **AI Agents** and select **Create Agent**.
+  </Step>
+  <Step title="Connect your workflow and number">
+    Under **Phone numbers and workflows**, choose the number that rings this agent and the workflow that runs for inbound calls, and the number and workflow for outbound calls.
+  </Step>
+  <Step title="Pick a voice">
+    Under **Voice**, browse the voice library and choose one that fits your brand.
+  </Step>
+  <Step title="Go live">
+    Use **Test agent** to try it, then switch on **Go live** at the top of the agent and select **Save**. Call your number to hear it answer, or place outbound calls with the ready-made request under **Deploy phone calls**.
+  </Step>
+</Steps>
+
+## What to build next
+
+<CardGroup cols={2}>
+  <Card title="Handle anything, anywhere" icon="globe" href="/the-platform/workflows/global-steps">
+    Add global steps for stop requests, wrong numbers and questions.
+  </Card>
+  <Card title="Follow up automatically" icon="calendar-days" href="/the-platform/cadences/building-a-cadence">
+    Build a cadence that calls and texts new leads until they respond.
+  </Card>
+  <Card title="Route like a pro" icon="code-branch" href="/the-platform/workflows/decision-triggers">
+    Write decision triggers that pick the right path every time.
+  </Card>
+  <Card title="Test and debug" icon="vial" href="/the-platform/workflows/testing">
+    Catch problems before your leads do.
+  </Card>
+</CardGroup>

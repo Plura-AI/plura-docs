@@ -55,6 +55,8 @@
             "group": "Get Started",
             "pages": [
               "intro-to-plura",
+              "how-plura-works",
+              "quickstart",
               "compliance"
             ]
           },
@@ -79,6 +81,11 @@
                 "pages": [
                   "the-platform/workflows/overview",
                   "the-platform/workflows/building-flows",
+                  "the-platform/workflows/writing-great-nodes",
+                  "the-platform/workflows/decision-triggers",
+                  "the-platform/workflows/global-steps",
+                  "the-platform/workflows/universal-prompts",
+                  "the-platform/workflows/testing",
                   {
                     "group": "Nodes",
                     "pages": [
@@ -108,7 +115,8 @@
                           "the-platform/workflows/nodes/automation-node",
                           "the-platform/workflows/nodes/initiate-live-call-node",
                           "the-platform/workflows/nodes/send-to-workflow-node",
-                          "the-platform/workflows/nodes/launch-workflow-node"
+                          "the-platform/workflows/nodes/launch-workflow-node",
+                          "the-platform/workflows/nodes/abandonment-node"
                         ]
                       },
                       {
@@ -133,9 +141,7 @@
                         ]
                       }
                     ]
-                  },
-                  "the-platform/workflows/decision-triggers",
-                  "the-platform/workflows/universal-prompts"
+                  }
                 ]
               },
               {
@@ -145,6 +151,7 @@
                   "the-platform/cadences/building-a-cadence"
                 ]
               },
+              "the-platform/phone-numbers",
               {
                 "group": "Integrations",
                 "pages": [

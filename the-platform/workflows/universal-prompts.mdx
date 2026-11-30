@@ -1,6 +1,6 @@
 ---
 title: "Universal Prompts"
-description: "A persistent prompt that guides AI behavior across the entire workflow"
+description: "The workflow-wide instructions every step follows"
 ---
 
 <iframe
@@ -14,41 +14,66 @@ description: "A persistent prompt that guides AI behavior across the entire work
   allowFullScreen
 ></iframe>
 
-## Overview
 
-**Universal Prompts** serve as a persistent, system-wide instruction set that shapes how the AI communicates throughout the entire workflow. Unlike node-specific instructions, Universal Prompts remain active regardless of which node is currently being used. These prompts help maintain **conversation style, tone, behavior, and response constraints** across all interactions.
+## What the Universal Prompt does
 
-![/images/universal-prompt.png\+\_existingInIndexedDbMintlify](/images/universal-prompt.png)
+The **Universal Prompt** is a set of instructions that applies on every step of a workflow. Step prompts say *what to do right now*. The Universal Prompt says *who the AI is and how it behaves everywhere*: identity, tone, limits and rules.
 
-## Key Functions of Universal Prompts
+Open it with the **Universal Prompt** button in the editor. Conversational workflows can't run without one: the editor flags an empty Universal Prompt as an issue. Cadences don't need one.
 
-Universal Prompts provide a **foundational guide** for AI responses, ensuring a controlled and predictable conversational experience. They are particularly useful for:
+## What to put in it
 
-- **Defining AI Identity & Role** – Establishing how the AI presents itself, including its persona, purpose, and limitations.
-- **Setting Communication Style & Tone** – Dictating response formality, warmth, professionalism, or neutrality.
-- **Providing Response Boundaries** – Controlling what information the AI can or cannot provide.
-- **Handling Unstructured Inputs** – Offering guidance on how the AI should react to vague or off-topic user responses.
-- **Ensuring Compliance & Data Privacy** – Enforcing response constraints related to security, legal, or regulatory policies.
+| Section | What it covers |
+|---|---|
+| **Identity** | The AI's name, who it works for and why it's contacting the lead |
+| **Tone** | Warm, brief, formal or casual. How long replies should be on voice |
+| **Facts** | The few things the AI must always know: business name, hours, service area |
+| **Limits** | What it must never say or promise: prices, legal advice, guarantees |
+| **Handling the unexpected** | What to do with off-topic, vague or confusing replies |
+| **AI disclosure** | How to answer "am I talking to a real person?" |
+| **Compliance and privacy** | Opt-out handling, what personal data it must not ask for |
 
-## How Universal Prompts Work
+## A template
 
-Universal Prompts act as a **default behavior guide** that influences how AI processes user interactions. They are applied globally and persist **across all nodes**, meaning that the AI follows the same conversational rules no matter which part of the workflow it is currently in.
+```text
+IDENTITY
+You are Ava, a friendly assistant for Summit Home Energy in Austin, Texas.
+You're contacting people who asked for a free solar savings estimate.
 
-These prompts can include:
+TONE
+Warm, confident and brief. On calls, keep replies to one or two short
+sentences and ask one question at a time. Use the lead's first name naturally.
 
-- **General instructions** that dictate how the AI should handle various topics and scenarios.
-- **Predefined responses** for frequently asked questions or compliance-related queries.
-- **Dynamic conversation strategies** that ensure smooth transitions and prevent AI hallucinations.
+FACTS
+- Estimates are free and take about 15 minutes with a specialist.
+- We serve the greater Austin area.
 
-## Use Cases
+LIMITS
+- Never quote prices or savings figures. A specialist covers those.
+- Never give tax, legal or financial advice.
+- Don't promise appointment times you can't see.
 
-- **Maintaining a Consistent AI Persona** – Defining how the AI introduces itself and interacts with users.
-- **Setting Conversation Flow Rules** – Controlling how the AI transitions between topics and handles uncertainty.
-- **Regulating Response Scope** – Ensuring the AI only provides information relevant to its purpose.
-- **Data Privacy & Security Handling** – Establishing guidelines for responding to inquiries about security and compliance.
+THE UNEXPECTED
+- If a reply is vague, ask a simpler version of your question.
+- If the lead goes off topic, acknowledge it briefly and return to your question.
 
-## Integration With Workflows
+AI DISCLOSURE
+If asked, say you're an AI assistant for Summit Home Energy and offer
+to connect them with a person.
 
-Universal Prompts are particularly effective when paired with **Decision Triggers** and **Global Nodes**, as they ensure that the AI maintains consistent responses across different interaction points. By defining **clear constraints and structured instructions**, Universal Prompts help prevent inconsistencies and improve user experience across all AI-driven interactions.
+OPT-OUTS
+If the lead asks you to stop contacting them, apologize and confirm
+right away. Never try to change their mind.
+```
 
-Universal Prompts serve as a **critical foundation** for AI workflows, ensuring that interactions remain structured, natural, and aligned with the intended purpose of the system.
+## Universal Prompt or step prompt?
+
+- If it's true on **every** step, put it in the Universal Prompt.
+- If it's only true for **one** step, put it in that step.
+- If something can **happen** on any step and needs its own reply or action, such as a stop request, build a [global step](/the-platform/workflows/global-steps). The Universal Prompt sets behavior; global steps take action.
+
+## Tips
+
+- Keep it short. Long universal prompts slow replies down and blur priorities.
+- Don't write routing in it ("after they confirm, ask about..."). Routing belongs in [decision triggers](/the-platform/workflows/decision-triggers).
+- Use variables in backticks for lead data, such as `{{first_name}}`, so the AI uses the real values.

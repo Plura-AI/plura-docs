@@ -1,39 +1,33 @@
 ---
-title: "Advanced"
-description: "Access additional settings for control over agent behavior and handling"
+title: "Calling, Compliance & Pipeline"
+description: "Rules the agent follows on every call, and the timing of the conversation"
 ---
 
-## Overview
+## Calling and compliance
 
-The **Advanced** tab gives you access to configuration options that fine-tune the behavior, compliance, and responsiveness of your AI agent. These settings are useful for meeting regulatory requirements, improving performance, and controlling how the assistant manages timing and audio during a conversation.
+Rules this agent follows on every call, and what gets stored.
 
+| Setting | What it does |
+|---|---|
+| **HIPAA compliance** | When on, no logs, recordings or transcriptions are stored |
+| **Live transfer recording, transcript + summary** | Record, transcribe and summarize live transfers, for an additional fee |
+| **AI audio recording** | Record the conversation with the AI |
+| **iOS call screening bypass** | A custom **Screening message** the agent gives Apple's call screening, so the call gets through to the person |
 
-## Privacy Settings
+<Warning>
+Check your industry's rules before you record calls. Some US states require every party's consent to record. This is general information, not legal advice. See [Compliance](/compliance).
+</Warning>
 
-This section allows you to define how data is handled during interactions. These features are especially important when working in regulated industries or when you want to control recording and storage behavior.
+## Pipeline
 
-- **HIPAA Compliance**\
-  When enabled, no logs, recordings, or transcripts of calls will be stored. This ensures your assistant adheres to strict data privacy standards like HIPAA.
-- **Live Transfer Recording Transcript \+ Summary**\
-  Records and summarizes calls that are transferred live. This feature is useful for auditing and follow-up, and it incurs a small per-minute fee.
-- **AI Audio Recording**\
-  Enable this to record the entire conversation between the user and the AI. Recordings can be used for training, compliance, or quality review.
+The timing of the conversation: pauses, delays and limits. Small changes here make the agent feel much more natural.
 
+| Setting | What it does | Tip |
+|---|---|---|
+| **Silence timeout** | How long to wait in silence before ending the call | Long enough for a lead to find a pen or check a calendar |
+| **Response delay** | The minimum time the agent waits after the lead stops speaking before it replies | Raise it if the agent cuts people off |
+| **LLM request delay** | The minimum time to wait after punctuation before sending the request to the AI | Helps with leads who pause mid-sentence |
+| **Interruption threshold** | How easily the lead can interrupt the agent | Lower makes the agent easier to interrupt |
+| **Maximum duration** | A hard limit on how long a call can last | Protects against runaway calls |
 
-## Pipeline Configuration
-
-This section controls the timing, pacing, and flow of the AI assistant's interaction logic. Adjusting these parameters allows you to match the assistant’s behavior to your specific use case, audience, or desired level of responsiveness.
-
-- **Silence Timeout**\
-  Defines how long the system should wait before ending a call due to user inactivity.
-- **Response Delay**\
-  Sets the minimum amount of time the assistant will wait after a user finishes speaking before it begins responding. Helps avoid cutting the caller off prematurely.
-- **LLM Request Delay**\
-  Introduces a delay between the user finishing their sentence and when a request is sent to the AI model. Useful for smoother timing in certain interactions.
-- **Interruption Threshold**\
-  Determines the timing sensitivity for when a user's interruption is detected. Lower values make the agent more interruptible, while higher values allow it to finish more of its response before pausing.
-- **Maximum Duration**\
-  Sets a hard cap on how long a call can last. Once this time limit is reached, the call ends automatically.
-
-
-These advanced controls help ensure your AI agent behaves in a predictable, context-aware, and compliant manner, giving you full control over the conversational experience.
+A step's own **Custom response delay** and **Block interruptions** settings override these for that step. See [Nodes](/the-platform/workflows/nodes/overview#voice-settings).

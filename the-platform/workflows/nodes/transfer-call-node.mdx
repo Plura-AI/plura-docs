@@ -1,6 +1,6 @@
 ---
 title: "Transfer Call Node"
-description: "Redirects the conversation to a human agent or another system"
+description: "Hands the call over to a person or another number"
 ---
 
 <iframe
@@ -14,30 +14,19 @@ description: "Redirects the conversation to a human agent or another system"
   allowFullScreen
 ></iframe>
 
+
 ## Overview
 
-The **Transfer Call Node** is used to redirect an ongoing call to a specified phone number. This ensures seamless call handoffs to another agent, department, or external service while marking the completion of the workflow.
+The **Transfer Call** node hands a live call to another phone number: your sales team, a support line, a partner. Once the call is handed off, the AI's part is done.
 
-<img
-  width="400"
-  src="/images/transfer-call-node.png"
-/>
+## Settings
 
-## Key Feature: Transfer Setup
+- **Transfer setup**: the number to transfer the call to.
+- **Response**: an optional message before the transfer, such as "Let me connect you with a specialist now."
 
-The **Transfer Call Node** includes a dedicated **Transfer Setup** section where you can input the **phone number** the call should be transferred to. Once the transfer is initiated, the AI hands off the call, and the workflow ends.
+## Tips
 
-<img
-  width="600"
-  src="/images/transfer-setup.png"
-/>
-
-## Functionality
-
-When the **Transfer Call Node** is triggered, the AI will:
-
-- Optionally provide a **predefined response** before transferring.
-- **Dial the specified number** from the **Transfer Setup** section.
-- **Hand off the call**, ending the AI interaction and completing the workflow.
-
-This node is essential for managing call escalations, routing users to the appropriate contacts, and ensuring smooth handoffs between automated and human interactions.
+- Tag the lead before the transfer, for example `transferred`, so reports and cadences know what happened.
+- Plan for the transfer failing: no answer, busy or closed. Give the lead a way to book a callback instead of leaving them stranded.
+- Only transfer during the hours your team can answer. Use a [Condition](/the-platform/workflows/nodes/condition-node) or a time check to send after-hours leads to a booking or callback path.
+- To record transferred calls, turn on **Live transfer recording, transcript + summary** in the agent's **Calling and compliance** settings.

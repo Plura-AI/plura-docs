@@ -1,6 +1,6 @@
 ---
 title: "AI Conversation Node"
-description: "Manages AI-driven responses and conversational flow"
+description: "Talks with the lead using an AI agent guided by your prompt"
 ---
 
 <iframe
@@ -14,34 +14,39 @@ description: "Manages AI-driven responses and conversational flow"
   allowFullScreen
 ></iframe>
 
+
 ## Overview
 
-The **AI Conversation Node** is the core component of a workflow in **Plura AI**. This node is responsible for handling dynamic conversations, processing user inputs, and generating responses based on configured settings. As one of the most frequently used nodes, it provides essential control over how the AI interacts within a workflow.
+The **AI Conversation** node is the talking step, and the one you'll use most. It holds one part of the conversation: it says something, listens to the reply, and keeps going until it has what it needs. Then [decision triggers](/the-platform/workflows/decision-triggers) take the conversation to the next step.
 
-<img
-  width="400"
-  src="/images/ai-conversation-node.png"
-  alt="AI Conversation Node"
-/>
+## Settings
 
-The **AI Conversation Node** includes all standard node functionalities outlined in the **Node Overview**, such as **Response Setup, Data Extraction, Global Node Settings, Voice Settings, and Behavior Refinement**. However, it differs in one key aspect: **Channel Settings**.
+| Setting | What it does |
+|---|---|
+| **Channel** | SMS, Webchat, Voice or RCS. Each channel has its own options |
+| **Name** and **Description** | What this step is for |
+| **Response** | **AI prompt** for natural replies, or **Exact text** for the same words every time |
+| **Voice settings** | AI model, temperature, response delay and turn-taking, on Voice only |
+| **Global step** | Make it reachable from anywhere |
+| **Stay condition** | Hold the conversation here until something is true |
+| **Data extraction** | Save what the lead says to their record |
+| **Behavior refinement** | Example conversations that teach the AI |
 
-## Channel Settings
+Each setting is explained in the [Nodes overview](/the-platform/workflows/nodes/overview#settings-shared-by-conversation-nodes).
 
-<img
-  width="600"
-  src="/images/channel-settings.png"
-  alt="Channel Settings"
-/>
+## Writing the prompt
 
-This node adapts to different communication channels, allowing it to function effectively in various environments such as **SMS, Webchat, WhatsApp, Voice, RCS, Facebook, Instagram, and Omnichannel**. These settings enable the AI to tailor responses and interaction styles based on the platform, ensuring a seamless user experience.
+Give each AI Conversation one objective: one question, one confirmation, one piece of information. Make it keep going until it gets a clear answer, and never end a reply on a bare "Got it." The full pattern, with a template and example, is in [Writing Great Nodes](/the-platform/workflows/writing-great-nodes).
 
-## Core Features
+## Channels
 
-- **Dynamic Response Handling** - Supports AI-generated and static responses to create structured yet natural conversations.
-- **Decision Triggers** - Controls conversation flow based on user input and predefined conditions.
-- **Stay Condition** - Ensures critical information is gathered before proceeding.
-- **Data Extraction** - Captures and stores important user inputs for later use.
-- **Voice & Behavior Settings** - Fine-tunes AI speech and interaction style.
+- **Voice**: replies are spoken. Keep sentences short and ask one thing at a time.
+- **SMS** and **RCS**: replies are read, so you can include links and a little more detail. Keep texts concise.
+- **Webchat**: replies appear on your website chat.
 
-For a deeper understanding of how this node integrates into a workflow, refer to the **Building Workflows** section.
+## Common uses
+
+- Greeting and identity checks
+- Qualification questions
+- Collecting details such as dates, addresses and preferences
+- Confirming appointments and next steps

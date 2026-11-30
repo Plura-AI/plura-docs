@@ -1,0 +1,90 @@
+---
+title: "Testing & Debugging"
+description: "Test every path, teach the AI with examples and catch problems before your leads do"
+---
+
+## Fix the issues list first
+
+The **issues** badge at the top of the editor lists everything that stops a workflow from running. Select it to see each problem, then **Go to node** to jump to it. The checks include:
+
+| Issue | Fix |
+|---|---|
+| Start node has no outgoing connections | Connect **Start** to your first step |
+| Start node is not configured | Open **Start** and choose a channel, and a call direction for Voice |
+| Global prompt is empty | Write the [Universal Prompt](/the-platform/workflows/universal-prompts) (conversational workflows) |
+| Decision trigger label is required | Give every connection a label |
+| Duplicate trigger labels | Make every label leaving a step unique, and different from global step labels |
+| No agent uses this workflow | Attach it to an [AI agent](/the-platform/ai-agents/overview). A workflow only runs when an agent uses it |
+
+You'll also find **Errors** under **More actions**.
+
+## Test on every channel
+
+<iframe
+  width="720"
+  height="405"
+  src="https://www.youtube.com/embed/6RmbqCJkq2Q?list=PL4Esdvw6Uoe2hhGH996R9_fkN32XqM0C-"
+  title="Testing Your Nodes"
+  frameBorder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  referrerPolicy="strict-origin-when-cross-origin"
+  allowFullScreen
+></iframe>
+
+Select **Test** and choose how to test:
+
+- **Webchat**: chat with the flow in the editor. Fastest for checking logic.
+- **Voice**: place a test call. Use it to check timing, interruptions and how replies sound.
+- **SMS**: send a test text message.
+- **RCS**: send a rich test message.
+
+While you test, watch which step is active and why the AI chose each path.
+
+## Test like a difficult lead
+
+Run the happy path first, then try to break it:
+
+- Answer "I don't know", "maybe" or "uh huh"
+- Answer a different question than the one asked
+- Interrupt halfway through a sentence
+- Stay silent
+- Ask "how much is it?" and "are you a robot?" in the middle of the flow
+- Say "stop calling me" at different points
+- Give answers in odd formats: "the third", "about two weeks ago", "twenty five"
+
+## Teach the AI with behavior refinement
+
+If the AI handles a moment wrong, you can show it the right way. Open the step's **Behavior refinement** section and add examples, under **Responses**, **Conditions** or **Decision Triggers**: a piece of conversation history and what the AI should have done. Plura uses these examples on that step from then on.
+
+## Watch real traffic with Analytics
+
+<iframe
+  width="720"
+  height="405"
+  src="https://www.youtube.com/embed/CCJyG2oETcY?list=PL4Esdvw6Uoe2hhGH996R9_fkN32XqM0C-"
+  title="Node Analytics Overview"
+  frameBorder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  referrerPolicy="strict-origin-when-cross-origin"
+  allowFullScreen
+></iframe>
+
+Switch the editor from **Build** to **Analytics** to see how leads actually move through the workflow. Look for steps where many leads stall, loop or drop off. They usually need a clearer question, a missing trigger or a better global step.
+
+## Check the wait queue
+
+In cadences, **More actions** > **Wait queue** shows leads currently paused on a **Wait until..** step, so you can confirm they'll resume when you expect.
+
+## The pre-launch checklist
+
+- [ ] Every path ends in a Transfer Call, End Call, Send To Workflow or a loop back
+- [ ] Every End Call and global step has a prompt or closing message
+- [ ] Every Transfer Call has a number to transfer to, and a plan if the transfer fails
+- [ ] Every question handles "I don't know"
+- [ ] No two triggers on the same step can match the same reply
+- [ ] No two global steps catch the same reply
+- [ ] Every outcome is tagged: booked, transferred, disqualified, wrong number, do not contact
+- [ ] API Call steps have a real URL and were tested with **Test Request**
+- [ ] The Universal Prompt covers identity, tone, limits and opt-outs
+- [ ] You tested on the channel you'll go live on
+- [ ] The version is published and attached to an agent

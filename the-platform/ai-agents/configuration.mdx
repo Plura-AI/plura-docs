@@ -1,36 +1,28 @@
 ---
-title: "Configuration"
-description: "Set up the essential details that define how your agent operates"
+title: "Identity, Numbers & Workflows"
+description: "Describe the agent and connect it to phone numbers and workflows"
 ---
 
-## Overview
+## Identity
 
-The **Configuration** tab is where you define the core functional setup for your AI Agent. It allows you to assign workflows and phone numbers that dictate how and when the agent is triggered during inbound or outbound calls.
+**Identity** covers what the agent is for and how it shows up in your workspace. Add a short **Description**: it's shown on the agent's card in the agents list, which helps a lot once your team has many agents.
+
+## Phone numbers and workflows
+
+This section connects the agent to the real world. Choose which numbers reach the agent and which workflow runs for each direction.
+
+### Inbound
+
+- **Answering numbers**: pick whole **number groups**, individual numbers, or both. Any of them will ring this agent.
+- **Inbound workflow**: the workflow that runs when someone calls in.
+
+### Outbound
+
+- **Outbound number**: the number the agent calls from. It's what leads see on caller ID. Use a number group to rotate caller IDs across many numbers.
+- **Outbound workflow**: the workflow that runs on calls the agent places.
 
 <Tip>
-  Description Field: Use the description field to briefly outline the purpose of the agent. While optional, it is a useful tool for keeping agents organized and making it easier to manage them across large teams or projects.
+Use local numbers in your leads' area codes for better answer rates, and group them so the agent rotates caller IDs. See [Phone Numbers](/the-platform/phone-numbers).
 </Tip>
 
-## Outbound Call Settings
-
-Outbound settings control how the AI Agent handles **outgoing calls**. Here, you can:
-
-- **Assign a Workflow** – Choose one of the workflows available in your workspace. This workflow defines the logic, prompts, and structure the agent will follow.
-- **Select a Phone Number** – Assign a phone number that the agent will use to place outbound calls. This is the number users will see on their caller ID.
-
-This setup is critical for deploying campaigns, follow-up calls, or proactive engagement scenarios.
-
-<Info>
-  Workflows are the structured conversation paths and logic that determine how an AI Agent should respond and behave during a call. They define the step-by-step flow of interaction, including responses, decision logic, and data handling.
-</Info>
-
-## Inbound Call Settings
-
-Inbound settings allow the agent to handle **incoming calls**. Here, you can:
-
-- **Assign a Workflow** – Just like outbound, you choose a workflow that governs the conversation structure.
-- **Assign a Phone Number** – Select the number that users will dial to reach this AI Agent. Once called, the agent will activate and follow the assigned workflow.
-
-This enables inbound use cases like support lines, survey participation, or callback handling.
-
-By configuring both inbound and outbound settings, you define how an agent enters and exits conversations—establishing its functional role within your communication workflows.
+Without a workflow and a number for a direction, the agent has nothing to do in that direction.

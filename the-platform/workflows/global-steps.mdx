@@ -1,0 +1,54 @@
+---
+title: "Global Steps"
+description: "Handle moments that can happen anywhere in a conversation, built once"
+---
+
+## What a global step is
+
+Most steps are reached by following a path. A **global step** can be reached from **anywhere** in the workflow, whenever its trigger matches what the lead says. Build it once, and every step in the workflow is covered.
+
+Use global steps for moments that can come up at any time:
+
+| Global step | Catches |
+|---|---|
+| Stop contacting me | "Take me off your list", "stop calling", "unsubscribe" |
+| Wrong person | "You have the wrong number", "there's no Jordan here" |
+| Price question | "How much does it cost?" |
+| AI question | "Am I talking to a robot?" |
+| Call me later | "I'm busy, can you call back tomorrow?" |
+| General questions | Anything your [Knowledge Base](/the-platform/workflows/nodes/knowledge-base-node) can answer |
+| Didn't catch that | Garbled audio or a reply that makes no sense |
+| Not interested any more | A lead changing their mind mid-flow |
+
+<Tip>
+Local triggers handle the reply to a step's own question. Global steps handle everything a lead can say from anywhere. Don't copy the same "stop calling me" trigger onto every step: make it global once.
+</Tip>
+
+## Making a step global
+
+Open any step, go to **Global step** and select **Turn on global step**. Then fill in:
+
+- **Global node decision trigger**: the trigger's label, for example `stop-contacting`. It's required, must be unique among global steps, and can't match a normal trigger's label.
+- **Trigger condition**: when the conversation should jump here, written like any [decision trigger](/the-platform/workflows/decision-triggers).
+
+## Coming back afterwards
+
+Some global steps end the conversation, such as stop requests. Others should answer and return the lead to where they were, such as price questions. Two options control this:
+
+- **Return to the previous step**: when this step finishes, go back to the step that jumped here.
+- **Add a trigger back to the previous step**: link back with its own trigger, so you decide exactly when to return.
+
+## Global steps and stay conditions
+
+By default, a matching global step is taken even if the current step's **Stay condition** isn't met. To make a step finish its job first, open its **Stay condition** and turn on **Check this before jumping to a global step**.
+
+## Avoid the classic mistakes
+
+- **Two globals that catch the same reply.** If "call me back later" matches both `not-ready` and `schedule-callback`, routing becomes unpredictable. Merge them or make their triggers distinct.
+- **A local trigger and a global that overlap.** A `wrong-person` trigger on `confirm-identity` and a global `wrong-number` step will compete. Keep one.
+- **Global steps with no prompt.** When it fires, the AI has nothing to say. On a stop request, that's a compliance risk. Every global conversation step needs a prompt, and every ending needs a closing message.
+- **No way out.** If a global step asks a question, give it triggers for every answer, including "no".
+
+## Record what happened
+
+Follow important global steps with [Apply Tag](/the-platform/workflows/nodes/apply-tag-node). A stop request should always tag the lead, for example `dnc`, so cadences stop contacting them. See [Stopping a cadence](/the-platform/cadences/building-a-cadence#build-the-exit).

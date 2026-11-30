@@ -1,35 +1,26 @@
 ---
-title: "Analysis"
-description: "Enable tools to help you understand and evaluate your agent’s performance"
+title: "Call Summary"
+description: "Get a short written summary of every call"
 ---
-
-## Overview
-
-The **Analysis** tab allows you to define how the AI should interpret and evaluate its own performance during a call. This is where you configure post-call AI analysis, including summarization, success evaluation, and data extraction. Each section is driven by custom prompts you define, enabling deeper insights into how your AI agents are performing and what data is being collected.
 
 ## Summary
 
-The Summary section allows you to configure a prompt that generates a high-level overview of the call once it's completed. This summary is stored and can be accessed later through call logs.
+The **Summary** section sets how the agent summarizes each call. You write a prompt that tells the AI what to include. After every call, the summary is stored with the call (as `call.analysis.summary`) and shown in the call logs, so you can understand a call in seconds without reading the whole transcript.
 
-- **Prompt Field**: Here, you define the system prompt that instructs the AI on how to summarize the call.
-- The output typically includes core objectives discussed, tone, and any other meaningful takeaways, depending on how the prompt is structured.
+## Writing a good summary prompt
 
-## Success Evaluation
+Tell the AI exactly what your team needs to know, in the order they need it:
 
-Use this section to determine whether a call met its intended goals. This can be useful in lead qualification, appointment booking, or survey completion scenarios.
+```text
+Summarize this call in 3 short bullet points for a sales rep:
+- Outcome: booked, transferred, not interested, call back, wrong number or no answer
+- Key details the lead shared (dates, amounts, preferences)
+- Anything the rep must know before calling back
+Use plain language. No greetings or filler.
+```
 
-- **Prompt Field**: Enter a prompt that guides the AI to review the transcript and assess whether the desired outcome was achieved.
-- This field is often used in tandem with a rubric, though it can also operate independently.
+## Using summaries
 
-## Structured Data
-
-This section focuses on extracting meaningful variables from the call that can be used for reporting, automation, or further processing.
-
-- **Prompt Field**: Similar to the other sections, the AI uses this prompt to analyze the transcript and extract key information.
-- **Data Schema**: Define the specific data points you want to capture (e.g., name, age, insurance type). Each property includes a name, data type (e.g., string, number), and description of what the variable represents.
-
-<Tip>
-  This structured data is useful for integrations, analytics, or triggering downstream workflows based on collected input.
-</Tip>
-
-By configuring the Analysis tab, you enable each AI Agent to intelligently review and process its calls, providing actionable summaries, outcome tracking, and relevant data extraction for your broader systems.
+- Read them in the agent's **Calls** tab and in call logs.
+- Send them to your CRM through the agent's [webhook](/the-platform/ai-agents/deploy#webhook).
+- Spot patterns: if many summaries say "asked about price", add a price [global step](/the-platform/workflows/global-steps).

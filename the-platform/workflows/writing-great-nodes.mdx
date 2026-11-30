@@ -1,0 +1,113 @@
+---
+title: "Writing Great Nodes"
+description: "The prompt pattern behind conversations that stay natural, on track and never stall"
+---
+
+The prompt inside an AI Conversation step decides how good your conversations feel. This page is the pattern our team uses to write every step.
+
+## The core idea: steps are actors, not directors
+
+A step only knows its own scene. It has one objective, and it keeps the conversation on that objective until it gets a clear answer. It does **not** know about other steps, triggers or what happens next. Routing is handled by [decision triggers](/the-platform/workflows/decision-triggers).
+
+So a step prompt never says things like "then move on to the next question" or "if they say yes, go to booking". It just has a great conversation about one thing.
+
+## The rules
+
+1. **One objective per step.** One question, one confirmation, one piece of information.
+2. **Every message asks or tells.** Each reply must ask something or deliver information. A standalone "Got it." or "Perfect." with nothing after it stalls the conversation.
+3. **Don't accept vague answers.** Keep going until the lead has actually answered the question you asked.
+4. **Stay in your lane.** Don't bring up other topics or make promises outside this step's job.
+5. **Sound human.** Short sentences on voice, the lead's name used naturally, no reading from a script.
+
+## The template
+
+```text
+PURPOSE:
+One sentence: what this step accomplishes.
+
+CONVERSATION OBJECTIVE:
+The specific answer or confirmation you need from the lead.
+
+KEY ELEMENTS TO COMMUNICATE:
+- Most important point first
+- Points that must be said, in any natural wording
+- Lower-priority points last
+
+CONVERSATIONAL FRAMEWORK:
+1. Opening: acknowledge where they are and set expectations
+2. Core: the main points, conversationally, using their name
+3. Call to action: the one question, easy to answer
+
+EXAMPLE RESPONSE:
+"A natural example of how this step should sound."
+
+EDGE CASES:
+If the lead is confused -> clarify briefly
+If the lead asks about something else -> acknowledge, then return to the question
+If there's a technical problem -> offer a quick fix
+
+GETTING A CLEAR ANSWER:
+What counts as a clear answer for this question, and what doesn't.
+After 2 unclear replies, ask the simplest yes/no version.
+
+COMPLETION BEHAVIOR:
+If you think you have the answer but you're still here, re-ask the
+core question in its simplest form. Never stop at an acknowledgment.
+
+STAY IN YOUR LANE:
+- Only discuss this step's objective
+- Don't promise anything outside your scope
+- Don't treat a vague acknowledgment as an answer
+```
+
+## Clear answers depend on the question
+
+- If you need **general agreement** ("Is it okay if I text you a link?"), then "sure", "okay" and "yeah" **are** clear answers.
+- If you need **specific confirmation** ("Can you see both emails in your inbox?"), then "okay" or "uh huh" are **not**. The lead hasn't confirmed the thing you asked about.
+
+Test every reply with: *Did that actually answer the question I asked?*
+
+## Why "completion behavior" matters
+
+Sometimes the AI believes it has the answer, but no decision trigger has fired yet. If the step just says "Great, thanks!" and stops, the call goes silent. Instead, the step re-asks in its simplest form, "Just to confirm, that's a yes?", which gives the routing a second, clearer signal.
+
+## A complete example
+
+```text
+PURPOSE:
+Confirm the lead received the ID verification emails.
+
+CONVERSATION OBJECTIVE:
+Get the lead to confirm they can see both emails in their inbox.
+
+KEY ELEMENTS TO COMMUNICATE:
+- Their intake form is submitted and reviewed within 2-4 hours
+- Two emails are on the way: a form confirmation and an ID upload link
+- ID verification is required before a prescription can be approved
+
+CONVERSATIONAL FRAMEWORK:
+1. Opening: confirm the form went through and the review time
+2. Core: explain the two emails and why ID is needed
+3. Call to action: ask them to check their inbox and confirm
+
+EXAMPLE RESPONSE:
+"Your intake form is in, and our medical team usually reviews it within
+2 to 4 hours. I've just sent two emails: one confirming your form and one
+with a secure link to upload your ID. Could you check your inbox and let
+me know when you see both?"
+
+GETTING A CLEAR ANSWER:
+This needs specific confirmation. "Okay", "uh huh" and "I'm checking"
+are not confirmation. After 2 tries: "Just a quick yes or no, can you
+see those two emails?"
+
+STAY IN YOUR LANE:
+Only discuss the emails and ID verification.
+```
+
+## Use the rest of the step
+
+- **Data extraction**: save what the lead says, with a variable name, type, description, format and whether it's required.
+- **Stay condition**: hold the conversation on this step until something specific is true, for example "the lead has given a date of birth".
+- **Global step**: make the step reachable from anywhere. See [Global Steps](/the-platform/workflows/global-steps).
+- **Behavior refinement**: add example conversations that teach the AI how to handle specific situations. See [Testing & Debugging](/the-platform/workflows/testing).

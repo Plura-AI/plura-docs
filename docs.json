@@ -100,14 +100,7 @@
                           "the-platform/workflows/nodes/knowledge-base-node",
                           "the-platform/workflows/nodes/transfer-call-node",
                           "the-platform/workflows/nodes/end-call-node",
-                          "the-platform/workflows/nodes/api-call-node",
-                          {
-                            "group": "Media Processing Node",
-                            "pages": [
-                              "the-platform/workflows/nodes/media-processing-node",
-                              "the-platform/workflows/nodes/taxonomy-manager"
-                            ]
-                          }
+                          "the-platform/workflows/nodes/api-call-node"
                         ]
                       },
                       {
@@ -402,6 +395,14 @@
     {
       "source": "/the-platform/calendars/google-calendar",
       "destination": "/the-platform/integrations/calendars/google-calendar"
+    },
+    {
+      "source": "/the-platform/workflows/nodes/media-processing-node",
+      "destination": "/the-platform/workflows/nodes/overview"
+    },
+    {
+      "source": "/the-platform/workflows/nodes/taxonomy-manager",
+      "destination": "/the-platform/workflows/nodes/overview"
     }
   ]
 }

@@ -17,9 +17,23 @@ estimate you asked for. Call or text us back at this number whenever
 suits you. Talk soon!
 ```
 
+1. Open the agent and select **Voicemail message** in the section list on the right.
+2. Write the message. Use variables like `{{first_name}}` to personalize it.
+3. Select **Save**.
+
 ## Webhook
 
 Once a call finishes, Plura sends a POST request with the call details to the URL you enter here. Use it to push outcomes, summaries and recordings into your CRM, reporting or automation platform.
+
+1. Open the agent and select **Webhook** in the section list on the right.
+2. Paste your URL into **Endpoint URL**. Plura always sends a `POST`.
+3. If your endpoint needs authentication, select **Add header** and add it as a key and value, for example `Authorization` and `Bearer your-token`.
+4. Select **Save**.
+5. Place a test call and check that your endpoint received the call details, including the [summary](/the-platform/ai-agents/analysis).
+
+<Tip>
+No endpoint yet? Point the webhook at a Make or Zapier webhook URL and build the rest there. See [Make](/the-platform/integrations/automations/make) and [Zapier](/the-platform/integrations/automations/zapier).
+</Tip>
 
 ## Deploy phone calls
 
@@ -28,6 +42,11 @@ Start calls with this agent from your own code. The section gives you a ready-ma
 <Frame caption="Deploy phone calls: a ready-made cURL request to copy">
   <img src="/images/guide/agent-deploy.jpg" alt="The Deploy phone calls section with a cURL example" />
 </Frame>
+
+1. Open the agent and select **Deploy phone calls** in the section list on the right.
+2. Copy the request.
+3. Replace the placeholder values with your own, and keep your API key secret: send it from your server, never from a web page.
+4. Send the request. The agent calls the number straight away.
 
 It needs:
 

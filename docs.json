@@ -179,15 +179,11 @@
                   {
                     "group": "Automations",
                     "pages": [
-                      "the-platform/integrations/automations/gohighlevel",
                       "the-platform/integrations/automations/heygen",
-                      "the-platform/integrations/automations/hubspot",
                       "the-platform/integrations/automations/make",
-                      "the-platform/integrations/automations/salesforce",
                       "the-platform/integrations/automations/shopify",
                       "the-platform/integrations/automations/skyvern",
-                      "the-platform/integrations/automations/zapier",
-                      "the-platform/integrations/automations/zoho"
+                      "the-platform/integrations/automations/zapier"
                     ]
                   },
                   {
@@ -354,6 +350,22 @@
     {
       "source": "/api-reference/workflows/update-&-send-to-workflow",
       "destination": "/api-reference/workflows/update-and-send-to-workflow"
+    },
+    {
+      "source": "/the-platform/integrations/automations/gohighlevel",
+      "destination": "/the-platform/integrations/crm/gohighlevel"
+    },
+    {
+      "source": "/the-platform/integrations/automations/hubspot",
+      "destination": "/the-platform/integrations/crm/hubspot"
+    },
+    {
+      "source": "/the-platform/integrations/automations/salesforce",
+      "destination": "/the-platform/integrations/crm/salesforce"
+    },
+    {
+      "source": "/the-platform/integrations/automations/zoho",
+      "destination": "/the-platform/integrations/crm/zoho"
     }
   ]
 }

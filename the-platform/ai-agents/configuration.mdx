@@ -7,6 +7,10 @@ description: "Describe the agent and connect it to phone numbers and workflows"
 
 **Identity** covers what the agent is for and how it shows up in your workspace. Add a short **Description**: it's shown on the agent's card in the agents list, which helps a lot once your team has many agents.
 
+1. Open **AI Agents** and select the agent's card.
+2. Under **Identity**, write one sentence in **Description**, for example "Calls and answers solar leads, qualifies homeowners and transfers them to a specialist."
+3. Select **Save** in the header.
+
 ## Phone numbers and workflows
 
 This section connects the agent to the real world. Choose which numbers reach the agent and which workflow runs for each direction.
@@ -17,13 +21,23 @@ This section connects the agent to the real world. Choose which numbers reach th
 
 ### Inbound
 
-- **Answering numbers**: pick whole **number groups**, individual numbers, or both. Any of them will ring this agent.
 - **Inbound workflow**: the workflow that runs when someone calls in.
+- **Number groups** or **Individual answering numbers**: pick one number group or one number. Calls to it are answered by this agent.
 
 ### Outbound
 
-- **Outbound number**: the number the agent calls from. It's what leads see on caller ID. Use a number group to rotate caller IDs across many numbers.
 - **Outbound workflow**: the workflow that runs on calls the agent places.
+- **Number groups** or **Individual caller ID numbers**: what the agent calls from, and what leads see on caller ID. Pick a number group to rotate caller IDs across all its numbers, or one single number.
+
+### Set it up
+
+1. Open the agent and select **Phone numbers and workflows** in the section list on the right.
+2. Under **Inbound**, pick the **Inbound workflow**, then pick one number group or one number that should ring this agent.
+3. Under **Outbound**, pick the **Outbound workflow**, then pick the number group or number it should call from.
+4. Select **Save**.
+5. Select **Test agent** to place a real call and check both. See [Calls & Transfers](/the-platform/ai-agents/calls#testing-an-agent).
+
+No numbers listed? [Buy or import one](/the-platform/phone-numbers) first. A number has to be bought before an agent can use it.
 
 <Tip>
 Use local numbers in your leads' area codes for better answer rates, and group them so the agent rotates caller IDs. See [Phone Numbers](/the-platform/phone-numbers).

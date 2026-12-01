@@ -290,6 +290,9 @@
     { "source": "/api-reference/leads/get-lead", "destination": "/api-reference/leads/get-lead-by-phone" },
     { "source": "/api-reference/tags/add-tag-to-lead", "destination": "/api-reference/tags/add-tag" },
     { "source": "/api-reference/tags/remove-tag-from-lead", "destination": "/api-reference/tags/remove-tag" },
-    { "source": "/api-reference/workflows/update-&-send-to-workflow", "destination": "/api-reference/workflows/update-and-send-to-workflow" }
+    { "source": "/api-reference/workflows/update-&-send-to-workflow", "destination": "/api-reference/workflows/update-and-send-to-workflow" },
+    { "source": "/the-platform/integrations/crm/zoho-crm", "destination": "/the-platform/integrations/crm/zoho" },
+    { "source": "/the-platform/integrations/automation-platforms/make", "destination": "/the-platform/integrations/automations/make" },
+    { "source": "/the-platform/integrations/validation/blacklist-allience", "destination": "/the-platform/integrations/validation/blacklist-alliance" }
   ]
 }

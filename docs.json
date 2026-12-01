@@ -64,6 +64,8 @@
             "group": "The Platform",
             "pages": [
               "the-platform/workspaces",
+              "the-platform/inbox",
+              "the-platform/analytics",
               {
                 "group": "AI Agents",
                 "pages": [
@@ -152,7 +154,17 @@
                   "the-platform/cadences/building-a-cadence"
                 ]
               },
-              "the-platform/phone-numbers",
+              {
+                "group": "Telecom",
+                "pages": [
+                  "the-platform/live-calls",
+                  "the-platform/cdrs",
+                  "the-platform/phone-numbers",
+                  "the-platform/dialer"
+                ]
+              },
+              "the-platform/billing",
+              "the-platform/settings",
               {
                 "group": "Integrations",
                 "pages": [
@@ -366,6 +378,30 @@
     {
       "source": "/the-platform/integrations/automations/zoho",
       "destination": "/the-platform/integrations/crm/zoho"
+    },
+    {
+      "source": "/the-platform/conversations",
+      "destination": "/the-platform/inbox"
+    },
+    {
+      "source": "/the-platform/contacts",
+      "destination": "/the-platform/settings"
+    },
+    {
+      "source": "/the-platform/logs/call-logs",
+      "destination": "/the-platform/cdrs"
+    },
+    {
+      "source": "/the-platform/logs/error-logs",
+      "destination": "/the-platform/cdrs"
+    },
+    {
+      "source": "/the-platform/calendars/cal-com",
+      "destination": "/the-platform/integrations/calendars/cal-com"
+    },
+    {
+      "source": "/the-platform/calendars/google-calendar",
+      "destination": "/the-platform/integrations/calendars/google-calendar"
     }
   ]
 }

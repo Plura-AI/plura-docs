@@ -5,19 +5,25 @@ description: "Move a lead into another workflow"
 
 ## Overview
 
-The **Send To Workflow** node moves the lead into another workflow and stops this one. The lead carries on in the workflow you choose. Use it to hand a lead to the next stage of your plan, for example from a first-day cadence to a follow-up cadence, or from a general conversation to a booking flow.
+The **Send To Workflow** node moves the lead into another workflow. Depending on that workflow's setup, the lead either returns here when it finishes or stays there. If Send To Workflow is the last step on a path, the lead moves over for good. Use it to hand a lead to the next stage of your plan, for example from a first-day cadence to a follow-up cadence, or from a general conversation to a booking flow.
 
 ## Settings
 
 - **Workflow**: select the workflow the lead moves to.
-- **Description**: an optional note on why the lead moves to this workflow.
+- **Description**: why the lead moves to this workflow.
+
+**How it runs** shows the hand-off from this step to the other workflow.
+
+<Frame caption="Send To Workflow, handing confirmed leads to the qualification flow">
+  <img src="/images/guide/node-send-to-workflow.jpg" alt="Send To Workflow settings with Solar estimate qualification selected" style={{ maxWidth: "420px", margin: "0 auto" }} />
+</Frame>
 
 ## Send To Workflow or Launch Workflow?
 
 | | Send To Workflow | Launch Workflow |
 |---|---|---|
 | Use it to | Hand the lead on to the next workflow | Start another workflow alongside this one |
-| This workflow | Stops for this lead | Keeps running |
+| This workflow | Hands the lead over (it may come back when the other workflow finishes) | Keeps running |
 | Typical spot | The last step of a path | Anywhere, for example next to a call attempt |
 | Example | Move from day 1 to the follow-up cadence | Start the SMS conversation while the cadence keeps calling |
 

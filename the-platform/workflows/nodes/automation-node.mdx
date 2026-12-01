@@ -7,17 +7,51 @@ description: "Run an integration or check from inside a workflow"
 
 The **Automation** node runs a ready-made action from Plura's integrations library without leaving the workflow. Use it to check a phone number, look up data, call another service or push data to your other tools.
 
+## Setting it up
+
+1. Name the step and say what it's for.
+2. Under **Action**, pick a category, then an app, then the action.
+3. Fill in the action's fields. Required fields have a red asterisk. You can use variables like `{{phone}}`, `{{email}}` or `{{first_name}}`, which are replaced with the lead's values when the step runs.
+4. Select **Test & Preview** to try the action, and **View Logs** to see what it sent and got back.
+
+<Frame caption="An Automation step set up to post to Slack">
+  <img src="/images/guide/node-automation.jpg" alt="Automation settings with the Slack Send Message action selected" style={{ maxWidth: "420px", margin: "0 auto" }} />
+</Frame>
+
+<Frame caption="The action's fields, with variables for the lead's name and phone">
+  <img src="/images/guide/node-automation-fields.jpg" alt="Slack action fields: channel, message template with variables, bot name and emoji" style={{ maxWidth: "420px", margin: "0 auto" }} />
+</Frame>
+
+## Categories
+
+| Category | Apps |
+|---|---|
+| **CRM** | HubSpot, Salesforce, Zoho, Checkout Champ, ServiceBridge, HouseCallPro, Follow Up Boss, Zenoti |
+| **Calendar** | Google Calendar, Cal.com, Calendly |
+| **Messaging** | Slack, Klaviyo |
+| **Documents** | Google Drive, Google Sheets, Airtable, PandaDoc, DocuSign |
+| **AI Services** | OpenAI, Claude, Gemini, Grok, Firecrawl, Skyvern, HeyGen |
+| **Validation** | Blacklist Alliance, IPQualityScore, TrestleIQ |
+| **Attribution** | Cometly, Ringba, Retreaver |
+| **Real Estate** | Rentcast, HouseCanary, ATTOM, Property Data Bundle, SimplyRETS |
+| **Make & Zapier** | Make, Zapier |
+| **Data** | People Data Labs, Enformion |
+| **Payments** | Stripe |
+| **Social** | Facebook Business (Meta) |
+| **Other** | HTTP (Proxy API Request) |
+
 ## Examples
 
 - **Do-not-call checks**: look a number up with [Blacklist Alliance](/the-platform/integrations/validation/blacklist-alliance) before the first call in a cadence.
-- **Custom requests**: call your own endpoint with [Proxy API Request](/the-platform/integrations/data/proxy-api-request), for example to check calling hours or lead eligibility.
+- **Custom requests**: call your own endpoint with [Proxy API Request](/the-platform/integrations/data/proxy-api-request) (under **Other**, **HTTP**), for example to check calling hours or lead eligibility.
+- **Team alerts**: post each booked appointment to Slack, as in the example above.
 - **Your automation platforms**: trigger scenarios in [Make](/the-platform/integrations/automations/make) or [Zapier](/the-platform/integrations/automations/zapier).
 
 See the [Integrations Overview](/the-platform/integrations/overview) for everything available.
 
 ## Success and failure paths
 
-An Automation node has two outputs: one path for when the action succeeds and one for when it fails. Connect both, so a failed lookup never leaves a lead stuck.
+An Automation node has two outputs: **Success** and **Error**. Connect both, so a failed lookup never leaves a lead stuck.
 
 ## Using the results
 

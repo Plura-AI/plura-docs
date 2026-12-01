@@ -1,0 +1,82 @@
+---
+title: "Settings"
+description: "Workspace details, team, API keys, custom fields, vector databases, communication control and reports"
+---
+
+**Settings** holds the configuration for a workspace: its team, keys, fields and how outreach runs. It has seven tabs: **Workspace**, **Team**, **API keys**, **Custom fields**, **Vector databases**, **Communication** and **Report config**.
+
+<Frame caption="A tour of Settings: workspace details, custom fields and communication control (turn on sound for narration)">
+  <video autoPlay muted loop playsInline controls className="w-full" style={{ aspectRatio: "8 / 5" }} src="/images/guide/settings-tour.mp4" poster="/images/guide/settings-tour.jpg"></video>
+</Frame>
+
+## Workspace
+
+<Frame caption="Settings: Workspace">
+  <img src="/images/guide/settings-workspace.jpg" alt="Workspace settings with ID, name, country, timezone and danger zone" />
+</Frame>
+
+| Setting | What it's for |
+|---|---|
+| **Workspace ID** | Used when connecting integrations and the API. Select **Copy** to copy it |
+| **Name** | Shown in the workspace switcher and to your team |
+| **Country** | Sets defaults for numbers and compliance |
+| **Timezone** | Schedules, quiet hours and reports follow this zone |
+
+Set the **Country** and **Timezone** when you create a workspace for a client, before you build anything.
+
+**Danger zone** has **Archive workspace**, which removes the workspace for everyone. You have to tick *I understand that this action cannot be undone* first.
+
+## Team
+
+**Team** is where you manage who has access to the workspace.
+
+## API keys
+
+**API keys** holds the keys for the Plura API. Treat a key like a password: keep it out of shared documents and code repositories. See [Authentication](/api-reference/authentication).
+
+## Custom fields
+
+Custom fields are extra fields stored on every contact. Your agents and workflows can read and write them, for example with an [Update Field](/the-platform/workflows/nodes/update-field-node) step, and they show up as `{{variables}}` in prompts.
+
+<Frame caption="Settings: Custom fields">
+  <img src="/images/guide/settings-custom-fields.jpg" alt="Custom fields list with system fields" />
+</Frame>
+
+The list shows each field's label and name, description, **Format**, whether it's **Required**, and its **Source**. Fields marked **System** come with every workspace: address fields, plus read-only call fields like the call disposition and whether a call reached voicemail.
+
+To add one, select **New custom field**:
+
+<Frame caption="New custom field">
+  <img src="/images/guide/settings-new-field.jpg" alt="New custom field form" style={{ maxWidth: "520px", margin: "0 auto" }} />
+</Frame>
+
+1. **Label**: the display name shown on contact profiles.
+2. **Name**: the name your prompts and workflows use. Letters, numbers and underscores, like `appointment_time`.
+3. **Format**: the kind of value it holds.
+4. **Description**: what it's for.
+5. Turn on **Required field** if every contact must have it, then select **Create field**.
+
+**Export** downloads the list of fields.
+
+## Vector databases
+
+**Vector databases** are the knowledge stores your steps can search, for example with a [Knowledge Base](/the-platform/workflows/nodes/knowledge-base-node) step.
+
+## Communication
+
+**Communication control** decides when AI calls and SMS messages go out to your contacts.
+
+<Frame caption="Settings: Communication">
+  <img src="/images/guide/settings-communication.jpg" alt="Communication control with pause all and schedule pause" />
+</Frame>
+
+- **Communications active** means AI calls and messages are being sent. Select **Pause all** to stop them. The queue updates every 60 seconds, so a change can take up to a minute to apply.
+- **Schedule pause** pauses them later. Use a quick preset (**End of day** at 5 PM today, **Tomorrow morning** at 9 AM, or **Next week** in 7 days) or pick a date and time under **Custom schedule** and select **Schedule pause**.
+
+<Tip>
+Pause all is the fastest way to stop outreach for a workspace, for example while you fix a workflow or when a client asks you to hold.
+</Tip>
+
+## Report config
+
+**Report config** holds the workspace's reporting settings.

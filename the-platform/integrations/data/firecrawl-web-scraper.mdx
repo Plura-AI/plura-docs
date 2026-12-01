@@ -1,19 +1,38 @@
 ---
 title: "Firecrawl Web Scraper"
-description: "Scrape and crawl websites to extract structured data"
+description: "Scrape a website from a workflow and use what it finds"
 ---
 
 ### Description
 
-Use Firecrawl to scrape individual URLs or crawl entire websites and return clean, structured content (markdown, HTML, or extracted fields). Feed the results into AI agents, workflows, or data pipelines.
+Use **Firecrawl** to scrape a web page during a workflow and get back clean content or a summary. For example, read a lead's company website before a call, so the agent can open with something relevant.
+
+### Where to find it
+
+Add an [Automation](/the-platform/workflows/nodes/automation-node) step, open **Action**, choose **AI Services**, then **Firecrawl**, then **Firecrawl Website Scrape**.
+
+### Settings
+
+| Field | What it's for |
+|---|---|
+| **URL** | The page to scrape. Use a variable, such as a website field on the lead, to scrape a different page for each lead |
+| **Firecrawl API Key** | Your Firecrawl key |
+| **Format** | What comes back, for example a **summary** of the page |
+| **Extract Prompt** | Optional: what to pull out of the page, in plain words |
+| **Max Age** | Optional: how old a cached copy of the page can be |
+| **Only Main Content** | Skips menus, footers and other page furniture. On by default |
+
+Select **Test & Preview** to try it on a real page, and **View Logs** to see what came back.
 
 ### Authentication
 
-- Firecrawl API Key.
+- Firecrawl API key.
 
-### Available Actions
+### Tips
 
-- Scrape a single URL and return page content
-- Crawl a site and collect content from matching pages
-- Extract structured data using a target schema
-- Map a domain's URLs for downstream processing
+- Save what comes back with [Update Field](/the-platform/workflows/nodes/update-field-node), so later steps and the agent's prompt can use it.
+- Keep an **Error** path: a site can be down or block scraping.
+
+### Third-Party Documentation
+
+- [Firecrawl documentation](https://docs.firecrawl.dev)

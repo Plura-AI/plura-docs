@@ -1,4 +1,65 @@
 ---
-title: 'Analytics'
-description: 'Plura analytics'
+title: "Analytics"
+description: "Call, message, transfer and tag performance for the workspace, plus plain-English queries"
 ---
+
+**Analytics** (under **Workspace** in the sidebar) shows how your agents are performing. It has six tabs: **Calls**, **SMS**, **Webchat**, **Transfer**, **Tags** and **Query**.
+
+<Frame caption="A tour of Analytics: the tabs, the call cards, webchat, and asking a question in plain English (turn on sound for narration)">
+  <video autoPlay muted loop playsInline controls className="w-full" style={{ aspectRatio: "8 / 5" }} src="/images/guide/analytics-tour.mp4" poster="/images/guide/analytics-tour.jpg"></video>
+</Frame>
+
+Every tab has the same controls at the top right: a **timezone**, a **date range**, and **Refresh**. Set the timezone to your client's so days and hours line up with their business.
+
+## Calls
+
+**Call Analytics** covers lead reach, dial outcomes, conversation depth and transfer quality, built from your call records.
+
+<Frame caption="Call Analytics">
+  <img src="/images/guide/analytics-calls.jpg" alt="Call Analytics tab with outcome cards" />
+</Frame>
+
+Choose **All Calls**, **Outbound** or **Inbound**, pick a source, and select **Go**. The cards then show:
+
+| Card | What it counts |
+|---|---|
+| **Leads Dialed** | Distinct leads you called |
+| **Total Dials** | Calls in scope, and dials per lead |
+| **Answered (Human)** | Calls a person picked up |
+| **Transfers** | Calls handed to a closer, as a share of conversations |
+| **Transfer Answer Rate** | Transfers your team picked up |
+| **Goal Met** | Share of human-answered transfers that met the goal |
+| **Voicemail** | Calls that reached voicemail |
+| **AI Assistant Pickups** | Calls screened by an AI call assistant |
+| **Failed** | Dead or rejected numbers |
+| **DNC Requests** | People who asked to be removed |
+
+Hover the info icon on any card for its exact definition. **Data quality notes** lists what the panels can and can't account for, so read it before you share numbers with a client.
+
+Below the cards, **Full call** breaks the whole window down one dimension at a time (by day, by hour, by source, by agent), and **Start of call** looks at how calls open. **Daily Call Volume** switches between **Daily** and **By hour**.
+
+## SMS and Webchat
+
+**SMS** and **Webchat** show message volume and direction for each channel. Webchat Analytics, for example, shows **Total Messages**, **Inbound Messages**, **Outbound Messages**, the inbound and outbound percentages, and charts comparing the two.
+
+<Frame caption="Webchat Analytics">
+  <img src="/images/guide/analytics-webchat.jpg" alt="Webchat Analytics with message totals and direction charts" />
+</Frame>
+
+## Transfer and Tags
+
+**Transfer** focuses on calls handed off to your team. **Tags** shows how leads were tagged, which is how most workflows mark outcomes like `booked` or `qualified`.
+
+## Query
+
+**Query** answers questions in plain English. Pick a **Channel**, type your question under **Natural Language Query** and select **Query**.
+
+<Frame caption="Query Analytics: ask a question, get a table">
+  <img src="/images/guide/analytics-query.jpg" alt="Query Analytics with a webchat question and its result table" />
+</Frame>
+
+For example: *"How many webchat messages came in each day, inbound vs outbound?"* The answer comes back as a table, with the row count and run time above it. Choose which **Columns** to show and **Download** the result.
+
+<Tip>
+Be specific about the time grouping (each day, each hour) and the split you want (inbound vs outbound, by agent). The date range at the top still applies.
+</Tip>

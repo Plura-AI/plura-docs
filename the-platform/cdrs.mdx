@@ -1,0 +1,30 @@
+---
+title: "CDRs"
+description: "Call detail records: every call in the workspace, with results, transcripts and variables"
+---
+
+**CDRs** (call detail records, under **Telecom** in the sidebar) is the record of every call in the workspace. Filter by agent, date and timezone, then export the columns you need.
+
+<Frame caption="CDRs">
+  <img src="/images/guide/cdrs.jpg" alt="CDRs page with filters and the call record table" />
+</Frame>
+
+## Filtering
+
+- **All Agents**: pick one agent, or leave it on all.
+- **Search CDRs**: find a call by number or other details.
+- **Date range** and **timezone**: set the window, in your client's timezone if you're reporting to them.
+
+## The table
+
+Each row is one call. Columns include the date and time, whether it was transferred, the **Direction**, the **From** and **To** numbers, how it was answered, the **Call Result**, and the call's **Transcripts** and **Variables**. Select **Columns** to choose which ones show.
+
+**Variables** are the values the workflow captured on the call, such as `first_name`, plus call results like `call_result`, `answered_by` and `call_length` from an [Initiate Live Call](/the-platform/workflows/nodes/initiate-live-call-node) step.
+
+## Exporting
+
+Select **Export** to download the records in the current view. Set the filters and columns first, so the file has exactly what you need.
+
+<Tip>
+For questions like "how many calls were answered each day last week", [Analytics](/the-platform/analytics) is faster: its **Query** tab answers in plain English.
+</Tip>

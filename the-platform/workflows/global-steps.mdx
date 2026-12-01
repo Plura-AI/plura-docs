@@ -7,8 +7,8 @@ description: "Handle moments that can happen anywhere in a conversation, built o
 
 Most steps are reached by following a path. A **global step** can be reached from **anywhere** in the workflow, whenever its trigger matches what the lead says. Build it once, and every step in the workflow is covered.
 
-<Frame caption="A price question jumps to a global step and returns. A stop request jumps straight to the opt-out.">
-  <video autoPlay muted loop playsInline className="w-full" style={{ aspectRatio: "8 / 5" }} src="/images/guide/global-steps.mp4" poster="/images/guide/global-steps.jpg"></video>
+<Frame caption="A price question jumps to a global step and returns. A stop request jumps straight to the opt-out. (turn on sound for narration)">
+  <video autoPlay muted loop playsInline controls className="w-full" style={{ aspectRatio: "8 / 5" }} src="/images/guide/global-steps.mp4" poster="/images/guide/global-steps.jpg"></video>
 </Frame>
 
 Use global steps for moments that can come up at any time:
@@ -30,10 +30,14 @@ Local triggers handle the reply to a step's own question. Global steps handle ev
 
 ## Making a step global
 
-Open any step, go to **Global step** and select **Turn on global step**. Then fill in:
+Open any step, go to **Global step** (under **More settings**) and select **Turn on global step**. Then fill in:
 
 - **Global node decision trigger**: the trigger's label, for example `stop-contacting`. It's required, must be unique among global steps, and can't match a normal trigger's label.
 - **Trigger condition**: when the conversation should jump here, written like any [decision trigger](/the-platform/workflows/decision-triggers).
+
+<Frame caption="A global step that answers price questions from anywhere, then returns the lead">
+  <img src="/images/guide/global-step-settings.jpg" alt="Global step settings with the price-question trigger and Return to the previous step turned on" style={{ maxWidth: "420px", margin: "0 auto" }} />
+</Frame>
 
 ## Coming back afterwards
 

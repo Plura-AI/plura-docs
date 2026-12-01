@@ -14,6 +14,16 @@ The **Condition** node sends each lead down a different path based on its fields
 - **Groups**: rules sit in groups. Choose whether **all** or **any** rules in a group must be true, and whether **all** or **any** groups must be true.
 - **All Others**: this branch matches every lead that none of the other branches matched, so nobody gets stuck.
 
+<Frame caption="A Condition step with one branch, qualified, for leads tagged qualified">
+  <img src="/images/guide/node-condition.jpg" alt="Condition settings with a qualified branch and its logic preview" style={{ maxWidth: "400px", margin: "0 auto" }} />
+</Frame>
+
+<Frame caption="The rule: Select From Tags, Contains, qualified. All Others catches everyone else">
+  <img src="/images/guide/node-condition-rules.jpg" alt="Condition rule editor and the All Others branch" style={{ maxWidth: "400px", margin: "0 auto" }} />
+</Frame>
+
+The **Logic Preview** at the top of each branch spells out its rules in plain words, for example `Group 1: tags CONTAINS "qualified"`. Leads take the **first** branch whose rules match, so order branches from most to least specific with the arrows next to each branch name.
+
 ## Tips
 
 - Always connect the **All Others** branch.

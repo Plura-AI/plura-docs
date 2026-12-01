@@ -1,0 +1,88 @@
+---
+title: "How Plura Works"
+description: "The mental model behind every Plura conversation: workspaces, workflows, steps, triggers, cadences and agents"
+---
+
+Plura runs conversations the way a great sales or support team does: with a clear script for every situation, the judgment to handle what the script didn't expect, and the discipline to follow up at the right time. This page explains the pieces and how they fit, so everything else in the docs makes sense.
+
+## The building blocks
+
+| Piece | What it is | Where you build it |
+|---|---|---|
+| **Workspace** | A home for one business, client or project. Everything below lives inside one. | Workspace switcher, top of the sidebar |
+| **Workflow** | The map of a conversation: what the AI says, asks, saves and does at every point. | **Workflows** |
+| **Step (node)** | One box on the map with one job, such as asking one question, tagging a lead or transferring a call. | Workflow editor, **Add step** |
+| **Decision trigger** | A connection between two steps that tells Plura when to move along it. | Drag from one step to another |
+| **Global step** | A step that can be reached from anywhere, such as "stop calling me". | A step's **Global step** setting |
+| **Universal Prompt** | Instructions that apply on every step: who the AI is, its tone, its limits. | **Universal Prompt** button in the editor |
+| **Cadence** | A workflow that follows up over time with calls, texts and RCS. | **Cadences** |
+| **AI agent** | Gives a workflow a voice and phone numbers, and puts it live. | **AI Agents** |
+
+## What happens on every turn
+
+When the lead says something, Plura works through the same sequence on the step the conversation is on:
+
+<Frame caption="Listen, capture, check, route, reply: the same five moves on every turn (turn on sound for narration)">
+  <video autoPlay muted loop playsInline controls className="w-full" style={{ aspectRatio: "8 / 5" }} src="/images/guide/every-turn.mp4" poster="/images/guide/every-turn.jpg"></video>
+</Frame>
+
+<Steps>
+  <Step title="Listen">
+    On a call, Plura turns speech into text. On SMS, RCS and webchat, it reads the message.
+  </Step>
+  <Step title="Capture">
+    If the step has **Data extraction** turned on, Plura pulls out the details you asked for, such as a name, a date or a yes/no answer, and saves them to the lead.
+  </Step>
+  <Step title="Check">
+    If the step has a **Stay condition**, Plura checks whether it's met. If it isn't, the conversation stays on this step.
+  </Step>
+  <Step title="Route">
+    Plura reads the **decision triggers** leaving the step and any **global steps**, and picks the one that matches what the lead said. If none match, it stays.
+  </Step>
+  <Step title="Reply">
+    The step the conversation is now on writes and delivers the reply, following its own prompt and the Universal Prompt.
+  </Step>
+</Steps>
+
+This is why Plura conversations stay on track. The AI never has to remember the whole script at once: each step has one job, and routing is decided by triggers you can read, edit and test.
+
+<Tip>
+Because routing comes from triggers, not from the step's own prompt, a step should never talk about "moving on" or "next steps". It asks its question and keeps at it until it gets a clear answer. Plura handles the rest. See [Writing Great Nodes](/the-platform/workflows/writing-great-nodes).
+</Tip>
+
+## Two kinds of workflow
+
+| | Conversational workflow | Cadence |
+|---|---|---|
+| Job | Hold one conversation | Follow up over time |
+| Typical steps | AI Conversation, Knowledge Base, Transfer Call, End Call | Initiate Live Call, Launch Workflow, Wait until.., Watcher |
+| Runs for | Minutes | Hours, days or months |
+| Universal Prompt | Required | Optional |
+
+They work together. A cadence places calls with an AI agent whose conversational workflow handles each call, and starts SMS workflows to text the lead in between. Tags and fields on the lead connect everything: when a conversation books an appointment, it tags the lead, and the cadence's Watcher sees the tag and stops following up.
+
+## Channels
+
+Every workflow starts from a **Start** step that sets how it's triggered:
+
+- **Voice**: inbound calls, outbound calls and web calls
+- **SMS**
+- **RCS**
+- **Webchat**
+
+Facebook, Instagram, WhatsApp and omnichannel triggers are listed as coming soon.
+
+## The life of a lead
+
+1. A lead arrives from your form, CRM or lead source through the API or an integration.
+2. It's sent into a cadence, which checks the number and waits for calling hours.
+3. The cadence calls with an AI agent. The agent's workflow qualifies the lead, answers questions and books or transfers.
+4. If nobody answers, the cadence texts, waits and tries again.
+5. When the lead books, opts out or stops responding, tags record it and the cadence stops.
+6. Every call, message, tag and field is on the lead's record and in your reports.
+
+## Next steps
+
+- [Quickstart: build your first agent](/quickstart)
+- [Building Workflows](/the-platform/workflows/building-flows)
+- [Cadences Overview](/the-platform/cadences/overview)

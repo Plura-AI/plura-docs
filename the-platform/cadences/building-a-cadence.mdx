@@ -1,0 +1,97 @@
+---
+title: "Building a Cadence"
+description: "Build a multi-attempt, omnichannel follow-up sequence step by step"
+---
+
+This guide builds a simple first-day cadence: check the number, call right away, send a text at the same time, try again later inside calling hours, and exit the lead as soon as they respond or opt out. Once it works, you can extend it to more days.
+
+## Before you start
+
+- A live **AI agent** with an outbound phone number. See [AI Agents](/the-platform/ai-agents/overview).
+- An **SMS workflow** if you want to text, plus a texting-approved number.
+- The **custom fields** you want to track, such as a call status and the lead's time zone. Create them in **Settings**, under **Custom fields**.
+
+## Watch one get built
+
+Here's a small cadence from start to finish: create it, set the Start channel, add an **Initiate Live Call**, a **Wait until..** and a **Watcher**, and connect them.
+
+<Frame caption="Create a cadence, set Start, add the steps and connect them (turn on sound for narration)">
+  <video autoPlay muted loop playsInline controls className="w-full" style={{ aspectRatio: "8 / 5" }} src="/images/guide/cadence-build.mp4" poster="/images/guide/cadence-build.jpg"></video>
+</Frame>
+
+## Build it
+
+<Steps>
+  <Step title="Create the cadence">
+    Go to **Cadences** and select **Create cadence**. Give it a clear name, like "New lead day 1", so your team knows where it sits in your plan.
+  </Step>
+  <Step title="Check the lead first">
+    Add an [Automation](/the-platform/workflows/nodes/automation-node) step that checks the number against a do-not-call list. On the failure path, or when the result says the number is listed, add an [Apply Tag](/the-platform/workflows/nodes/apply-tag-node) step with your exit tag, for example `exit`. You can also add a [Condition](/the-platform/workflows/nodes/condition-node) to treat different lead types differently.
+  </Step>
+  <Step title="Set the calling window">
+    Add a [Wait until..](/the-platform/workflows/nodes/wait-until-node) step before the first attempt. Turn on specific days and hours, and pick the time zone they're written in. To call each lead in their own time zone, set the **Timezone Field** to the custom field that holds it.
+  </Step>
+  <Step title="Make the first attempt">
+    Record the attempt first, so you always know where a lead is: add an [Apply Tag](/the-platform/workflows/nodes/apply-tag-node) step such as `attempt_1` and an [Update Field](/the-platform/workflows/nodes/update-field-node) step that sets your call status field. Then add [Initiate Live Call](/the-platform/workflows/nodes/initiate-live-call-node), choose the AI agent, the number to call from, and the lead's phone number.
+
+    <Frame caption="Set up Initiate Live Call: the agent, the numbers, and the call results you can branch on (turn on sound for narration)">
+      <video autoPlay muted loop playsInline controls className="w-full" style={{ aspectRatio: "8 / 5" }} src="/images/guide/cadence-call.mp4" poster="/images/guide/cadence-call.jpg"></video>
+    </Frame>
+  </Step>
+  <Step title="Text at the same time">
+    Add a [Launch Workflow](/the-platform/workflows/nodes/launch-workflow-node) step and pick your SMS workflow. It starts the text conversation while the cadence carries on to the next step.
+  </Step>
+  <Step title="Wait, then try again">
+    Add another **Wait until..**, for example 2 hours inside calling hours, then repeat the attempt pattern: tag it, update the status, place the call.
+  </Step>
+  <Step title="Finish or hand off">
+    At the end of the path, either end the cadence with [End Call](/the-platform/workflows/nodes/end-call-node), or move the lead to your next cadence with [Send To Workflow](/the-platform/workflows/nodes/send-to-workflow-node).
+  </Step>
+</Steps>
+
+<Tip>
+If outcome tags from the last call, such as voicemail or no answer, stay on the lead, the next attempt may branch on old information. Add an **Apply Tag** step set to **remove** those tags just before each new call.
+</Tip>
+
+## Build the exit
+
+Every cadence needs a way out. Build it before you turn the cadence on.
+
+<Steps>
+  <Step title="Add a Watcher">
+    Drop a [Watcher](/the-platform/workflows/nodes/watcher-node) on the canvas. It doesn't connect to the start. Set **Watches for** to the condition that should stop the cadence, for example *tags contains* `exit`.
+  </Step>
+  <Step title="Record why the lead left">
+    Connect an **Apply Tag** or **Update Field** step to the Watcher, so your reports show that the lead exited.
+  </Step>
+  <Step title="End it">
+    Finish the exit path with an **End Call** step.
+  </Step>
+</Steps>
+
+<Frame caption="Set the Wait until.. step inside calling hours, then a Watcher that pulls leads out (turn on sound for narration)">
+  <video autoPlay muted loop playsInline controls className="w-full" style={{ aspectRatio: "8 / 5" }} src="/images/guide/cadence-wait-watch.mp4" poster="/images/guide/cadence-wait-watch.jpg"></video>
+</Frame>
+
+Now anything can stop the cadence by adding the exit tag: an opt-out in your SMS workflow, a booked appointment in your voice workflow, or your own system through the [Add Tag](/api-reference/tags/add-tag) API.
+
+<Warning>
+Do-not-contact requests must stop all outreach right away. Make sure every workflow that can hear an opt-out applies your exit tag.
+</Warning>
+
+## A simple first-day plan
+
+| Attempt | When | Channel |
+|---|---|---|
+| 1 | As soon as the lead arrives, inside calling hours | Call and text |
+| 2 | 2 hours later | Call |
+| 3 | Next calling window | Call |
+
+From here you can add more days, rest days and a long-term nurture, each as its own cadence connected with **Send To Workflow**.
+
+## Test before you go live
+
+- Send yourself in as a test lead, with your own number and time zone.
+- Shorten the waits while testing, then set them back.
+- Check each tag and field on the lead after every attempt.
+- Add your exit tag mid-cadence and confirm the Watcher stops it.

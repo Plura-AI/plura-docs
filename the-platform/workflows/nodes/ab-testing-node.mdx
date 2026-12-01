@@ -1,0 +1,23 @@
+---
+title: "A/B Testing Node"
+description: "Split leads between paths to see which works better"
+---
+
+## Overview
+
+The **A/B Testing** node splits leads between two or more paths, so you can compare them. Try two greetings, two call times or two text messages, then keep the winner.
+
+## Settings
+
+- **Paths**: each path is a variation of the flow. Name each one, for example `short-opener` and `long-opener`. **Add path** adds another.
+- **Traffic split**: the percentage of leads that goes down each path. Leads are split randomly, and the percentages must add up to 100%. **Distribute evenly** splits them equally.
+
+<Frame caption="An A/B Testing step comparing two opening lines, 50/50">
+  <img src="/images/guide/node-ab-testing.jpg" alt="A/B Testing settings with two paths at 50 percent each" style={{ maxWidth: "400px", margin: "0 auto" }} />
+</Frame>
+
+## Tips
+
+- Change one thing at a time, so you know what made the difference.
+- Tag each path with [Apply Tag](/the-platform/workflows/nodes/apply-tag-node), so you can compare results in your reports.
+- Run the test long enough to see a real difference before you pick a winner.

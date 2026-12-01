@@ -1,36 +1,46 @@
 ---
-title: "Configuration"
-description: "Set up the essential details that define how your agent operates"
+title: "Identity, Numbers & Workflows"
+description: "Describe the agent and connect it to phone numbers and workflows"
 ---
 
-## Overview
+## Identity
 
-The **Configuration** tab is where you define the core functional setup for your AI Agent. It allows you to assign workflows and phone numbers that dictate how and when the agent is triggered during inbound or outbound calls.
+**Identity** covers what the agent is for and how it shows up in your workspace. Add a short **Description**: it's shown on the agent's card in the agents list, which helps a lot once your team has many agents.
+
+1. Open **AI Agents** and select the agent's card.
+2. Under **Identity**, write one sentence in **Description**, for example "Calls and answers solar leads, qualifies homeowners and transfers them to a specialist."
+3. Select **Save** in the header.
+
+## Phone numbers and workflows
+
+This section connects the agent to the real world. Choose which numbers reach the agent and which workflow runs for each direction.
+
+<Frame caption="Inbound and Outbound, side by side: a workflow, number groups and individual numbers for each">
+  <img src="/images/guide/agent-numbers.jpg" alt="The Phone numbers and workflows section with Inbound and Outbound columns" />
+</Frame>
+
+### Inbound
+
+- **Inbound workflow**: the workflow that runs when someone calls in.
+- **Number groups** or **Individual answering numbers**: pick one number group or one number. Calls to it are answered by this agent.
+
+### Outbound
+
+- **Outbound workflow**: the workflow that runs on calls the agent places.
+- **Number groups** or **Individual caller ID numbers**: what the agent calls from, and what leads see on caller ID. Pick a number group to rotate caller IDs across all its numbers, or one single number.
+
+### Set it up
+
+1. Open the agent and select **Phone numbers and workflows** in the section list on the right.
+2. Under **Inbound**, pick the **Inbound workflow**, then pick one number group or one number that should ring this agent.
+3. Under **Outbound**, pick the **Outbound workflow**, then pick the number group or number it should call from.
+4. Select **Save**.
+5. Select **Test agent** to place a real call and check both. See [Calls & Transfers](/the-platform/ai-agents/calls#testing-an-agent).
+
+No numbers listed? [Buy or import one](/the-platform/phone-numbers) first. A number has to be bought before an agent can use it.
 
 <Tip>
-  Description Field: Use the description field to briefly outline the purpose of the agent. While optional, it is a useful tool for keeping agents organized and making it easier to manage them across large teams or projects.
+Use local numbers in your leads' area codes for better answer rates, and group them so the agent rotates caller IDs. See [Phone Numbers](/the-platform/phone-numbers).
 </Tip>
 
-## Outbound Call Settings
-
-Outbound settings control how the AI Agent handles **outgoing calls**. Here, you can:
-
-- **Assign a Workflow** – Choose one of the workflows available in your workspace. This workflow defines the logic, prompts, and structure the agent will follow.
-- **Select a Phone Number** – Assign a phone number that the agent will use to place outbound calls. This is the number users will see on their caller ID.
-
-This setup is critical for deploying campaigns, follow-up calls, or proactive engagement scenarios.
-
-<Info>
-  Workflows are the structured conversation paths and logic that determine how an AI Agent should respond and behave during a call. They define the step-by-step flow of interaction, including responses, decision logic, and data handling.
-</Info>
-
-## Inbound Call Settings
-
-Inbound settings allow the agent to handle **incoming calls**. Here, you can:
-
-- **Assign a Workflow** – Just like outbound, you choose a workflow that governs the conversation structure.
-- **Assign a Phone Number** – Select the number that users will dial to reach this AI Agent. Once called, the agent will activate and follow the assigned workflow.
-
-This enables inbound use cases like support lines, survey participation, or callback handling.
-
-By configuring both inbound and outbound settings, you define how an agent enters and exits conversations—establishing its functional role within your communication workflows.
+Without a workflow and a number for a direction, the agent has nothing to do in that direction.

@@ -1,51 +1,34 @@
 ---
-title: "Calls"
-description: "View and manage the history of conversations handled by the agent"
+title: "Calls & Transfers"
+description: "Review every call and handoff this agent handled"
 ---
 
-## overview
+## Testing an agent
 
-The **Calls** tab provides a complete record of all calls handled by a specific AI Agent. This view is essential for monitoring agent activity, reviewing past interactions, and gathering insight into performance and behavior. Whether you're troubleshooting an issue or performing quality assurance, this is where you can see every call that passed through the agent.
+Select **Test agent** in the agent's header to place a real call to your phone. The panel uses the agent's caller ID, workflow and voice. Enter the number to ring in **Call to**, add any **Request data** your prompts use (such as `first_name`), and select **Place test call**. The call then shows up in the **Calls** tab like any other.
 
-## Call History Overview
+<Frame caption="Place a test call, then find your calls and transfers in the agent's tabs (turn on sound for narration)">
+  <video autoPlay muted loop playsInline controls className="w-full" style={{ aspectRatio: "8 / 5" }} src="/images/guide/agent-test.mp4" poster="/images/guide/agent-test.jpg"></video>
+</Frame>
 
-The main list includes:
+## Calls
 
-- **Date & Time**: Timestamp for when the call took place.
-- **Direction**: Whether the call was inbound or outbound.
-- **From / To**: Phone numbers involved in the call.
-- **Interruption Flag**: Indicates whether the user interrupted the AI during the call.
-- **Duration**: Total time of the conversation in seconds.
+The **Calls** tab lists every call this agent handled, with the date and time, direction, the numbers involved, duration and whether the lead interrupted. Search by phone number, pick a date range and timezone, filter by status (**Failed**, **Completed**, **Voicemail**, **Busy**) or duration, and **Export** the list.
 
-You can search for specific calls by name or filter the list to narrow your focus.
+Open a call to see:
 
-## Call Detail View
+- **Details**: status, the number used, why the call ended, the time and the call ID
+- **Transcript**: the full conversation, line by line
+- **Recording**: if recording is turned on
+- **Actions**: what the workflow did during the call, such as webhooks, API calls and data lookups, with their payloads and results
+- **Summary**: the call summary from the agent's [Summary](/the-platform/ai-agents/analysis) settings
 
-Clicking on a call opens a detailed view where you can inspect all available data related to that interaction:
+## Transfers
 
-<Steps>
-  <Step title="New Step">
-    - Call Status (e.g., completed)
-    - Contact number used
-    - End call reason (e.g., hangup, timeout)
-    - Timestamp and Call ID
-  </Step>
-  <Step title="Transcript">
-    Displays a full text log of the conversation between the AI Agent and the user (if enabled). This is helpful for analyzing how well the agent followed its prompt and whether it stayed within boundaries.
-  </Step>
-  <Step title="Recording">
-    If recording is enabled, you can play back the full audio of the call. This is crucial for verifying how the AI voice sounds and whether any communication issues occurred.
-  </Step>
-  <Step title="Actions">
-    Lists any backend actions that were triggered during the call, such as webhooks or data retrieval events. You can view the payload and return value from these events
-  </Step>
-  <Step title="Analysis">
-    Displays the results from the **Analysis Tab** configuration. This may include:
+The **Transfers** tab lists the calls this agent handed over to a person. Use it to see how often handoffs happen and how they went. If transfers are very frequent, the workflow may need to answer more on its own, for example with a [Knowledge Base](/the-platform/workflows/nodes/knowledge-base-node) step.
 
-    - Call summary
-    - Success evaluation (based on custom logic)
-    - Structured data extractions (e.g., name, age, intent)
-  </Step>
-</Steps>
+## Getting the most from call review
 
-The **Calls** tab is a vital resource for validating performance and continuously improving the AI agent's effectiveness. It helps developers, analysts, and QA teams understand how each interaction unfolds and what can be optimized.
+- Listen to a handful of calls every day in the first week after launch.
+- When a call goes wrong, find the step in the workflow, fix it, and add a [behavior refinement](/the-platform/workflows/testing#teach-the-ai-with-behavior-refinement) example.
+- Compare outcomes before and after each change.

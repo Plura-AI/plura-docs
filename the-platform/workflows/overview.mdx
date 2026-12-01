@@ -1,104 +1,90 @@
 ---
 title: "Overview"
-description: "Workflows in Plura AI"
+description: "What workflows are, how they're built and how to find your way around the editor"
 ---
 
-## What Are Workflows?
+## What is a workflow?
 
-A **Workflow** in Plura AI is a structured conversational system designed to create a natural conversation while ensuring the AI stays on track. It achieves this by breaking interactions into goal-oriented components, each represented by a **node** with a distinct purpose.
+A **workflow** is the map of a conversation. It breaks a call or chat into small steps, each with one job, and connects them with **decision triggers** that say when to move from one step to the next. The AI handles the conversation naturally inside each step, while the map keeps it on track.
 
-Nodes are linked through **decision triggers**, which control the conversation flow based on predefined conditions. This structured approach helps the AI maintain consistency, ensuring a logical sequence while preserving a natural and fluid dialogue experience.
+Workflows power both live conversations and [cadences](/the-platform/cadences/overview), the follow-up sequences that call and text leads over time.
 
-![images/workflow.jpeg](/images/workflow.jpeg)
-
-## Navigating the Workflow
-
-Understanding the workflow interface is essential for building and managing AI-driven conversations effectively. Below is an overview of key navigation components:
-
-- **Nodes Section:** You can browse the available node types and create them either by clicking on the node you want to add or by dragging and dropping it into the workflow.
-
-  <img
-    width="400"
-    src="/images/node-section.png"
-  />
-- **Universal Prompt:** A prompt that is always available to the AI, regardless of which node it is on. It helps guide the call and sets the overall tone of the conversation.
-
-  <img
-    width="200"
-    src="/images/universal-prompt.png"
-  />
-- **Workflow Control Bar:** The Workflow Control Bar contains essential tools for managing different versions, monitoring performance, and testing workflows.
-
-  <img
-    width="600"
-    src="/images/top-bar.png"
-  />
-  - **Version History:** View and select different versions of your workflow to track changes and roll back if necessary.
-  - **Create Version:** Allows you to create a new version of the workflow, maintaining previous iterations.
-  - **Show Analytics:** Provides insights into the performance of each node, helping you optimize conversation workflow.
-  - **Test:** Opens the test bench, enabling you to chat or call the workflow and observe its real-time behavior.
-  - **Save & Publish:** The save button saves the workflow changes, while the publish button deploys the workflow into either development or production.
-- **Navigation Bar:** Contains essential tools for managing your workspace, including undo and redo buttons for easy revisions.
-
-  <img
-    width="400"
-    src="/images/navigation-bar.png"
-  />
-- **Node Management:** Each node contains three main buttons to help manage and configure its functionality.
-
-  <img
-    width="400"
-    src="/images/node-management.png"
-  />
-  - **Node Wizard:** A feature that simplifies node creation by automatically generating prompts, conditions, and other necessary configurations based on minimal instructions.
-  - **Edit Button:** Opens the node settings where you can configure its behavior manually.
-  - **Delete Button:** Removes the node from the workflow.
-
-## Components of a Workflow
-
-A Workflow consists of the following key elements:
+## Anatomy of a workflow
 
 <Steps>
-  <Step title="Nodes">
-    Nodes are the building blocks of a Workflow. Each node serves a unique purpose and helps structure the conversation logically.
-
-    <img
-      width="500"
-      src="/images/nodes.png"
-    />
-
-    Some of the primary node types include:
-
-    - <Icon icon="message" color="#60a5fa" />  **AI Conversation Node**: The core node where you provide specific instructions to the AI for handling a segment of the conversation.
-    - <Icon icon="book-blank" color="#c084fc" />  **Knowledge Base Node**: Enables the AI to retrieve relevant information from a predefined knowledge source.
-    - <Icon icon="phone-slash" color="#f87171" />  **End Call Node**: Terminates the conversation when a specific outcome is reached.
-    - <Icon icon="phone-volume" color="#4ade80" />  **Transfer Call Node**: Redirects the conversation to a human agent or another department.
-    - <Icon icon="arrow-up-right-from-square" color="#22d3ee" />  **API Call Node**: Allows integration with external systems by making API requests to fetch or send data.
+  <Step title="Start">
+    Every workflow begins at a **Start** step that sets how it's triggered: Voice (inbound calls, outbound calls or web calls), SMS, RCS or Webchat.
   </Step>
-  <Step title="Decision Triggers">
-    Decision Triggers connect nodes and dictate the flow of a conversation. Each trigger has conditions that must be satisfied before progressing to the next node. The AI cannot move forward unless the specific condition set within the trigger is met.
-
-    <img
-      width="500"
-      src="/images/decision-trigger.png"
-    />
-
-    Decision Triggers create dynamic conversations by allowing different outcomes based on user responses. A single node can have multiple Decision Triggers, each activating under specific circumstances, ensuring that the conversation adapts fluidly to the user’s input.
+  <Step title="Steps">
+    The boxes on the canvas. Each has one job: talk with the lead, answer questions, tag them, update a field, call an API, wait, branch or end. See [Nodes](/the-platform/workflows/nodes/overview).
+  </Step>
+  <Step title="Decision triggers">
+    The connections between steps. Each one describes what the lead has to say or do to take that path. See [Decision Triggers](/the-platform/workflows/decision-triggers).
+  </Step>
+  <Step title="Global steps">
+    Steps that can be reached from anywhere, for moments that can happen at any time, like "stop calling me". See [Global Steps](/the-platform/workflows/global-steps).
   </Step>
   <Step title="Universal Prompt">
-    The **Universal Prompt** is a predefined prompt that remains active throughout the entire workflow, regardless of which node the AI is currently on.
-
-    ![images/universal-prompt.png](/images/universal-prompt.png)
-
-    It plays a crucial role in guiding the call, maintaining context, and ensuring a consistent tone throughout the interaction.
+    Instructions that apply on every step: who the AI is, its tone, what it can and can't say. Required for conversational workflows. See [Universal Prompts](/the-platform/workflows/universal-prompts).
   </Step>
 </Steps>
 
-## Why Use Workflows?
+## The workflows list
 
-- **Consistency**: Ensures that AI follows a structured and logical conversation flow.
-- **Modularity**: Allows different parts of the conversation to be broken into manageable segments.
-- **Flexibility**: Enables dynamic routing based on real-time inputs and conditions.
-- **Scalability**: Facilitates building complex conversational systems without overwhelming the AI with excessive instructions at once.
+**Workflows** in the sidebar lists every workflow in the workspace. From here you can:
 
-By organizing AI conversations into Workflows, Plura AI enhances interaction quality, making AI-driven conversations more effective and user-friendly.
+- **Create Workflow**: give it a name, a description, a channel (Voice, SMS, RCS, Web or Omnichannel) and optionally a collection.
+- Organize workflows into **collections** (folders), such as Templates, Testing or one per client. See [Collections](#collections) below.
+- Filter by channel and by **Active**, **Inactive** or **Archived**.
+- Export the list.
+
+## Collections
+
+Collections are folders for your workflows and cadences. Each one shows up as a filter chip above the list, with a count of what's inside.
+
+1. Select **New folder**.
+2. Give the collection a **Name** and, if you like, a **Description**.
+3. Pick an **Icon** and a **Color**, then select **Create Collection**.
+4. To file a workflow, choose the collection when you create it, or edit the workflow later and set its **Collection**, then select **Update**.
+
+<Frame caption="Create a collection, then file a workflow into it (turn on sound for narration)">
+  <video autoPlay muted loop playsInline controls className="w-full" style={{ aspectRatio: "8 / 5" }} src="/images/guide/wf-folders.mp4" poster="/images/guide/wf-folders.jpg"></video>
+</Frame>
+
+## Finding your way around the editor
+
+| Control | What it does |
+|---|---|
+| **Version** menu (for example `v1`) | Shows which version you're editing |
+| **Build** and **Analytics** | Switch between editing the flow and seeing how leads move through it |
+| **Search** (Ctrl K) | Find any step on the canvas |
+| **Issues** | Lists problems that stop the workflow from running, with a shortcut to each step |
+| **Test** | Try the workflow by Webchat, Voice, SMS or RCS |
+| **Save** and **Publish** | Save your edits, then publish the version your agents use |
+| **More actions** | Version history, new version, upload, download, clean copy, JSON viewer, errors, wait queue and canvas settings |
+| **Add step** | Opens the step menu, with search and category tabs |
+| Quick-add buttons | One click to add the most common steps: AI Conversation, Condition, Wait until.., Apply Tag, Transfer Call, End Call |
+| **Universal Prompt** | Opens the workflow-wide prompt |
+
+To edit a step, double-click it. Its settings open in the panel on the right.
+
+## Versions and publishing
+
+- A **version** is a saved snapshot of the flow. A new workflow starts with none: create the first one with **New version** to open the canvas.
+- Use **More actions** > **Version history** to switch between versions, publish one or delete one.
+- Use **New version** to start a fresh draft without touching what's live.
+- **Publish** makes the version live. Agents run the published version, so you can keep building a new one safely.
+
+## Import and export
+
+From **More actions** you can **Download** a workflow, **Upload** one, or make a **Clean copy**. The **JSON viewer** shows the full flow definition for inspecting and copying.
+
+<Tip>
+When you paste or upload steps that use tags or custom fields that don't exist in the workspace yet, Plura offers to create them for you.
+</Tip>
+
+## Next steps
+
+- [Build your first workflow](/the-platform/workflows/building-flows)
+- [Write great nodes](/the-platform/workflows/writing-great-nodes)
+- [Test and debug](/the-platform/workflows/testing)

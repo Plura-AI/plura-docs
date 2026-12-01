@@ -1,0 +1,29 @@
+---
+title: "Watcher Node"
+description: "Act the moment a condition is met, from anywhere in the flow"
+---
+
+## Overview
+
+The **Watcher** node waits in the background for a condition, such as a tag being added. As soon as it matches, the steps connected to the Watcher run, wherever the lead is in the flow. It isn't connected to the start node.
+
+Its main job is stopping cadences: when a lead replies, books or opts out, a Watcher takes them out straight away.
+
+<Frame caption="The Watcher is set up at the end: here it pulls out any lead tagged qualified (turn on sound for narration)">
+  <video autoPlay muted loop playsInline controls className="w-full" style={{ aspectRatio: "8 / 5" }} src="/images/guide/cadence-wait-watch.mp4" poster="/images/guide/cadence-wait-watch.jpg"></video>
+</Frame>
+
+## Settings
+
+- **Name** and **Description**: say what the Watcher is for, for example "Exit on opt-out".
+- **Watcher configuration**: one or more condition groups, built from the same rules as a [Condition](/the-platform/workflows/nodes/condition-node), for example `tags` *contains* `exit`. Choose whether **ALL** groups must be true, and inside each group whether all conditions must be true. The **Logic Preview** shows the rule in plain words, such as *Group 1: tags CONTAINS "qualified"*.
+
+Connected nodes run when the Watcher is triggered.
+
+## A typical exit
+
+1. Watcher: **Watches for** `tags` contains `exit`
+2. [Apply Tag](/the-platform/workflows/nodes/apply-tag-node) or [Update Field](/the-platform/workflows/nodes/update-field-node): record that the lead exited
+3. [End Call](/the-platform/workflows/nodes/end-call-node): end the cadence for this lead
+
+See [Building a Cadence](/the-platform/cadences/building-a-cadence#build-the-exit).

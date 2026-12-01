@@ -1,4 +1,42 @@
 ---
-title: 'Meta'
+title: "Meta (Facebook Business)"
+description: "Manage Meta ad accounts, campaigns, audiences and pixels from a workflow"
 ---
 
+### Description
+
+The **Facebook Business** integration connects your workflows to Meta's marketing tools. Use it to send conversion events to a Facebook Pixel when a lead books, keep custom audiences up to date, or pull ad performance into a workflow.
+
+### Where to find it
+
+Add an [Automation](/the-platform/workflows/nodes/automation-node) step, open **Action**, choose **Social**, then **Facebook Business**. Actions are grouped by what they work on:
+
+| Group | Actions |
+|---|---|
+| **Pixels** | Create Pixel Event, Get Pixel, List Pixels |
+| **Custom Audiences** | Create, Get, Update, Delete and List custom audiences |
+| **Campaigns** | Create, Get, Update, Delete and List campaigns |
+| **Ad Sets** and **Ads** | Create, Get, Update, Delete and List |
+| **Creatives** | Create, Get, Update, Delete and List creatives |
+| **Insights** | Get Insights for an ad account, campaign, ad set or ad |
+| **Ad Accounts** | List, Get, Create and Update ad accounts |
+| **Businesses** | List Businesses, Get Business, List Business Ad Accounts |
+| **Pages** | List Pages, Get Page, Update Page |
+| **Users** | Get User (the connected account) |
+
+### Common uses
+
+- **Send a conversion when a lead books.** After the step that books the appointment, add an Automation step with **Create Pixel Event**, so Meta can optimize your ads for booked leads, not just form fills.
+- **Build audiences from outcomes.** Update a custom audience with leads who qualified, or exclude leads who asked not to be contacted.
+- **Report on spend.** Use **Get Insights** to pull campaign performance into a workflow or a field.
+
+### Tips
+
+- Use variables like `{{email}}` and `{{phone}}` in the action's fields to pass the lead's details.
+- Connect both the **Success** and **Error** outputs of the Automation step, so a failed call to Meta never leaves a lead stuck.
+- Meta limits some actions. Its API doesn't allow deleting ad accounts, and creating ad accounts automatically can trigger restrictions on Meta's side.
+
+### Third-Party Documentation
+
+- [Meta Marketing API](https://developers.facebook.com/docs/marketing-apis)
+- [Meta Conversions API](https://developers.facebook.com/docs/marketing-api/conversions-api)

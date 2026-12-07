@@ -1,25 +1,33 @@
 ---
 title: "Make"
-description: "Make Integration for Streamlined Workflows"
+description: "Trigger Make.com scenarios from a Plura workflow"
 ---
 
 ### Description
 
-Make Integration for Streamlined Workflows. Use this integration to trigger Make.com webhooks from Plura automations.
+Use **Make** to hand data from a conversation to a Make.com scenario: update a sheet, create a ticket, notify a team, or anything else Make connects to. Plura sends the data to a Make webhook, and your scenario takes it from there.
+
+### Where to find it
+
+Add an [Automation](/the-platform/workflows/nodes/automation-node) step, open **Action**, choose **Make & Zapier**, then **Make**, then **Trigger Make Webhook**.
+
+### Settings
+
+| Field | What it's for |
+|---|---|
+| **Action Name** and **Action Description** | What this automation does, for your team |
+| **Node ID** | The unique identifier for this webhook step. It's generated for you. |
+| **Payload** | The key-value pairs to send, for example `first_name` = `{{first_name}}` and `phone` = `{{phone}}` |
+
+Variables like `{{phone}}`, `{{email}}` and `{{first_name}}` are replaced with the lead's values when the step runs. Select **Test & Preview** to send a test, and **View Logs** to see what was sent.
 
 ### Authentication
 
-- Make.com webhook URL registered for your node.
+- A Make.com webhook URL registered for the step's Node ID.
 
-### Available Actions
+### Example
 
-- Trigger Make webhook
-
-### Examples
-
-**Example 1: Make.com - Trigger dedicated webhook by node**
-
-Trigger Make.com webhook(s) registered for a specific node (and optional journey).
+Trigger the Make webhook registered for a step, with a payload:
 
 ```json
 {
@@ -30,13 +38,19 @@ Trigger Make.com webhook(s) registered for a specific node (and optional journey
     "params": {
       "node_id": "064febb3-c40f-4ce3-96c1-96283211d3bc",
       "payload": {
-        "example": "data"
+        "first_name": "{{first_name}}",
+        "phone": "{{phone}}"
       }
     }
   }
 }
 ```
 
+### Tips
+
+- Start your Make scenario with a **Custom webhook** module, so it receives exactly the payload Plura sends.
+- Connect both the **Success** and **Error** outputs of the Automation step.
+
 ### Third-Party Documentation
 
-- [https://www.make.com/en/help/tools/webhooks](https://www.make.com/en/help/tools/webhooks)
+- [Make webhooks](https://www.make.com/en/help/tools/webhooks)

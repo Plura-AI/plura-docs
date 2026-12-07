@@ -1,97 +1,178 @@
 ---
 title: "Decision Triggers"
-description: "Control how conversations progress based on predefined conditions."
+description: "How Plura decides where a conversation goes next, and how to write triggers that route correctly every time"
 ---
 
-<iframe
-  width="720"
-  height="405"
-  src="https://www.youtube.com/embed/4hNpflx36BM"
-  title="Decision Triggers"
-  frameBorder="0"
-  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-  referrerPolicy="strict-origin-when-cross-origin"
-  allowFullScreen
-></iframe>
+## What a decision trigger is
 
+A **decision trigger** is the connection between two steps. It tells Plura what the lead has to say or do for the conversation to take that path. After every reply, Plura reads the triggers leaving the current step, plus any [global steps](/the-platform/workflows/global-steps), and takes the one that matches. If none match, the conversation stays where it is.
 
-## Overview
+Triggers are read by Plura's router, not by the lead. They describe **classification logic**, never what the AI should say.
 
-**Decision Triggers** determine how nodes are connected and define when the workflow progresses from one node to another. They ensure a structured and logical conversation flow by controlling movement based on specific conditions and user interactions.
+## Creating a trigger
 
-<img
-  width="500"
-  src="/images/decision-trigger.png"
-  alt="Decision Trigger"
-/>
+1. Hover over a step and drag from the dot at its bottom to the dot at the top of another step.
+2. Select the pencil on the new connection.
+3. Give the trigger a short **label** in kebab-case, for example `interested`.
+4. Describe when it should fire, and select **Save**.
 
-## Creating a Decision Trigger
+<Frame caption="Connect two steps, select the connection and the pencil, then write the label and the conditions. (turn on sound for narration)">
+  <video autoPlay muted loop playsInline controls className="w-full" style={{ aspectRatio: "8 / 5" }} src="/images/guide/bw-connect.mp4" poster="/images/guide/bw-connect.jpg"></video>
+</Frame>
 
-To create a **Decision Trigger**, follow these steps:
+Triggers always run one way, from the bottom of one step to the top of the next. A step can have many triggers leaving it, and many arriving.
 
-1. **Hover over a node** – A **connector circle** will appear at the bottom.
-2. **Drag the connector** – Connect it to the **top circle** of another node.
-3. **Configure the trigger** – Define the conditions under which the transition occurs.
+### Rules the editor enforces
 
-<Info>
-  Decision Triggers **always move in one direction**—from the bottom of the originating node to the top of the destination node. Multiple Decision Triggers can **exit from a single node** and **enter a single node**, allowing for flexible and dynamic workflows.
-</Info>
+- Every trigger needs a label.
+- Each trigger leaving the same step must have a **unique label**.
+- A trigger's label can't match the label of a global step's trigger.
 
-## Decision Trigger Configuration
+## The trigger template
 
-Once a Decision Trigger is created, it must be configured. There are **two key sections**:
+The description is written purely for Plura's router. It explains how to classify the lead's reply, and has nothing to do with what the AI says. This is the shape we recommend. Not every trigger needs every section, and a clear one-liner on its own works for simple cases.
 
-<Steps>
-  <Step title="Define Decision Trigger">
-    This section establishes the **trigger condition** that signals when the system should transition to the next node.
+```text
+[One sentence: what the lead must be expressing for this to fire.]
 
-    <img width="600px" src="/images/define-decision-trigger.png" alt="Define Decision Trigger" />
+ACCEPTED SIGNALS:  (only for answers that come in many formats)
+- [Group]: examples of how leads say it
+- Boundary: where a valid answer ends
 
+DEFAULT: [MATCH / NO MATCH] — [why to lean this way when unsure].
 
-    - Keep triggers **short, clear, and actionable**.
-    - Triggers should describe a **specific action, event, or condition** that moves the conversation forward.
+MATCH:
+- [Intent group]: (non-obvious examples, if needed)
+- Rule: [business logic the router wouldn't infer on its own]
 
-    #### Examples of Decision Triggers:
+NO MATCH:
+- [Intent group]: (non-obvious examples, if needed)
+- Rule: [business logic the router wouldn't infer on its own]
 
-    - **User responded** → The user has provided any input.
-    - **User confirmed selection** → The user explicitly agreed or chose an option.
-    - **User is eligible (Age 65+)** → The user meets a specific eligibility requirement.
-    - **User requested assistance** → The user asked for help or guidance.
-    - **User abandoned process** → The user did not respond within a set timeframe.
-  </Step>
-  <Step title="Define Decision Trigger Conditions">
-    A **Decision Trigger Condition** determines the logic behind the trigger, specifying when and why the transition should occur.
+EDGE CASES:  (optional)
+- [Scenario] → MATCH
+- [Scenario] → NO MATCH
+```
 
-    <img width="600px" src="/images/define-decision-trigger-conditions.png" alt="Define Decision Trigger Conditions" />
+Here's a real trigger from a solar qualification workflow, as it looks in the editor:
 
-    - Ensures that the **system correctly interprets user actions**.
-    - Prevents unintended transitions by adding **clear, logical conditions**.
+<Frame caption="The right-person trigger between confirm-identity and ask-interest">
+  <img src="/images/guide/trigger-panel.jpg" alt="The decision trigger panel showing the right-person label and its MATCH, NO MATCH and EDGE CASES conditions" style={{ maxWidth: "460px", margin: "0 auto" }} />
+</Frame>
 
-    #### Examples of Decision Trigger Conditions:
+```text
+Caller confirms they are the person we're trying to reach.
 
-    - **User asks for human support** → Choose this path if the user expresses the need for assistance:
-      - _"I need to talk to a real person."_
-      - _"Can I speak with a human?"_
-    - **User selects an option** → Choose this path if the user explicitly confirms:
-      - _"Yes, that's correct."_
-      - _"I'll go with option B."_
-    - **User meets a requirement** → Choose this path if a condition is met:
-      - _"User's age is 65+"_
-      - _"User has completed the previous step successfully."_
-    - **User abandoned the process** → Choose this path if:
-      - _"User did not respond within 30 seconds."_
-      - _"User exited the chat/session without confirmation."_
+DEFAULT: NO MATCH — only route on a clear confirmation of identity.
 
-    Well-defined Decision Trigger Conditions **ensure seamless, logical workflow progression**.
-  </Step>
-</Steps>
+MATCH:
+- Identity confirmed: ("Speaking", "This is she", "That's me")
+- Rule: The caller saying their own first name counts as confirmation.
 
-## Global Decision Triggers
+NO MATCH:
+- Questions back: ("Who's calling?", "What's this about?")
+- Someone else: ("She's not here", "Wrong number")
 
-**Global Nodes** have built-in **Global Decision Triggers**, which function the same way as standard Decision Triggers but are **hidden** and **can be triggered from anywhere** in the workflow.
+EDGE CASES:
+- "Yeah, who's this?" → NO MATCH (let the step answer, then re-confirm)
+```
 
-- Every node in the workflow is implicitly connected to a **Global Node**.
-- The **configuration of a Global Decision Trigger** is identical to a standard Decision Trigger.
-- Unlike regular triggers, **you won't see a visible connection**, but the functionality remains the same.
+## How to write each part
 
-Global Decision Triggers allow AI workflows to access common responses or functions **without requiring visible node connections**, ensuring efficiency and flexibility.
+### The one-liner matters most
+It frames every decision. Be precise: "Lead confirms they own the home they live in", not "Homeowner".
+
+### DEFAULT says which way to lean when unsure
+- **NO MATCH** is conservative: only fire when confident. Use it when a wrong match is costly, such as legal or medical qualification.
+- **MATCH** is permissive: capture the answer instead of making the lead repeat themselves. Use it when a false positive is cheap.
+
+### Don't list what the router already knows
+Plura already understands ordinary yes/no wording, numbers said as words, and common speech-to-text mistakes. Only add examples the router wouldn't guess.
+
+### Do include what only you know
+Industry slang, answers that imply something without saying it, emotional signals, and business rules such as "a single word is a complete answer here".
+
+### Rules go inside MATCH or NO MATCH
+Use a **Rule** line for logic that can't be expressed as an intent group, such as "both yes and no are valid answers on this step".
+
+### Edge cases force a ruling
+They're optional. Only add them when a real reply genuinely sits between MATCH and NO MATCH and you need to force a decision. Don't invent edge cases for completeness.
+
+## Accepted signals vs. intent
+
+Use **ACCEPTED SIGNALS** when the same answer can arrive in wildly different formats: dates, times, dollar amounts, locations, time zones, or yes/no expressed through behavior. The test: *could two leads give the same answer in formats so different that the router might not see them as equal?* If yes, list the signal space.
+
+They're a different layer from intent groups:
+
+- **Intent** (MATCH): "Lead provides a date"
+- **Signals**: "3/5/24", "last March", "right before Christmas"
+
+```text
+Caller states when their motor vehicle accident occurred.
+
+ACCEPTED SIGNALS:
+- Exact dates: "March 5th 2024", "3/5/24", "the fifth of March"
+- Relative time: "last month", "about six months ago", "end of last year"
+- Seasonal or event-anchored: "last summer", "right before Thanksgiving",
+  "the week my son started school"
+- Boundary: anything that places the accident in a specific month or
+  narrower window. Year-only counts. "A while ago" does NOT.
+
+DEFAULT: MATCH — if the caller volunteers any time anchor, capture it.
+
+MATCH:
+- Any date or relative timeframe that resolves to a real time window
+- Rule: Approximate is fine. Intake confirms the exact date later.
+
+NO MATCH:
+- No time information: ("I don't remember", "I'm not sure")
+- Deflection: ("Does it matter?", "Why do you need that?")
+- Rule: "Recently" alone is NOT a match. "Recently, like a few weeks
+  ago" IS, because "a few weeks" is the anchor.
+
+EDGE CASES:
+- "It was a while back, maybe 2024?" → MATCH ("2024" is the anchor)
+- "I've been in a couple of accidents" → NO MATCH (ask which one first)
+```
+
+A trigger like `email-received` doesn't need accepted signals: "yes, I got them" has no format problem, it's pure intent.
+
+## Triggers that share a step must not overlap
+
+Ask: *is there any reply that would match both triggers?* If yes, fix it before you ship. Framing is often the answer. "I got one email" and "I only see one" describe the same situation, but one reports what arrived and the other reports what's missing:
+
+```text
+Trigger: email-received
+Lead confirms they have received the ID verification email(s).
+DEFAULT: NO MATCH - don't fire until receipt is clearly confirmed.
+EDGE CASES:
+- "I got one email" -> MATCH (positive framing: reporting what arrived)
+- "I only see one" -> NO MATCH (negative framing: reporting a problem)
+
+Trigger: email-not-received
+Lead says the expected emails have NOT arrived.
+DEFAULT: NO MATCH - only fire when non-receipt is explicit.
+EDGE CASES:
+- "I only see one" -> MATCH
+- "Checking now" -> NO MATCH (still looking)
+```
+
+## Triggers decide, steps act
+
+A trigger only classifies the reply. Anything that changes data, such as setting a field or adding a tag, belongs in a step on the path the trigger leads to, using [Apply Tag](/the-platform/workflows/nodes/apply-tag-node) or [Update Field](/the-platform/workflows/nodes/update-field-node).
+
+## Cover every realistic answer
+
+Leads get stuck when no trigger matches what they said. For every question, ask what happens on:
+
+- a clear yes and a clear no
+- "I don't know" or "I can't remember"
+- "Can you call me later?"
+- an answer to a different question
+
+Handle the common ones with local triggers and the can-happen-anywhere ones with [global steps](/the-platform/workflows/global-steps).
+
+## Local and global triggers
+
+- **Local triggers** classify the reply to the current step's question.
+- **Global step triggers** listen on every step and catch moments that can happen at any time, such as "stop calling me". You don't see a line on the canvas for them.

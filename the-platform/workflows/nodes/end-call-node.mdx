@@ -1,34 +1,29 @@
 ---
 title: "End Call Node"
-description: "Terminates the conversation when necessary"
+description: "Ends the call or conversation politely"
 ---
-
-<iframe
-  width="720"
-  height="405"
-  src="https://www.youtube.com/embed/AXZmOTkJokw?list=PL4Esdvw6Uoe2hhGH996R9_fkN32XqM0C-"
-  title="End Call Node"
-  frameBorder="0"
-  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-  referrerPolicy="strict-origin-when-cross-origin"
-  allowFullScreen
-></iframe>
 
 ## Overview
 
-Aside from the usual node configurations, the **End Call Node** does not include any additional settings. Its sole function is to **end the call and terminate the workflow** once reached. This node is typically used to ensure structured call conclusions, provide a defined exit point in a conversation, or gracefully wrap up interactions with a closing message.
+The **End Call** node ends the conversation. When it's reached, the AI delivers its closing message, if there is one, and then hangs up or closes the conversation. Nothing runs after it.
 
-<img
-  width="400"
-  src="/images/end-call-node.png"
-/>
+## Settings
 
-## Functionality
+- **Name** and **Description**: what this ending is for, such as `end-confirmed`.
+- **Response**: the closing message. Use **Exact text** for a fixed goodbye, or **AI prompt** to fit the goodbye to what happened.
+- **More settings**: make it a **Global step**, or adjust its **Voice settings**.
 
-When the **End Call Node** is triggered, the AI agent will:
+<Frame caption="An End Call step: name, description, Response and more settings">
+  <img src="/images/guide/node-end-call.jpg" alt="The End Call step settings panel" style={{ maxWidth: "400px", margin: "0 auto" }} />
+</Frame>
 
-- Deliver the **predefined response** from **Response Setup** (if configured).
-- **End the call** immediately after speaking the response.
-- **Terminate the workflow**, preventing any further progression.
+<Frame caption="Its Response: a short AI prompt for a warm goodbye">
+  <img src="/images/guide/node-end-call-response.jpg" alt="The End Call Response with an AI prompt that confirms the appointment time" style={{ maxWidth: "400px", margin: "0 auto" }} />
+</Frame>
 
-This node is essential for structuring **clear, well-managed call flows**, ensuring conversations end naturally and effectively.
+## Tips
+
+- Put an End Call at the end of every path, so no conversation is left hanging.
+- Always write a closing message. A call that ends in silence feels broken, and on an opt-out it looks like you ignored the request.
+- Tag the outcome with [Apply Tag](/the-platform/workflows/nodes/apply-tag-node) just before the End Call.
+- In [cadences](/the-platform/cadences/overview), End Call is how a lead leaves the cadence.

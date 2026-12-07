@@ -1,33 +1,58 @@
 ---
-title: "Deploy"
-description: "Configure how your agent connects with external systems and handles handoffs"
+title: "Voicemail, Webhook & Deploy"
+description: "What happens on voicemail, where call data goes, and how to start calls from your own systems"
 ---
 
-## Overview
+## Voicemail message
 
-The **Deploy** tab provides tools to connect your AI Agent with external systems and manage its live behavior after calls. This section focuses on how your AI agent interacts with outside services after a call ends or when calls need to be triggered programmatically.
+What the agent leaves when an outbound call reaches voicemail. Keep it under 20 seconds: who's calling, why, and how to call back. The section counts the characters and estimates how long the message takes to say.
 
+<Frame caption="The Voicemail message section, with a variable for the lead's first name">
+  <img src="/images/guide/agent-voicemail.jpg" alt="The Voicemail message section with a short message filled in" />
+</Frame>
 
-## Additional Settings
+```text
+Hi, this is Ava from Summit Home Energy, calling about the free solar
+estimate you asked for. Call or text us back at this number whenever
+suits you. Talk soon!
+```
 
-This area allows you to define post-call behaviors and additional system interactions.
+1. Open the agent and select **Voicemail message** in the section list on the right.
+2. Write the message. Use variables like `{{first_name}}` to personalize it.
+3. Select **Save**.
 
-- **Webhook URL**: After a call ends, a POST request is automatically sent to the provided URL. This payload contains all the relevant call data, enabling further processing, logging, or integration with other services like CRMs or automation platforms.
-- **Voicemail Message**: If a call is routed to voicemail, the agent will play this custom message. This is useful for leaving callback requests or contact follow-up instructions when the user is unavailable.
+## Webhook
 
+Once a call finishes, Plura sends a POST request with the call details to the URL you enter here. Use it to push outcomes, summaries and recordings into your CRM, reporting or automation platform.
 
-## Deploy Phone Calls
+1. Open the agent and select **Webhook** in the section list on the right.
+2. Paste your URL into **Endpoint URL**. Plura always sends a `POST`.
+3. If your endpoint needs authentication, select **Add header** and add it as a key and value, for example `Authorization` and `Bearer your-token`.
+4. Select **Save**.
+5. Place a test call and check that your endpoint received the call details, including the [summary](/the-platform/ai-agents/analysis).
 
-This section enables external systems to programmatically trigger calls via API.
+<Tip>
+No endpoint yet? Point the webhook at a Make or Zapier webhook URL and build the rest there. See [Make](/the-platform/integrations/automations/make) and [Zapier](/the-platform/integrations/automations/zapier).
+</Tip>
 
-- You can use the provided `curl` command or replicate the request using your own HTTP client.
-- The payload includes:
-  - `agent`: The ID of the AI Agent.
-  - `phone`: The number the AI should dial.
-  - `from`: The number the call should appear to come from.
-  - `request_data`: Any custom data you want to pass to the agent for context.
+## Deploy phone calls
 
-This feature is commonly used to initiate campaigns, follow-ups, or scheduled outreach based on external events.
+Start calls with this agent from your own code. The section gives you a ready-made request to copy.
 
+<Frame caption="Deploy phone calls: a ready-made cURL request to copy">
+  <img src="/images/guide/agent-deploy.jpg" alt="The Deploy phone calls section with a cURL example" />
+</Frame>
 
-The Deploy tab effectively bridges the AI Agent with your broader systems, making sure post-call actions are seamless and agents can be launched dynamically when needed.
+1. Open the agent and select **Deploy phone calls** in the section list on the right.
+2. Copy the request.
+3. Replace the placeholder values with your own, and keep your API key secret: send it from your server, never from a web page.
+4. Send the request. The agent calls the number straight away.
+
+It needs:
+
+- **agent**: this agent's ID
+- **phone**: the number to call
+- **from**: the number to call from
+- **request_data**: any data you want the agent's workflow to use on the call
+
+Use it to call new leads the moment they submit a form, or to start calls from your CRM. For multi-attempt follow-up, send leads into a [cadence](/the-platform/cadences/overview) instead, so attempts, timing and exits are handled for you.

@@ -1,45 +1,29 @@
 ---
 title: "Knowledge Base Node"
-description: "Pulls information from a predefined knowledge source"
+description: "Answers questions from the knowledge base you connect"
 ---
-
-<iframe
-  width="720"
-  height="405"
-  src="https://www.youtube.com/embed/OpxtDJCUTEA?list=PL4Esdvw6Uoe2hhGH996R9_fkN32XqM0C-"
-  title="Knowledge Base Node"
-  frameBorder="0"
-  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-  referrerPolicy="strict-origin-when-cross-origin"
-  allowFullScreen
-></iframe>
 
 ## Overview
 
-The **Knowledge Base Node** functions similarly to the **AI Conversation Node**, incorporating all the standard features such as **Response Setup, Decision Triggers, Stay Condition, Data Extraction, Voice Settings, and Behavior Refinement**. However, its key distinction lies in its ability to store and reference predefined knowledge.
+The **Knowledge Base** node answers the lead's questions from information you provide, so answers stay consistent and accurate. It has the same settings as the [AI Conversation](/the-platform/workflows/nodes/ai-conversation-node) node, except that its **Knowledge & prompt** settings hold two things: the **Knowledge base** text the AI answers from, and an **AI prompt** that says how to use it.
 
-<img
-  width="400"
-  src="/images/knowledge-base-node.png"
-/>
+<Frame caption="Knowledge & prompt: the facts it may use, and how to answer with them">
+  <img src="/images/guide/node-knowledge-base.jpg" alt="The Knowledge & prompt panel with knowledge base text and an AI prompt" style={{ maxWidth: "377px", margin: "0 auto" }} />
+</Frame>
 
-## Key Difference: Knowledge Integration
+## Make it global
 
-Unlike the **AI Conversation Node**, the **Knowledge Base Node** includes an additional section in **Response Setup** where predefined information can be stored. The AI accesses this knowledge when generating responses, ensuring consistency and accuracy when handling inquiries.
+The most powerful way to use a Knowledge Base node is as a [global step](/the-platform/workflows/global-steps) with **Return to the previous step** turned on. Then the lead can ask a question at any point, get an answer, and carry on where they left off.
 
-<img
-  width="600"
-  src="/images/response-setup-knowledge.png"
-/>
+## Writing good knowledge
 
-## Use Cases
+- Write short, factual entries: hours, service areas, what's included, what happens next.
+- Phrase entries the way leads ask, for example "Do you work weekends?"
+- Leave out anything the AI must never say, such as prices you don't want quoted.
+- Keep it current. Out-of-date answers are worse than no answer.
 
-- **FAQs Handling** – Automatically respond to frequently asked questions.
-- **Information Retrieval** – Provide structured answers based on stored knowledge.
-- **Support & Guidance** – Offer users predefined assistance on various topics.
+## Common uses
 
-<Tip>
-  The **Knowledge Base Node** works well with **Global Nodes**, allowing you to set up an FAQ node that can handle general inquiries from anywhere in the workflow without disrupting the conversation flow.
-</Tip>
-
-Due to its versatility, the **Knowledge Base Node** is as adaptable as the **AI Conversation Node**, making it a crucial tool for structured AI-driven interactions.
+- Frequently asked questions
+- Product and service details
+- Policies, hours and locations

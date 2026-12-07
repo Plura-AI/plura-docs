@@ -88,7 +88,6 @@
                   "the-platform/workflows/global-steps",
                   "the-platform/workflows/universal-prompts",
                   "the-platform/workflows/testing",
-                  "the-platform/workflows/build-with-ai",
                   {
                     "group": "Nodes",
                     "pages": [

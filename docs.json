@@ -55,6 +55,8 @@
             "group": "Get Started",
             "pages": [
               "intro-to-plura",
+              "how-plura-works",
+              "quickstart",
               "compliance"
             ]
           },
@@ -62,6 +64,8 @@
             "group": "The Platform",
             "pages": [
               "the-platform/workspaces",
+              "the-platform/inbox",
+              "the-platform/analytics",
               {
                 "group": "AI Agents",
                 "pages": [
@@ -79,28 +83,80 @@
                 "pages": [
                   "the-platform/workflows/overview",
                   "the-platform/workflows/building-flows",
+                  "the-platform/workflows/writing-great-nodes",
+                  "the-platform/workflows/decision-triggers",
+                  "the-platform/workflows/global-steps",
+                  "the-platform/workflows/universal-prompts",
+                  "the-platform/workflows/testing",
                   {
                     "group": "Nodes",
                     "pages": [
                       "the-platform/workflows/nodes/overview",
-                      "the-platform/workflows/nodes/ai-conversation-node",
-                      "the-platform/workflows/nodes/knowledge-base-node",
-                      "the-platform/workflows/nodes/end-call-node",
-                      "the-platform/workflows/nodes/transfer-call-node",
-                      "the-platform/workflows/nodes/api-call-node",
                       {
-                        "group": "Media Processing Node",
+                        "group": "Interactions",
                         "pages": [
-                          "the-platform/workflows/nodes/media-processing-node",
-                          "the-platform/workflows/nodes/taxonomy-manager"
+                          "the-platform/workflows/nodes/ai-conversation-node",
+                          "the-platform/workflows/nodes/knowledge-base-node",
+                          "the-platform/workflows/nodes/transfer-call-node",
+                          "the-platform/workflows/nodes/end-call-node",
+                          "the-platform/workflows/nodes/api-call-node"
+                        ]
+                      },
+                      {
+                        "group": "Functions",
+                        "pages": [
+                          "the-platform/workflows/nodes/apply-tag-node",
+                          "the-platform/workflows/nodes/update-field-node",
+                          "the-platform/workflows/nodes/automation-node",
+                          "the-platform/workflows/nodes/initiate-live-call-node",
+                          "the-platform/workflows/nodes/send-to-workflow-node",
+                          "the-platform/workflows/nodes/launch-workflow-node",
+                          "the-platform/workflows/nodes/abandonment-node"
+                        ]
+                      },
+                      {
+                        "group": "Logic",
+                        "pages": [
+                          "the-platform/workflows/nodes/condition-node",
+                          "the-platform/workflows/nodes/ab-testing-node",
+                          "the-platform/workflows/nodes/watcher-node"
+                        ]
+                      },
+                      {
+                        "group": "Timing",
+                        "pages": [
+                          "the-platform/workflows/nodes/wait-until-node"
+                        ]
+                      },
+                      {
+                        "group": "Other",
+                        "pages": [
+                          "the-platform/workflows/nodes/group-node",
+                          "the-platform/workflows/nodes/note-node"
                         ]
                       }
                     ]
-                  },
-                  "the-platform/workflows/decision-triggers",
-                  "the-platform/workflows/universal-prompts"
+                  }
                 ]
               },
+              {
+                "group": "Cadences",
+                "pages": [
+                  "the-platform/cadences/overview",
+                  "the-platform/cadences/building-a-cadence"
+                ]
+              },
+              {
+                "group": "Telecom",
+                "pages": [
+                  "the-platform/live-calls",
+                  "the-platform/cdrs",
+                  "the-platform/phone-numbers",
+                  "the-platform/dialer"
+                ]
+              },
+              "the-platform/billing",
+              "the-platform/settings",
               {
                 "group": "Integrations",
                 "pages": [
@@ -127,15 +183,11 @@
                   {
                     "group": "Automations",
                     "pages": [
-                      "the-platform/integrations/automations/gohighlevel",
                       "the-platform/integrations/automations/heygen",
-                      "the-platform/integrations/automations/hubspot",
                       "the-platform/integrations/automations/make",
-                      "the-platform/integrations/automations/salesforce",
                       "the-platform/integrations/automations/shopify",
                       "the-platform/integrations/automations/skyvern",
-                      "the-platform/integrations/automations/zapier",
-                      "the-platform/integrations/automations/zoho"
+                      "the-platform/integrations/automations/zapier"
                     ]
                   },
                   {
@@ -287,12 +339,81 @@
     ]
   },
   "redirects": [
-    { "source": "/api-reference/leads/get-lead", "destination": "/api-reference/leads/get-lead-by-phone" },
-    { "source": "/api-reference/tags/add-tag-to-lead", "destination": "/api-reference/tags/add-tag" },
-    { "source": "/api-reference/tags/remove-tag-from-lead", "destination": "/api-reference/tags/remove-tag" },
-    { "source": "/api-reference/workflows/update-&-send-to-workflow", "destination": "/api-reference/workflows/update-and-send-to-workflow" },
-    { "source": "/the-platform/integrations/crm/zoho-crm", "destination": "/the-platform/integrations/crm/zoho" },
-    { "source": "/the-platform/integrations/automation-platforms/make", "destination": "/the-platform/integrations/automations/make" },
-    { "source": "/the-platform/integrations/validation/blacklist-allience", "destination": "/the-platform/integrations/validation/blacklist-alliance" }
+    {
+      "source": "/api-reference/leads/get-lead",
+      "destination": "/api-reference/leads/get-lead-by-phone"
+    },
+    {
+      "source": "/api-reference/tags/add-tag-to-lead",
+      "destination": "/api-reference/tags/add-tag"
+    },
+    {
+      "source": "/api-reference/tags/remove-tag-from-lead",
+      "destination": "/api-reference/tags/remove-tag"
+    },
+    {
+      "source": "/api-reference/workflows/update-&-send-to-workflow",
+      "destination": "/api-reference/workflows/update-and-send-to-workflow"
+    },
+    {
+      "source": "/the-platform/integrations/automations/gohighlevel",
+      "destination": "/the-platform/integrations/crm/gohighlevel"
+    },
+    {
+      "source": "/the-platform/integrations/automations/hubspot",
+      "destination": "/the-platform/integrations/crm/hubspot"
+    },
+    {
+      "source": "/the-platform/integrations/automations/salesforce",
+      "destination": "/the-platform/integrations/crm/salesforce"
+    },
+    {
+      "source": "/the-platform/integrations/automations/zoho",
+      "destination": "/the-platform/integrations/crm/zoho"
+    },
+    {
+      "source": "/the-platform/conversations",
+      "destination": "/the-platform/inbox"
+    },
+    {
+      "source": "/the-platform/contacts",
+      "destination": "/the-platform/settings"
+    },
+    {
+      "source": "/the-platform/logs/call-logs",
+      "destination": "/the-platform/cdrs"
+    },
+    {
+      "source": "/the-platform/logs/error-logs",
+      "destination": "/the-platform/cdrs"
+    },
+    {
+      "source": "/the-platform/calendars/cal-com",
+      "destination": "/the-platform/integrations/calendars/cal-com"
+    },
+    {
+      "source": "/the-platform/calendars/google-calendar",
+      "destination": "/the-platform/integrations/calendars/google-calendar"
+    },
+    {
+      "source": "/the-platform/workflows/nodes/media-processing-node",
+      "destination": "/the-platform/workflows/nodes/overview"
+    },
+    {
+      "source": "/the-platform/workflows/nodes/taxonomy-manager",
+      "destination": "/the-platform/workflows/nodes/overview"
+    },
+    {
+      "source": "/the-platform/integrations/crm/zoho-crm",
+      "destination": "/the-platform/integrations/crm/zoho"
+    },
+    {
+      "source": "/the-platform/integrations/automation-platforms/make",
+      "destination": "/the-platform/integrations/automations/make"
+    },
+    {
+      "source": "/the-platform/integrations/validation/blacklist-allience",
+      "destination": "/the-platform/integrations/validation/blacklist-alliance"
+    }
   ]
 }

@@ -1,26 +1,49 @@
 ---
 title: "Zapier"
-description: "Custom automations with Zapier"
+description: "Trigger Zaps and send Slack messages from a Plura workflow"
 ---
 
 ### Description
 
-Custom automations with Zapier. Use this integration to trigger Zapier webhooks and send Slack messages via Zapier.
+Use **Zapier** to pass data from a conversation to a Zap, and from there to thousands of apps. Plura can also post to Slack through Zapier.
+
+### Where to find it
+
+Add an [Automation](/the-platform/workflows/nodes/automation-node) step and open **Action**:
+
+- **Make & Zapier**, then **Zapier**, then **Trigger Zapier Webhook**: sends data to a Zap.
+- **Messaging**, then **Slack**, then **Send Message**: posts to a Slack channel, through Zapier.
+
+### Trigger Zapier Webhook
+
+| Field | What it's for |
+|---|---|
+| **Action Name** and **Action Description** | What this automation does, for your team |
+| **Node ID** | The unique identifier for this webhook step. It's generated for you. |
+| **Payload** | The key-value pairs to send, using variables such as `{{first_name}}` and `{{phone}}` |
+
+### Send Message (Slack)
+
+<Frame caption="Posting each booked estimate to a Slack channel">
+  <img src="/images/guide/node-automation-fields.jpg" alt="Slack Send Message fields with a message template using the lead's name and phone" style={{ maxWidth: "420px", margin: "0 auto" }} />
+</Frame>
+
+| Field | What it's for |
+|---|---|
+| **Channel** | The Slack channel, for example `#bookings` |
+| **Message Template** | The message. Variables such as `{{first_name}}` are filled in for each lead |
+| **Bot Username** and **Bot Emoji** | How the message appears in Slack |
+| **Parse Mode** | **None** or **Full** Slack formatting |
+
+Select **Test & Preview** to send a test, and **View Logs** to see what was sent.
 
 ### Authentication
 
-- Zapier webhook URL registered for your node.
-
-### Available Actions
-
-- Trigger Zapier webhook
-- Send Slack message via Zapier
+- A Zapier webhook URL registered for the step's Node ID.
 
 ### Examples
 
-**Example 1: Zapier Slack - Basic Message**
-
-Send a basic Slack message via Zapier webhook with minimal parameters.
+**Slack message:**
 
 ```json
 {
@@ -29,18 +52,16 @@ Send a basic Slack message via Zapier webhook with minimal parameters.
   "nodeParams": {
     "action": "send_slack_message",
     "params": {
-      "channel": "#development",
-      "message_template": "Update: {{transcript}}",
-      "bot_username": "PluraBot",
+      "channel": "#bookings",
+      "message_template": "New estimate booked: {{first_name}} at {{phone}}",
+      "bot_username": "Plura",
       "parse_mode": "full"
     }
   }
 }
 ```
 
-**Example 2: Zapier - Trigger dedicated webhook(s) by node**
-
-Trigger Zapier webhook(s) registered for a specific automation node.
+**Trigger a Zap:**
 
 ```json
 {
@@ -51,13 +72,18 @@ Trigger Zapier webhook(s) registered for a specific automation node.
     "params": {
       "node_id": "064febb3-c40f-4ce3-96c1-96283211d3bc",
       "payload": {
-        "example": "data"
+        "first_name": "{{first_name}}"
       }
     }
   }
 }
 ```
 
+### Tips
+
+- Start the Zap with **Webhooks by Zapier**, **Catch Hook**, so it receives the payload Plura sends.
+- Connect both the **Success** and **Error** outputs of the Automation step.
+
 ### Third-Party Documentation
 
-- [https://zapier.com/apps/webhook/integrations](https://zapier.com/apps/webhook/integrations)
+- [Webhooks by Zapier](https://zapier.com/apps/webhook/integrations)

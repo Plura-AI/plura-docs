@@ -1,0 +1,37 @@
+---
+title: "Wait until.. Node"
+description: "Pause for a set time, until conditions are met, or until the right hours"
+---
+
+## Overview
+
+The **Wait until..** node pauses the flow. It can wait for a set amount of time, wait until something happens, and keep the next step inside allowed days and hours, including the lead's own time zone. In cadences it spaces out attempts and keeps calls and texts at sensible times.
+
+<Frame caption="Start from the Respectful Hours preset, then set the duration, business hours and lead hours (turn on sound for narration)">
+  <video autoPlay muted loop playsInline controls className="w-full" style={{ aspectRatio: "8 / 5" }} src="/images/guide/cadence-wait-watch.mp4" poster="/images/guide/cadence-wait-watch.jpg"></video>
+</Frame>
+
+## Settings
+
+- **Wait**: a fixed amount of time, such as 2 hours, or a value read from a custom field.
+- **Wait Conditions**: wait until conditions are met, using the same rules as a [Condition](/the-platform/workflows/nodes/condition-node). Turn on **Bypass Reminder on Condition Wait** to wait without sending the SMS reminder message.
+- **Specific days**: the days and hours when the flow may continue, with one or more time ranges per day, in the time zone you choose.
+- **Lead time zone**: apply the hours in each lead's own time zone. Set the **Timezone Field** to the custom field that holds it.
+
+## Presets
+
+**Quick setup** includes presets for common waits:
+
+| Preset | What it does |
+|---|---|
+| **30 Min Wait** | A simple 30 minute delay |
+| **Next Business Day** | Waits until 9 AM the next business day |
+| **Call Success** | Waits until the call is answered or times out |
+| **Respectful Hours** | 2 hours, but only during appropriate times |
+
+After a preset, everything stays editable. The **Summary** at the bottom of the panel spells out exactly when the flow will move on, for example *Wait 2 hours • Only Weekdays, 9 AM–5 PM • Lead timezone hours in workspace*.
+
+## Tips
+
+- Put a Wait until.. with calling hours in front of every call attempt in a cadence.
+- Keep calls within legal hours in the lead's local time. See [Cadences Overview](/the-platform/cadences/overview#compliance).

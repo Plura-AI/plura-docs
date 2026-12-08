@@ -1,0 +1,33 @@
+---
+title: "Apply Tag Node"
+description: "Add or remove tags on a lead or conversation"
+---
+
+## Overview
+
+The **Apply Tag** node adds tags to a lead or conversation, or removes them. A tag is a simple label, such as `interested`, `booked` or `do_not_contact`, that records what has happened so far.
+
+## Settings
+
+- **Apply or remove**: choose whether the node adds the selected tags or takes them off.
+- **Tags**: choose one or more existing tags, or create a **New Tag** on the spot.
+
+<Frame caption="An Apply Tag step that adds the qualified tag">
+  <img src="/images/guide/node-apply-tag.jpg" alt="Apply Tag settings with the qualified custom tag selected" style={{ maxWidth: "400px", margin: "0 auto" }} />
+</Frame>
+
+Tags come in two kinds: **Custom Tags** you create (select **New Tag** to add one) and **Event Tags**. The tags you pick show under **Selected Tags**.
+
+## How tags are used
+
+Tags are read by other parts of Plura, so one Apply Tag node can drive a lot:
+
+- A [Condition](/the-platform/workflows/nodes/condition-node) can branch on whether a lead has a tag.
+- A [Watcher](/the-platform/workflows/nodes/watcher-node) can stop a cadence when an exit tag appears.
+- A [Wait until..](/the-platform/workflows/nodes/wait-until-node) node can wait until a tag is added.
+- Your own systems can read and change tags through the [Add Tag](/api-reference/tags/add-tag) and [Remove Tag](/api-reference/tags/remove-tag) APIs.
+
+## Tips
+
+- Use short, consistent names in lowercase with underscores, such as `call_attempt_1`.
+- In cadences, **remove** the previous call's outcome tags before each new attempt, so later steps don't act on old results.

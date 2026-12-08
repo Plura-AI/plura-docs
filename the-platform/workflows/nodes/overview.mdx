@@ -1,173 +1,109 @@
 ---
 title: "Overview"
-description: "Nodes in Plura AI Explained"
+description: "Every step you can add to a workflow, and the settings they share"
 ---
 
-## **What Are Nodes?**
+## What are nodes?
 
-Nodes are the fundamental building blocks of a **Workflow** in Plura. Each node represents a specific step in a conversation and has a distinct purpose. Nodes help structure the AI’s behavior by breaking complex interactions into smaller, manageable components.
+Nodes, also called steps, are the building blocks of a workflow. Each one has a single job: talk with the lead, tag them, wait, branch, call an API, end the call. You connect them with [decision triggers](/the-platform/workflows/decision-triggers) to form the conversation.
 
-<img
-  width="500"
-  src="/images/nodes.png"
-/>
+Add a node with **Add step** in the editor (or press <kbd>/</kbd>), or with the quick-add buttons for the most common ones. Search by name, browse by category, then press return or drag the step onto the canvas. Double-click any node to open its settings on the right.
 
-Nodes are connected through **Decision Triggers**, which dictate the conversation’s flow based on conditions and user inputs. By utilizing different types of nodes, you can guide the AI’s responses, control data flow, and define specific interaction rules to create a structured yet natural conversation.
+<Frame caption="A slow tour of the Add step menu: every tab, what lives in it, and the keyboard shortcuts (turn on sound for narration)">
+  <video autoPlay muted loop playsInline controls className="w-full" style={{ aspectRatio: "8 / 5" }} src="/images/guide/lib-tabs.mp4" poster="/images/guide/lib-tabs.jpg"></video>
+</Frame>
 
-<img
-  width="600"
-  src="/images/decision-triggers.png"
-/>
+## Node categories
 
-### **Building Nodes**
+The **Add step** menu in the workflow editor groups nodes into five categories. The same nodes are available in conversational workflows and in [cadences](/the-platform/cadences/overview).
 
-Nodes can be created and configured either **manually** or using the **Node Wizard**. The **Node Wizard** simplifies node creation by automatically generating prompts, conditions, and other necessary configurations based on minimal input. More details on using the **Node Wizard** can be found in the **Building Workflows** section.
+| Category | Nodes | What they do |
+|---|---|---|
+| **Interactions** | [AI Conversation](/the-platform/workflows/nodes/ai-conversation-node), [Knowledge Base](/the-platform/workflows/nodes/knowledge-base-node), [Transfer Call](/the-platform/workflows/nodes/transfer-call-node), [End Call](/the-platform/workflows/nodes/end-call-node), [API Call Setup](/the-platform/workflows/nodes/api-call-node) | Talk with the lead, answer questions, hand off and end the conversation |
+| **Functions** | [Apply Tag](/the-platform/workflows/nodes/apply-tag-node), [Update Field](/the-platform/workflows/nodes/update-field-node), [Automation](/the-platform/workflows/nodes/automation-node), [Initiate Live Call](/the-platform/workflows/nodes/initiate-live-call-node), [Send To Workflow](/the-platform/workflows/nodes/send-to-workflow-node), [Launch Workflow](/the-platform/workflows/nodes/launch-workflow-node), [Abandonment](/the-platform/workflows/nodes/abandonment-node) | Record data, run integrations, place calls and move leads between workflows |
+| **Logic** | [Condition](/the-platform/workflows/nodes/condition-node), [A/B Testing](/the-platform/workflows/nodes/ab-testing-node), [Watcher](/the-platform/workflows/nodes/watcher-node) | Branch on lead data, split traffic and react to changes from anywhere |
+| **Timing** | [Wait until..](/the-platform/workflows/nodes/wait-until-node) | Pause for a time, for conditions or for the right calling hours |
+| **Other** | [Group](/the-platform/workflows/nodes/group-node), [Note](/the-platform/workflows/nodes/note-node) | Organize and annotate the canvas |
 
-When configuring nodes manually, multiple sections contribute to a node’s functionality. While each node type has unique settings, they share many core components that define their behavior and interaction within the workflow.
+Every workflow begins at the **start node**, which Plura places for you. The [Universal Prompt](/the-platform/workflows/universal-prompts) applies to every node in the workflow.
 
-### **Common Sections Found in Every Node**
+## What each node does
 
-Regardless of the node type, every node in Plura AI contains key sections that define its behavior and interaction logic. These sections ensure consistency across workflows and allow for granular control over how the AI operates.
+| Node | In one line |
+|---|---|
+| AI Conversation | Talks with the lead using an AI agent guided by your prompt |
+| Knowledge Base | Answers questions from the knowledge base you connect |
+| Transfer Call | Hands the call over to a person or another number |
+| End Call | Ends the call or conversation politely |
+| API Call Setup | Calls an external API and saves the response for later steps |
+| Apply Tag | Adds or removes tags on the lead so you can segment them later |
+| Update Field | Sets a field on the lead's record |
+| Automation | Runs an action in a connected app or integration |
+| Initiate Live Call | Places an outbound call to the lead |
+| Send To Workflow | Moves the lead into another workflow and stops this one |
+| Launch Workflow | Starts another workflow for the lead, alongside this one |
+| Abandonment | Handles leads who drop out of the conversation part-way |
+| Condition | Sends the lead down a branch based on rules you set |
+| A/B Testing | Splits leads between paths by percentage |
+| Watcher | Steps in when the lead meets your conditions, from anywhere in the flow |
+| Wait until.. | Pauses the flow for a set time, until a condition, or until the right hours |
+| Group | Groups steps together on the canvas |
+| Note | Leaves a note for your team on the canvas |
 
-## **Node Name**
+## Settings shared by conversation nodes
 
-The **Node Name** is a label that helps identify the node within the workflow. It should be descriptive enough to reflect the node’s function, making it easier to navigate complex workflows.
+AI Conversation and Knowledge Base nodes share the same settings panel. Most other nodes have a **Name** and **Description** plus their own settings, described on their pages.
 
-<img
-  width="600"
-  src="/images/node-name.png"
-/>
+### Channel
 
-## **Node Description**
+Where the step talks to the lead: **SMS**, **Webchat**, **Voice** or **RCS**. Each channel has its own options. Facebook, Instagram, WhatsApp and omnichannel are listed as coming soon.
 
-The **Node Description** is an optional field that provides additional context about the node’s purpose. It is useful for documentation, helping designers and developers understand its role within the workflow without needing to inspect its configurations in detail.
+### Name and description
 
-<img
-  width="600"
-  src="/images/node-description.png"
-/>
+Name each step after its job, in lowercase with hyphens, such as `confirm-identity`. Add a one-sentence description so teammates understand it at a glance.
 
-## **Response Setup**
+### Response
 
-The **Response Setup** section defines how the AI generates and delivers responses when it reaches the node. It plays a crucial role in ensuring the AI provides accurate, relevant, and engaging interactions at each stage of the workflow.
+What the step says. Under **Reply with**, choose:
 
-<img
-  width="600"
-  src="/images/response-setup.png"
-/>
+- **AI prompt**: the AI writes the reply from your instructions, adapting to what the lead said. Best for natural conversation.
+- **Exact text**: the same words every time. Best for disclosures, legal wording and anything that must never change.
 
-This section has two primary response modes, which can be switched using the toggle button above:
+See [Writing Great Nodes](/the-platform/workflows/writing-great-nodes) for the prompt pattern.
 
-> ### **AI Prompt (Dynamic Response Mode)**
->
-> In **AI Prompt Mode**, the AI dynamically generates responses based on instructions provided within the node. This mode allows for more natural and adaptable conversations by leveraging AI capabilities to respond contextually.
->
-> - **Customization**: You can give the AI specific instructions on how to phrase responses, what tone to use, and how to structure the conversation.
-> - **Context Awareness**: The AI can incorporate previous user inputs, external API data, or workflow variables to generate responses dynamically.
-> - **Use Case**: Best suited for open-ended interactions where the AI needs to adapt to user input, such as answering questions, handling uncertainties, or engaging in more fluid conversations.
->
-> ### **Static Response Mode**
->
-> In **Static Response Mode**, the node sends a fixed, predefined message to the user. Unlike AI Prompt Mode, the response is not generated dynamically; it is explicitly written and delivered exactly as configured.
->
-> - **Predictability**: The message remains consistent every time the node is triggered, ensuring precise control over what is communicated.
-> - **Reliability**: Since the AI does not generate the response, there is no risk of variation, making it ideal for compliance-sensitive messaging.
-> - **Use Case**: Best used for structured responses such as confirmations, instructions, and standardized information (e.g., "Thank you for your inquiry. A representative will contact you shortly.").
+### Voice settings
 
-By choosing between **AI Prompt Mode** and **Static Response Mode**, you can tailor how the AI communicates within each conversation, ensuring flexibility where needed and control where required.
+Options that only apply on Voice:
 
-## **Stay Condition**
+- **AI model**: the model that runs this conversation.
+- **Fine-tuning**: **Temperature** (lower is more predictable, higher is more varied) and **Custom response delay**, which overrides the agent's default wait after the lead stops speaking.
+- **Turn-taking**:
+  - **Wait for the lead first**: wait for the lead to speak before this step acts.
+  - **Don't wait for a reply**: carry on immediately without waiting for input.
+  - **Block interruptions**: stop the lead from interrupting this part of the dialogue, useful for disclosures.
 
-The **Stay Condition** prevents the AI from moving forward until a specific requirement is met, ensuring critical information is collected or a necessary interaction takes place before progressing to the next step in the workflow. Inside the Stay Condition, you define what must happen before the AI can proceed, and this condition can vary depending on the node’s purpose.
+### Global step
 
-For example, a valid Stay Condition could be: **"Do not proceed until the user has provided their date of birth."** This means the AI will remain in the current node and continue prompting the user until a valid date of birth is received. If the response is unclear or missing, the AI will ask again instead of advancing in the workflow.
+Make this step reachable from anywhere in the conversation. See [Global Steps](/the-platform/workflows/global-steps).
 
-<img
-  width="600"
-  src="/images/stay-condition.png"
-/>
+### Stay condition
 
-Stay Conditions help maintain structured and complete conversations, ensuring that the AI does not skip important steps.
+Keep the conversation on this step until something specific is true. Turn on the stay condition and describe it under **Stay here until**, for example: *"The lead has given their date of birth."* If the answer is missing or unclear, the AI keeps asking.
 
-## **Global Node Settings**
+By default a matching global step can still interrupt. Turn on **Check this before jumping to a global step** to require the condition first.
 
-When a node has the **Global Node** feature enabled, it becomes accessible from any point in the conversation flow. This means that **Global Nodes** can be triggered at any time, regardless of the current state of the workflow.
+### Data extraction
 
-<img
-  width="600"
-  src="/images/global-node.png"
-/>
+Pull details out of the conversation and save them to the lead. For each variable, set:
 
-Much like **Decision Triggers**, **Global Nodes** have their own **Global Decision Triggers** that function similarly, with the key difference being that they can be activated from anywhere in the workflow. These triggers determine when the Global Node should be executed.
+- **Variable name**, such as `date_of_birth`
+- **Type**: Text, Number, Date, Email, Phone number, Address or Yes/No
+- **Description** of what to capture
+- **Format**, if you need one, such as a date format
+- **Required field**: the value must be extracted before the conversation can move on
 
-Since any type of node can be converted into a **Global Node**, they offer a wide range of use cases. Some **Global Nodes** perform tasks and then return the conversation back to its original flow after execution, ensuring seamless integration into the overall workflow.
+Use **Set values** to set fixed values instead of extracting them from the conversation.
 
-## **Data Extraction**
+### Behavior refinement
 
-The **Data Extraction** section captures and stores data from the conversation while the AI is on that node. It ensures that key user inputs are collected, formatted, and stored for later use within the workflow or external integrations.
-
-<img
-  width="600"
-  src="/images/data-extraction.png"
-/>
-
-When **Data Extraction** is enabled, you can specify:
-
-- **Variable Name:** A unique identifier for the extracted data (e.g., `customer_name`).
-- **Type:** The format of the data, such as text, numbers, or other structured data.
-- **Description:** An optional field to define what information is being collected.
-- **Format:** A custom format specification if required (e.g., date format, number validation).
-- **Required Field:** If enabled, the conversation cannot proceed until this data is provided.
-
-### **Common Use Cases:**
-
-- Capturing a user's **name, email, or phone number** for future reference.
-- Extracting **order details or reservation information** for processing.
-- Validating **user-provided data** before executing further actions.
-
-_Data extraction ensures the AI captures and processes critical information efficiently, improving workflow automation and data integrity._
-
-## **Voice Settings**
-
-The **Voice Settings** section provides customization over how the node handles conversational situations and AI voice interactions. It allows fine-tuning of response behavior, interruption management, and AI model preferences.
-
-<img
-  width="600"
-  src="/images/voice-settings.png"
-/>
-
-- **AI Model** – Selects the AI model for voice interactions.
-- **Temperature** – Controls response variability (lower values make responses more predictable, higher values add creativity).
-- **Dynamic Interruption Threshold** – Adjusts how interruptions are handled from this node onwards.
-
-#### **Voice Interaction Settings:**
-
-- **Wait for User’s Response** – Pauses until the user speaks.
-- **Skip User’s Response** – Proceeds without waiting for input.
-- **Block Interruptions** – Ignores user interruptions at this node.
-- **Disable Repeating on Silence** – Prevents the node from repeating if the user remains silent.
-
-These options offer greater flexibility in controlling the AI’s responsiveness and adapting conversations to different scenarios.
-
-## **Behavior Refinement**
-
-The **Behavior Refinement** section allows manual fine-tuning of how the AI handles \*\*responses, conditions, and decision triggers \*\*within the current node. This ensures the AI reacts appropriately in different conversational scenarios.
-
-<img
-  width="600"
-  src="/images/behaviour-refinement.png"
-/>
-
-- **Responses** – Define or adjust AI replies based on conversation history.
-- **Conditions** – Control when a condition is considered fulfilled based on user input.
-- \*\*Decision Triggers \*\*– Modify which decision trigger is activated depending on user responses.
-
-This section is **automatically populated when using the Test Bench**, allowing real-time adjustments based on AI behavior. However, it can also be **manually edited** to refine how the AI responds and processes conditions. More details on using this feature effectively can be found in the **Building Workflows** section.
-
-### **Next Steps**
-
-This section covered the core structure and functionality of nodes in **Plura AI**. The following pages provide detailed documentation on each **node type**, outlining their unique configurations, available settings, and best practices for implementation.
-
-Each node type includes **specific sections** that define its behavior, offering flexibility in workflow design. Refer to the respective pages for a breakdown of how to configure and utilize these nodes effectively.
-
-For more advanced usage, see the **Building Workflows** section to understand how nodes interact within a workflow and how to refine AI behavior through testing and iteration.
+Example conversations that teach the AI how to handle specific situations on this step, for **Responses**, **Conditions** and **Decision Triggers**. See [Testing & Debugging](/the-platform/workflows/testing#teach-the-ai-with-behavior-refinement).

@@ -1,159 +1,131 @@
 ---
 title: "Building Workflows"
-description: "Structuring workflows using nodes, decision triggers, and best practices"
+description: "Plan, build, connect, test and publish a workflow that holds up in real conversations"
 ---
 
-<iframe
-  width="720"
-  height="405"
-  src="https://www.youtube.com/embed/VXcc-rE_3sw?list=PL4Esdvw6Uoe2hhGH996R9_fkN32XqM0C-"
-  title="Workflow builder"
-  frameBorder="0"
-  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-  referrerPolicy="strict-origin-when-cross-origin"
-  allowFullScreen
-></iframe>
+Great workflows are planned before they're built. This page walks through the whole process, from mapping the conversation to publishing it.
 
-## Overview
+## 1. Plan the conversation
 
-Building an effective AI-powered workflow in Plura requires structuring nodes, defining logic, and continuously refining interactions. Every workflow begins with a **Start Trigger**, which marks the entry point for all conversations. From there, nodes are connected using **Decision Triggers**, forming a structured conversational path. Additional components, such as **Universal Prompts** and **Global Nodes**, provide overarching guidance to maintain consistency and fluidity throughout the interaction.
+Before opening the editor, write down:
 
-A well-structured workflow ensures that the AI operates seamlessly within predefined boundaries, following a logical path while maintaining a natural conversational experience. The process of building workflows involves carefully arranging nodes, defining their behavior, and continuously refining interactions to align with user expectations.
+- **The goal**: what counts as success? A booked appointment, a qualified lead, a live transfer?
+- **The questions**: the minimum you need to ask to get there, in order.
+- **The branches**: what happens on each answer, including "no", "not sure" and "I don't know".
+- **The exits**: how each path ends: booked, transferred, disqualified, call back later, do not contact.
+- **The interruptions**: what can happen at any time, such as a price question, a wrong number or "are you a robot?". These become [global steps](/the-platform/workflows/global-steps).
 
-<img
-  width="600"
-  src="/images/decision-triggers.png"
-/>
+<Tip>
+**One question per step.** If a step needs to ask two things, make it two steps. Small steps are easier to route, test and fix.
+</Tip>
 
-## Structuring a Workflow
+## 2. Create the workflow and set the trigger
 
-### **Start Trigger**
+1. Go to **Workflows** > **Create Workflow**. Give it a **Name** and a one-line **Description**, choose the **Channel** (Web, SMS, Voice, RCS or Omnichannel), optionally file it in a **Collection**, and select **Create**.
+2. Open the workflow. It has no versions yet, so select **New version**, name it (for example `v1`) and select **Create**. The canvas opens with a single **Start** step.
+3. Get to know the toolbar: **Issues**, **Test** and **Publish** sit at the top, and **Add step** sits at the bottom.
 
-A **Start Trigger** is essential to initiate any workflow. It is the first step in defining the workflow structure and must be connected to the first active node. The Start Trigger determines how and when the AI engages with users, ensuring a clear beginning to the conversation.
+<Frame caption="Create the workflow, then its first version. Every click, slowed down. (turn on sound for narration)">
+  <video autoPlay muted loop playsInline controls className="w-full" style={{ aspectRatio: "8 / 5" }} src="/images/guide/bw-create.mp4" poster="/images/guide/bw-create.jpg"></video>
+</Frame>
 
-<img
-  width="400"
-  src="/images/start-trigger.png"
-/>
+Next, tell the workflow how leads get in:
 
-- Every workflow begins with a **Start Trigger** node, which must be connected to the first functional node.
-- The AI follows a structured path from this initial node based on **Decision Triggers** and **Stay Conditions**.
+1. Double-click **Start**.
+2. Under **Select channel**, pick SMS, Webchat, Voice or RCS.
+3. For Voice, open **Call direction** and choose **Inbound Calls** (it answers), **Outbound Calls** (it dials) or **Webcall** (it runs in a browser).
+4. Select **Save**. The Start step now shows what triggers the workflow.
 
-### **Connecting Nodes**
+<Frame caption="Set the trigger on Start: the channel first, then the call direction. (turn on sound for narration)">
+  <video autoPlay muted loop playsInline controls className="w-full" style={{ aspectRatio: "8 / 5" }} src="/images/guide/bw-trigger.mp4" poster="/images/guide/bw-trigger.jpg"></video>
+</Frame>
 
-To build an interactive conversation workflow, nodes must be connected through **Decision Triggers**. These triggers act as logical gates, determining when and how the AI transitions from one node to another.
+## 3. Write the Universal Prompt
 
-- Nodes must be linked through **Decision Triggers**, which determine when and how the workflow progresses.
-- Multiple Decision Triggers can branch out from a single node, allowing dynamic conversation handling.
-- **Stay Conditions** within nodes ensure that the AI remains within a node until necessary criteria are met before transitioning.
+Open the **Universal Prompt** with the globe button at the end of the bottom toolbar. Write who the AI is and the rules it follows everywhere, then set the **Workflow goal**: the result that counts as success. Select **Save**, and the "Global prompt is empty" issue disappears. Conversational workflows need a Universal Prompt before they can run. See [Universal Prompts](/the-platform/workflows/universal-prompts).
 
-### **Role of Universal Prompts & Global Nodes**
+<Frame caption="Write the Universal Prompt and the Workflow goal, then save. (turn on sound for narration)">
+  <video autoPlay muted loop playsInline controls className="w-full" style={{ aspectRatio: "8 / 5" }} src="/images/guide/bw-universal.mp4" poster="/images/guide/bw-universal.jpg"></video>
+</Frame>
 
-Both **Universal Prompts** and **Global Nodes** enhance the AI’s flexibility by ensuring consistent messaging and accessibility across all workflow stages.
+## 4. Add steps
 
-- **Universal Prompts** provide system-wide guidance, ensuring consistent tone, response handling, and compliance.
-- **Global Nodes** serve as universally accessible nodes that can be triggered at any point in the conversation.
+Open **Add step** (or press <kbd>/</kbd>, or use the quick-add buttons) and pick a step. Search by name, or browse the **Interactions**, **Functions**, **Logic**, **Timing** and **Other** tabs. The step lands on the canvas: move it into place, drag from the dot under the previous step to its top to connect them, then double-click it to open its settings.
 
-## **Testing & Refining With the Test Bench**
+<Frame caption="Add a step, connect it, name it, describe it, then write its prompt under Response. (turn on sound for narration)">
+  <video autoPlay muted loop playsInline controls className="w-full" style={{ aspectRatio: "8 / 5" }} src="/images/guide/bw-add-step.mp4" poster="/images/guide/bw-add-step.jpg"></video>
+</Frame>
 
-<iframe
-  width="720"
-  height="405"
-  src="https://www.youtube.com/embed/6RmbqCJkq2Q?list=PL4Esdvw6Uoe2hhGH996R9_fkN32XqM0C-"
-  title="Testing Your Nodes"
-  frameBorder="0"
-  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-  referrerPolicy="strict-origin-when-cross-origin"
-  allowFullScreen
-></iframe>
+Want the full tour of what's in each tab? See [Nodes](/the-platform/workflows/nodes/overview).
 
-### **Overview of the Test Bench**
+For each conversation step:
 
-The **Test Bench** is a vital tool for validating workflow functionality by simulating AI interactions through **chat or voice calls**. It allows developers to analyze AI decision-making and response accuracy in real-time. Testing workflows before deployment ensures they perform as expected and handle diverse user interactions effectively.
+- **Name** it in lowercase with hyphens, describing its job: `confirm-identity`, `ask-accident-date`.
+- Add a one-sentence **Description**.
+- Choose **Reply with**: **AI prompt** for natural replies, or **Exact text** for words that must never change, like legal disclosures.
+- Write the prompt with one clear objective. See [Writing Great Nodes](/the-platform/workflows/writing-great-nodes).
+- Turn on **Data extraction** for anything you need to save, and a **Stay condition** if the lead mustn't move on until something is true.
 
-<img
-  width="300"
-  src="/images/test-bench.png"
-/>
+## 5. Connect steps with decision triggers
 
-- Observe **which node is currently active**.
-- Track **decision-making processes**, including when and why the AI moved to a different node.
-- View AI reasoning for **Decision Triggers, Stay Conditions, and generated responses**.
+Drag from the dot at the bottom of one step to the top of another. Each connection is a decision trigger with a **label** and a description of when to take it. Select the connection, then the pencil, to open the **Decision trigger** panel. It shows the two steps it connects. Give it a unique kebab-case label, describe exactly when it should fire, and select **Save**.
 
-<img
-  width="600"
-  src="/images/test-bench-chat-2.png"
-/>
+<Frame caption="Connect two steps, then label the decision trigger and describe exactly when it fires. (turn on sound for narration)">
+  <video autoPlay muted loop playsInline controls className="w-full" style={{ aspectRatio: "8 / 5" }} src="/images/guide/bw-connect.mp4" poster="/images/guide/bw-connect.jpg"></video>
+</Frame>
 
-### **Fine-Tuning AI Behavior**
+- Give every connection leaving a step a **unique label**.
+- Cover every realistic answer, including unclear ones like "I don't know", so nobody gets stuck.
+- Make sure triggers on the same step can't both match the same reply.
 
-One of the most powerful features of the Test Bench is **Fine-Tuning**, which allows users to correct AI decision-making errors and refine behavior. If the AI makes an incorrect decision, it can be adjusted and retrained based on real interactions.
+See [Decision Triggers](/the-platform/workflows/decision-triggers).
 
-- **Condition evaluation** – If the AI incorrectly determines that a condition is met or unmet.
-- **Decision Trigger selection** – If the AI chooses the wrong path based on user input.
-- **Response accuracy** – If the AI provides an inappropriate or incorrect response.
+## 6. Add global steps
 
-<img
-  width="550"
-  src="/images/fine-tune.png"
-/>
+Build the can-happen-anywhere moments once, as global steps: stop requests, wrong person, price questions, "are you an AI?", "call me later". See [Global Steps](/the-platform/workflows/global-steps).
 
-Fine-Tuning adjustments are stored within the **Behavior Refinement** section of the node, ensuring ongoing improvements based on real interactions. This iterative process ensures that the AI continually learns and improves over time.
+## 7. Record outcomes
 
-## **Accelerating Node Creation With the Node Wizard**
+On each path, add **Apply Tag** and **Update Field** steps so reports and cadences know what happened: `booked`, `disqualified`, `transferred`, `wrong_number`, `dnc`.
 
-<iframe
-  width="720"
-  height="405"
-  src="https://www.youtube.com/embed/JQZiv5ONrUU?list=PL4Esdvw6Uoe2hhGH996R9_fkN32XqM0C-"
-  title="Node Wizard"
-  frameBorder="0"
-  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-  referrerPolicy="strict-origin-when-cross-origin"
-  allowFullScreen
-></iframe>
+## 8. End every path
 
-The **Node Wizard** simplifies the node-building process by automatically generating configurations based on minimal input. It allows users to quickly create functional nodes without manually configuring each section.
+Every path must end in a **Transfer Call**, an **End Call**, a **Send To Workflow** or a loop back. Give every End Call a closing message, so no call ends in silence.
 
-- Quickly set up **Response Prompts**, **Stay Conditions**, **Data Extraction**, and **Node Naming**.
-- Generate structured logic without manual configuration.
-- Further refine the node manually after initial setup.
+## 9. Test
 
-<img
-  width="550"
-  src="/images/node-wizard.png"
-/>
+Clear what you can from the **Issues** list, then open **Test** and run through every path by Webchat, Voice, SMS or RCS. Fill in **Test data** for any variables your prompts use, such as `{{first_name}}`.
 
-This tool is particularly useful for **rapid development and iteration**, helping users create functional nodes efficiently before fine-tuning details. By leveraging the Node Wizard, developers can quickly construct complex workflows while maintaining precision and adaptability.
+Tests run the **published** version, so publish before you test. If issues are still open, Plura lists them first: fix them, or select **Ignore & Publish**. Then start the chat and reply the way a real lead would. The **Step inspector** shows which trigger matched and where the conversation went.
 
-## **Optimizing Performance With Analytics Mode**
+<Frame caption="Open Test, fill in test data, publish, then chat. The Step inspector follows every route. (turn on sound for narration)">
+  <video autoPlay muted loop playsInline controls className="w-full" style={{ aspectRatio: "8 / 5" }} src="/images/guide/bw-test.mp4" poster="/images/guide/bw-test.jpg"></video>
+</Frame>
 
-<iframe
-  width="720"
-  height="405"
-  src="https://www.youtube.com/embed/CCJyG2oETcY?list=PL4Esdvw6Uoe2hhGH996R9_fkN32XqM0C-"
-  title="Node Analytics Overview"
-  frameBorder="0"
-  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-  referrerPolicy="strict-origin-when-cross-origin"
-  allowFullScreen
-></iframe>
+See [Testing & Debugging](/the-platform/workflows/testing).
 
-The **Analytics Mode** provides **real-world data insights** into workflow performance, helping users refine nodes for efficiency and effectiveness. With **data-driven analysis**, users can adjust their workflows to enhance success rates and overall AI performance.
+## 10. Publish and go live
 
-- **User engagement per node** – The number of users who interacted with a particular node.
-- **Success rates** – The percentage of users who successfully moved through the node.
-- **Average time spent per node** – Insights into conversational bottlenecks and inefficiencies.
+Once every path behaves, make sure the version you want is **Published**, then attach the workflow to an [AI agent](/the-platform/ai-agents/overview). A workflow only takes real calls when at least one agent uses it.
 
-<img
-  width="400"
-  src="/images/analytics.png"
-/>
+## A worked example
 
-By leveraging analytics, users can identify **problematic areas in the workflow**, such as points of high user drop-off or ineffective decision logic. This data informs prompt and condition adjustments, optimizing AI-driven interactions for better conversion rates and user experience. Adjusting node prompts, refining decision triggers, and improving transition logic based on analytics ensures a seamless conversational workflow that aligns with user expectations.
+Here's a real solar qualification workflow, built and tested in Plura. It confirms the person, checks they're still interested, checks they own the home, then tags and transfers qualified leads. Every other answer is tagged and ends the call politely.
 
-## **Conclusion**
+<Frame caption="A real Webchat test run. Each reply matches a decision trigger, and the Step inspector shows the route it took and why. (turn on sound for narration)">
+  <video autoPlay muted loop playsInline controls className="w-full" style={{ aspectRatio: "8 / 5" }} src="/images/guide/worked-example.mp4" poster="/images/guide/worked-example.jpg"></video>
+</Frame>
 
-Building AI workflows involves structured node placement, logical transitions, and continuous iteration using **testing, fine-tuning, and analytics**. By utilizing the **Test Bench, Node Wizard, and Analytics Mode**, users can create, optimize, and refine Plura workflows for maximum efficiency and conversational effectiveness.
+| Step | What it asks | Where it goes |
+|---|---|---|
+| `confirm-identity` | "Am I speaking with Jordan?" | `right-person` → `ask-interest`<br />`wrong-person` → tag `wrong-number` → End Call |
+| `ask-interest` | "Still interested in a free solar estimate?" | `interested` → `ask-homeowner`<br />`not-interested` → tag `not-interested` → End Call |
+| `ask-homeowner` | "Do you own the home you live in?" | `owns-home` → tag `qualified` → Transfer Call<br />`rents-home` → tag `disqualified` → End Call |
 
-Through rigorous testing and refinement, users can craft AI-driven workflows that are both functional and intuitive. The combination of **strategic flow structuring, iterative fine-tuning, and data-backed optimizations** ensures that AI interactions remain seamless, effective, and user-friendly.
+<Accordion title="See the whole workflow on the canvas" icon="diagram-project">
+  <Frame>
+    <img src="/images/guide/solar-workflow.jpg" alt="The full Solar estimate qualification workflow on the Plura canvas" />
+  </Frame>
+</Accordion>
+
+To make it production-ready, add [global steps](/the-platform/workflows/global-steps) for the moments that can happen anywhere: `stop-contacting-me`, `price-question`, `are-you-a-robot` and `call-me-later`.

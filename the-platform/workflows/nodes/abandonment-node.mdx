@@ -1,0 +1,21 @@
+---
+title: "Abandonment Node"
+description: "Handles leads who drop out of the conversation part-way"
+---
+
+## Overview
+
+The **Abandonment** node handles leads who drop out of the conversation part-way, for example when they stop responding before the conversation is finished. Use it to give these leads a clean, deliberate outcome instead of leaving them on whatever step they stopped at.
+
+Abandonment is a **global step** on voice, so it can catch a lead from anywhere in the workflow. When it runs, Plura sets read-only call fields such as how the call was answered, its disposition and status code, and whether it reached voicemail. You'll find them under **Settings**, **Custom fields**, and you can branch on them with a [Condition](/the-platform/workflows/nodes/condition-node).
+
+## Settings
+
+- **Name** and **Description**: what this abandonment path is for.
+
+Connect the steps that should run for abandoned leads, such as tagging them and handing them to a follow-up cadence.
+
+## Common uses
+
+- Tag the lead, for example `abandoned`, so reports separate drop-offs from finished conversations.
+- Send the lead into a follow-up cadence with [Send To Workflow](/the-platform/workflows/nodes/send-to-workflow-node).

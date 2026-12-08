@@ -1,0 +1,67 @@
+---
+title: "Cadences Overview"
+description: "Automated, omnichannel follow-up that runs for hours, days or months"
+---
+
+## What is a cadence?
+
+A **cadence** is a workflow that follows up with a lead over time. A conversational workflow handles one conversation. A cadence decides **when** and **how** to reach out again: call now, try again in two hours, send a text, wait until tomorrow morning in the lead's own time zone, and stop the moment the lead replies or books.
+
+Cadences are built in the same visual builder as conversational workflows, from the same steps. You find them under **Cadences** in the sidebar.
+
+<Frame caption="Calls and texts on a schedule, held inside calling hours, stopped the moment the lead books (turn on sound for narration)">
+  <video autoPlay muted loop playsInline controls className="w-full" style={{ aspectRatio: "8 / 5" }} src="/images/guide/cadence.mp4" poster="/images/guide/cadence.jpg"></video>
+</Frame>
+
+## How a cadence differs from a conversational workflow
+
+| | Conversational workflow | Cadence |
+|---|---|---|
+| Runs for | One conversation | Hours, days or months |
+| Job | Decides what the agent says | Decides when and how to reach out |
+| Channels | One channel per conversation | Calls, SMS and RCS in one sequence |
+| Timing | Real time | Waits between attempts |
+| Starts from | An inbound call, a message or the call API | A lead sent in by API, an integration or another workflow |
+
+## How leads get into a cadence
+
+- **By API.** Your lead source posts the lead to Plura with [Send to Workflow](/api-reference/workflows/send-to-workflow), along with any data you want saved on the lead.
+- **From an integration.** Tools like Zapier and Make can send leads in the same way.
+- **From another workflow.** A [Send To Workflow](/the-platform/workflows/nodes/send-to-workflow-node) or [Launch Workflow](/the-platform/workflows/nodes/launch-workflow-node) step can move a lead into a cadence, or start one alongside the current flow.
+
+## The building blocks
+
+Every cadence is made of ordinary workflow steps. These are the ones you'll use most.
+
+| Step | What it does in a cadence |
+|---|---|
+| [Initiate Live Call](/the-platform/workflows/nodes/initiate-live-call-node) | Places a call attempt with a chosen AI agent |
+| [Launch Workflow](/the-platform/workflows/nodes/launch-workflow-node) | Starts an SMS or other workflow while the cadence keeps going |
+| [Wait until..](/the-platform/workflows/nodes/wait-until-node) | Spaces attempts out and keeps them inside allowed days and hours |
+| [Apply Tag](/the-platform/workflows/nodes/apply-tag-node) and [Update Field](/the-platform/workflows/nodes/update-field-node) | Record each attempt and its outcome on the lead |
+| [Condition](/the-platform/workflows/nodes/condition-node) and [A/B Testing](/the-platform/workflows/nodes/ab-testing-node) | Branch on lead data, or split leads between paths to compare them |
+| [Automation](/the-platform/workflows/nodes/automation-node) | Runs checks and integrations, such as a do-not-call lookup |
+| [Watcher](/the-platform/workflows/nodes/watcher-node) | Takes a lead out of the cadence the moment an exit condition is met |
+| [Send To Workflow](/the-platform/workflows/nodes/send-to-workflow-node) | Hands the lead to the next cadence when this one is done |
+| [End Call](/the-platform/workflows/nodes/end-call-node) | Ends the cadence for that lead |
+
+## One cadence or several
+
+A cadence can cover a single day or a whole follow-up plan. Many teams split a long plan into stages, for example a first-day burst, a follow-up week and a long-term nurture, and connect them with **Send To Workflow**. Each stage stays small and easy to test, and you can change one without touching the others. Use folders on the Cadences page to keep related cadences together.
+
+## Compliance
+
+<Warning>
+In the US, calls and texts to consumers are covered by the TCPA and by state laws. Federal rules allow calls between 8 AM and 9 PM in the recipient's local time, and some states are stricter: Florida, for example, ends at 8 PM. Get consent before you contact anyone, honor opt-outs right away, and check numbers against do-not-call lists. This is general information, not legal advice. See [Compliance](/compliance) and talk to your counsel about your use case.
+</Warning>
+
+Plura helps you build these rules into every cadence:
+
+- **Calling hours.** Wait until.. can hold each attempt until set days and hours, and can use the lead's own time zone.
+- **Do-not-call checks.** An Automation step can look a number up with providers such as [Blacklist Alliance](/the-platform/integrations/validation/blacklist-alliance) before the first attempt.
+- **Instant exits.** A Watcher stops the cadence as soon as a lead opts out or books.
+
+## Next steps
+
+- [Build a cadence step by step](/the-platform/cadences/building-a-cadence)
+- [Learn the nodes](/the-platform/workflows/nodes/overview)

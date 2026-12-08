@@ -1,86 +1,69 @@
 ---
-title: "Overview"
-description: "AI Agents by Plura Explained"
+title: "AI Agents Overview"
+description: "Give a workflow a voice and phone numbers, and put it live"
 ---
 
-# AI Agents Overview
+## What an AI agent is
 
-AI Agents are the functional core of the Plura platform. They are the assistants that handle live conversations, respond to user input, and guide interactions across different workflows. While workflows define what the assistant should do, agents define how it behaves—what it sounds like, how it responds, and how it connects to users.
+If a workflow decides **what** is said, an AI agent decides **how** it's said and **where**. An agent brings together a voice, phone numbers, the workflows to run for inbound and outbound calls, and the rules it follows on every call. Several agents can share one workflow, each with its own voice and numbers.
 
-An AI Agent brings together various configurations that control its behavior, personality, voice, and the call routing logic. This page provides a high-level overview of AI Agents and the various features that can be managed through the agent settings.
+## The agents list
 
+**AI Agents** in the sidebar lists every agent in the workspace. Each card shows the agent's channel, voice, status, description and its inbound and outbound numbers. From here you can:
 
-## What Are AI Agents?
+- **Create Agent**
+- Filter by **All**, **Active** or **Inactive**, and sort by **Created**
+- **Export** the list
 
-AI Agents in Plura represent deployable assistants that can interact with users over phone or chat. Each agent has its own configuration that determines how it behaves during conversations, which workflow it follows, and how it manages technical settings such as voice options or call routing.
+## Creating an agent
 
-They are best understood as the "personality layer" on top of your workflow logic. Multiple agents can share the same underlying workflow, but differ in how they speak, what phone number they use, or what analytic evaluations they perform.
+1. Open **AI Agents** and select **Create Agent**.
+2. Under **Start from**, choose **Start from scratch**. Under **Channel**, choose **Outbound/Inbound Calls**.
+3. Give the agent a name your team will recognize, such as "Solar estimate agent".
+4. Pick a **Voice**. Scroll the list or type to search by name.
+5. Under **Phone numbers and workflows**, set the **Inbound** and **Outbound** workflow and number. Set up at least one direction; you can change these later. No number yet? Select **Get a phone number** right in the dropdown.
+6. Select **Create agent**. Its card appears in the list with its voice and numbers.
 
+<Frame caption="Create an agent: a name, a voice, and a workflow and number for each direction (turn on sound for narration)">
+  <video autoPlay muted loop playsInline controls className="w-full" style={{ aspectRatio: "8 / 5" }} src="/images/guide/agent-create.mp4" poster="/images/guide/agent-create.jpg"></video>
+</Frame>
 
-## Agent Dashboard
+## Inside an agent
 
-The AI Agent dashboard provides a centralized overview of all existing agents in your organization. Here, you can:
+Open an agent to edit it. The header shows its status, a **Live** switch, **Test agent** and **Save**. Three tabs sit underneath:
 
-- Create and configure new AI Agents
-- Assign a workflow to each agent (previously labeled "journey")
-- Assign inbound and outbound phone numbers
-- View current status and last modified dates
-- Choose from a wide range of synthetic voices
+- **Settings**: everything about how the agent works
+- **Calls**: the agent's call history
+- **Transfers**: calls the agent handed to a person
 
-This dashboard offers a quick glance at key agent properties like active status, voice selection, and phone assignment.
+### Settings sections
 
+Every setting lives on one page, grouped into sections. The list on the right jumps straight to each one.
 
-## Key Configuration Areas
+<Frame caption="A slow scroll through an agent's settings, from Identity to Deploy phone calls (turn on sound for narration)">
+  <video autoPlay muted loop playsInline controls className="w-full" style={{ aspectRatio: "8 / 5" }} src="/images/guide/agent-editor.mp4" poster="/images/guide/agent-editor.jpg"></video>
+</Frame>
 
-Each AI Agent has multiple configuration tabs that allow for fine-tuning of its functionality. While we won’t go into deep detail in this overview, here’s what each section is responsible for:
+| Section | What it controls | Page |
+|---|---|---|
+| **Identity** | What the agent is for and how it appears in the workspace | [Identity, Numbers & Workflows](/the-platform/ai-agents/configuration) |
+| **Phone numbers and workflows** | Which numbers reach the agent and which workflow runs for each direction | [Identity, Numbers & Workflows](/the-platform/ai-agents/configuration) |
+| **Voice** | How the agent sounds | [Voice](/the-platform/ai-agents/voice-settings) |
+| **Summary** | The summary written after every call | [Call Summary](/the-platform/ai-agents/analysis) |
+| **Calling and compliance** | Rules on every call and what gets stored | [Calling, Compliance & Pipeline](/the-platform/ai-agents/advanced) |
+| **Pipeline** | Pauses, delays and limits | [Calling, Compliance & Pipeline](/the-platform/ai-agents/advanced) |
+| **Voicemail message** | What the agent leaves on voicemail | [Voicemail, Webhook & Deploy](/the-platform/ai-agents/deploy) |
+| **Webhook** | Where call details are sent after each call | [Voicemail, Webhook & Deploy](/the-platform/ai-agents/deploy) |
+| **Deploy phone calls** | Starting calls from your own code | [Voicemail, Webhook & Deploy](/the-platform/ai-agents/deploy) |
 
-### Configuration
+## Putting an agent live
 
-- Assign inbound and outbound workflows
-- Set phone numbers for inbound and outbound calling
-- Add a short description to help identify the purpose of the agent
+1. Fill in **Identity** and **Phone numbers and workflows**.
+2. Choose a **Voice**.
+3. Review **Calling and compliance** for your industry.
+4. Use **Test agent** to place a real call to your phone. See [Calls & Transfers](/the-platform/ai-agents/calls#testing-an-agent).
+5. Switch on **Live** and select **Save**.
 
-### Voice Settings
-
-- Choose the AI voice provider and voice style
-- Configure audio behavior, like background noise simulation
-- Filter voices by language, gender, and use case
-
-Agents can be tailored to match specific demographics or brand tones by selecting different voices and tuning vocal behavior.
-
-### Analysis
-
-- Set up automated prompts to evaluate the call’s outcome, summarize interactions, or extract structured data
-- Helps with post-call insights and quality control
-
-This feature allows you to programmatically review and analyze every AI-handled call using system-defined or custom prompts.
-
-### Advanced Settings
-
-- Configure privacy-related settings like HIPAA compliance and audio recordings
-- Define behavior like silence timeout or response delay
-
-This section controls how strictly the agent handles data, whether to record conversations, and how quickly it responds or disconnects during user silence.
-
-### Deploy
-
-- Add optional Webhook URL to forward call data
-- Set voicemail fallback message
-- Access API endpoint structure for manually triggering agent calls via HTTP
-
-This enables full integration with external systems, allowing data to flow in and out of Plura seamlessly.
-
-### Calls
-
-- View the agent’s historical call logs
-- Filter by call direction (inbound or outbound), duration, and more
-
-A simple but essential tool to monitor ongoing agent performance.
-
-## Summary
-
-AI Agents are highly customizable and modular, acting as the interface between your workflow logic and real-world user interaction. With features ranging from voice control to privacy settings and analytics, they allow you to deploy scalable, intelligent voice and chat assistants with precision.
-
-The Agent Overview page gives you full visibility and access to manage everything that makes an assistant unique—from the voice it uses to the logic it follows.
-
-In the following pages, we'll dive deeper into each individual tab to show how to configure and fine-tune your AI Agents for different use cases.
+<Tip>
+A workflow only runs when at least one agent uses it. If your workflow editor shows "no agent uses this workflow", attach it here under **Phone numbers and workflows**.
+</Tip>

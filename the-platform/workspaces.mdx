@@ -22,7 +22,7 @@ Each workspace can contain multiple agents and workflows, enabling you to scale 
 
 Within a workspace, the **Workflows** tab lets you view, create, and manage all your AI workflows. These workflows define the logic, responses, and decision-making of your AI systems. They serve as the blueprint for how your AI Agents interact with users.
 
-You can organize workflows into collections for easier navigation and filtering. This is especially useful for separating internal testing flows from live production use cases.
+You can organize workflows and cadences into folders for easier navigation and filtering. This is especially useful for separating internal testing flows from live production use cases.
 
 ## Managing AI Agents
 
@@ -30,16 +30,35 @@ The **AI Agents** tab is where you build and assign your agents. These agents ar
 
 Each agent can be customized with a voice, behavior settings, call handling logic, and more. Once set up, an agent can be paired with a phone number and a workflow to begin taking calls.
 
-## Navigation and Accessibility
+## Finding your way around
 
-The workspace sidebar makes it easy to switch between core components like:
+The sidebar groups everything in the workspace:
 
-- **AI Agents**: Create and manage agents that execute workflows
-- **Workflows**: Build and organize conversation logic
-- **Phone Numbers**: Assign numbers for inbound or outbound communication
-- **Live Calls**: View ongoing or recent calls for troubleshooting
+| Section | What's in it |
+|---|---|
+| **Workspace** | Overview, [Analytics](/the-platform/analytics) and [Inbox](/the-platform/inbox) |
+| **Automation** | [Workflows](/the-platform/workflows/overview), [AI Agents](/the-platform/ai-agents/overview) and [Cadences](/the-platform/cadences/overview) |
+| **Telecom** | [Live Calls](/the-platform/live-calls), [CDRs](/the-platform/cdrs), [Phone Numbers](/the-platform/phone-numbers) and [Dialer](/the-platform/dialer) |
+| **Business** | Compliance, [Billing](/the-platform/billing) and [Settings](/the-platform/settings) |
+| **Resources** | Documentation and Help Center |
 
-This layout provides a simple, centralized interface for everything you need to run and maintain conversational AI campaigns.
+Switch workspaces from the top of the sidebar, and press **Ctrl K** to search. Always check which workspace you're in before you build or edit anything.
+
+<Frame caption="A tour of a workspace: the sidebar, the overview, Ctrl K search, switching, and creating a new workspace (turn on sound for narration)">
+  <video autoPlay muted loop playsInline controls className="w-full" style={{ aspectRatio: "8 / 5" }} src="/images/guide/ws-tour.mp4" poster="/images/guide/ws-tour.jpg"></video>
+</Frame>
+
+### The overview
+
+**Overview** is the workspace dashboard. It shows the workspace time, live calls, and totals for **Calls**, **Answer rate**, **Transfers**, **Talk time**, **SMS messages** and **Webchat messages**, plus channel volume and your team of agents and workflows. Switch the range between **7d**, **14d** and **30d**, jump to **Live calls**, or **Open inbox**.
+
+### Search with Ctrl K
+
+Press **Ctrl K** (or select **Search** in the sidebar) to jump anywhere: actions like **Create a workflow**, your agents and workflows, every page, and even individual agent sections like *Solar estimate agent › Voice*. Type to filter, use the arrows to move and press return to open.
+
+### Creating a workspace
+
+Open the workspace switcher at the top of the sidebar. Search your workspaces, select **All workspaces** to see them all, or **New workspace** to create one: give it a **Name** and a **Description**, and select **Create workspace**.
 
 ## Why Use Workspaces?
 

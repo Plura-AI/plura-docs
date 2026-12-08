@@ -1,0 +1,56 @@
+---
+title: "Dialer"
+description: "Build lead lists, attach them to campaigns, and control when and how fast Plura calls them"
+---
+
+**Dialer** (under **Telecom** in the sidebar) works through lists of leads for you. You build **lists**, attach them to **campaigns**, and set when and how fast Plura works them. A campaign decides who gets contacted, through which workflow, and when.
+
+<Frame caption="The Dialer">
+  <img src="/images/guide/dialer.jpg" alt="Dialer page with campaign counters and an empty campaign list" />
+</Frame>
+
+<Frame caption="Creating a dialer campaign: basics, routing, pace and schedule, then a list (turn on sound for narration)">
+  <video autoPlay muted loop playsInline controls className="w-full" style={{ aspectRatio: "8 / 5" }} src="/images/guide/dialer-tour.mp4" poster="/images/guide/dialer-tour.jpg"></video>
+</Frame>
+
+At the top you'll see **Running campaigns**, **Dialing now**, **Lists** and **Contacts in lists**, plus **Lead status** and **Needs attention**, which flags any running campaign that's missing lists or diallable leads.
+
+Switch between **Campaigns** and **Lists**, filter campaigns by **All**, **Running** or **Paused**, search them, and select **Refresh stats** for the latest numbers.
+
+## Creating a campaign
+
+Select **New campaign** and fill in four sections.
+
+<Frame caption="New campaign">
+  <img src="/images/guide/dialer-new-campaign.jpg" alt="New campaign form with basics, routing, pace and schedule" />
+</Frame>
+
+**Basics**: a **Name** and **Description**.
+
+**Routing**: the **Channel** (for example **Send to workflow**) and the **Workflow** each lead is sent to. The workflow decides what happens on the call. See [Workflows](/the-platform/workflows/overview).
+
+**Pace**:
+
+| Setting | What it does | Default |
+|---|---|---|
+| **Max rate per minute** | The main limit: how many calls per minute the dialer attempts | 1 |
+| **Max CPM** | A ceiling that caps the rate per minute if it's exceeded | 10 |
+| **Max simultaneous calls** | A hard limit on calls active at once. New leads wait while it's reached | 25 |
+
+**Schedule**: the **Timezone**, the **Dial start hour** and **Dial end hour** (24-hour clock), and the **Dial days**.
+
+<Warning>
+Set the schedule in the leads' timezone and keep it inside the hours you're allowed to call. Start slow: raise the rate only once you've checked the first calls in [Live Calls](/the-platform/live-calls).
+</Warning>
+
+## Creating a list
+
+Under **Lists**, select **New list**. Give it a **List number** and **List name**, choose the **Campaign** it feeds, leave **Active** on, and select **Create**.
+
+<Frame caption="New list">
+  <img src="/images/guide/dialer-new-list.jpg" alt="New list form with list number, name, campaign and active toggle" />
+</Frame>
+
+## Dialer or cadence?
+
+Use the **Dialer** to work through a list at a controlled pace. Use a [Cadence](/the-platform/cadences/overview) to follow up with each lead over time (call, wait, text, try again) until they reply or book. They work well together: a dialer campaign can send leads into a workflow, and a cadence can keep following up with the ones who don't answer.

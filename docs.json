@@ -402,6 +402,26 @@
     {
       "source": "/the-platform/workflows/nodes/taxonomy-manager",
       "destination": "/the-platform/workflows/nodes/overview"
+    },
+    {
+      "source": "/lead/create",
+      "destination": "/api-reference/leads/create-lead"
+    },
+    {
+      "source": "/lead/get",
+      "destination": "/api-reference/leads/get-lead-by-id"
+    },
+    {
+      "source": "/lead/update",
+      "destination": "/api-reference/leads/update-lead"
+    },
+    {
+      "source": "/lead/sendtoworkflow",
+      "destination": "/api-reference/workflows/send-to-workflow"
+    },
+    {
+      "source": "/journey",
+      "destination": "/the-platform/workflows/overview"
     }
   ]
 }
